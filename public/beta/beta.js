@@ -15,6 +15,38 @@ const store = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private window: carry on without it */ } },
 };
+// ---------- usage events ----------
+// What people do here, without who they are or where they go: the same anonymous browser id and session id the
+// classic view uses ('psg.cid', 'psg.sid'), sent to /api/beta-events, which stamps every event as the 3D map.
+// It answers one question: do people who open the 3D map search, open carparks and navigate as they do on classic?
+const rnd = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+function clientId() { try { let id = localStorage.getItem('psg.cid'); if (!id) { id = rnd(); localStorage.setItem('psg.cid', id); } return id; } catch { return null; } }
+function sessionId() {
+  try {
+    const now = Date.now(), prev = JSON.parse(localStorage.getItem('psg.sid') || 'null');
+    const id = prev && prev.id && now - prev.ts < 30 * 60 * 1000 ? prev.id : rnd();
+    localStorage.setItem('psg.sid', JSON.stringify({ id, ts: now }));
+    return id;
+  } catch { return null; }
+}
+const deviceKind = () => /iPad|Tablet|PlayBook|Silk/i.test(navigator.userAgent) ? 'tablet' : /Mobi|Android|iPhone|iPod|Windows Phone/i.test(navigator.userAgent) || innerWidth < 768 ? 'mobile' : 'desktop';
+let evBuf = [], evTimer = 0;
+function flushEvents() {
+  clearTimeout(evTimer); evTimer = 0;
+  if (!evBuf.length) return;
+  const events = evBuf; evBuf = [];
+  try {
+    fetch(SITE + '/api/beta-events', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ events, clientId: clientId(), sessionId: sessionId(), device: deviceKind() }) }).catch(() => {});
+  } catch { /* never let recording break the page */ }
+}
+function track(name, props, now) {
+  evBuf.push({ name, props: props || {}, ts: new Date().toISOString() });
+  if (now || evBuf.length >= 15) flushEvents(); else if (!evTimer) evTimer = setTimeout(flushEvents, 4000);
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushEvents(); });
+addEventListener('pagehide', flushEvents);
+
 const ICON = {
   home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>',
   saved: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z"/></svg>',
@@ -248,6 +280,7 @@ async function choose(p) {
     recents = [{ name: p.name, addr: p.addr || '', lat: p.lat, lng: p.lng }, ...recents.filter(r => r.name !== p.name)].slice(0, 5);
     store.set('toy.recents', recents);
   }
+  track('search_submitted', { method: p.kind === 'recent' ? 'recent' : p.kind === 'cp' ? 'saved_carpark' : 'place' });
   showResults(p, p.kind === 'cp' ? p.id : null);
 }
 
@@ -341,6 +374,7 @@ async function loadCarparks(openId) {
     if (id !== reqId) return;
     if (!j.ok) throw new Error(j.error || 'failed');
     results = j.carparks || []; live = !!j.live; checkedAt = new Date(); loadState = 'ok';
+    track('results_viewed', { count: results.length, wide: WIDE.matches });
   } catch {
     if (id !== reqId) return;
     loadState = 'error';
@@ -380,6 +414,7 @@ function goHome() {
 const isSaved = c => savedCps.some(s => s.id === c.id);
 function openDetail(c, keepCamera) {
   if (!keepCamera) body.classList.remove('dfull');
+  if (!picked || picked.id !== c.id) track('carpark_viewed', { carpark_id: c.id });
   picked = c;
   const rates = c.rateLines && c.rateLines.length
     ? `<ul class="rates">${c.rateLines.map(l => { const i = l.indexOf(': '); return `<li><span>${esc(i > 0 ? l.slice(0, i) : 'Rate')}</span><b>${esc(i > 0 ? l.slice(i + 2) : l)}</b></li>`; }).join('')}</ul>`
@@ -522,9 +557,17 @@ $('startHere').onclick = () => {
   try { if (on) localStorage.setItem(VIEW_KEY, 'beta'); else localStorage.removeItem(VIEW_KEY); }
   catch { return toast('This browser will not let the page remember that.'); }
   paintStart();
+  track('ui_click', { target: on ? 'beta_default_on' : 'beta_default_off' }, true);
   toast(on ? 'wheretopark.sg will now open on the 3D map.' : 'wheretopark.sg will open on the classic view.');
 };
 paintStart();
+document.querySelector('a.exit').addEventListener('click', () => track('ui_click', { target: 'beta_back_classic' }, true));
+// One "opened" per page load, with how the visitor got here: their own default, the classic view's card, a shared link, or directly.
+track('app_open', {
+  entry: new URLSearchParams(location.search).has('to') ? 'shared' : startsHere() ? 'default'
+    : document.referrer && new URL(document.referrer).host === location.host ? 'classic' : 'direct',
+  default_view: startsHere(), in_app: IN_APP, wide: WIDE.matches,
+});
 // In the apps, links to other sites (navigation apps, map credits) must be handed to the phone, not opened in the app's own window.
 if (IN_APP) document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href]');
@@ -568,6 +611,7 @@ $('locate').onclick = () => {
     b.classList.remove('busy');
     const lat = pos.coords.latitude, lng = pos.coords.longitude;
     if (lat < 1.15 || lat > 1.49 || lng < 103.55 || lng > 104.1) return toast('wheretopark.sg covers Singapore only.');
+    track('search_submitted', { method: 'near_me' });
     showResults({ label: '', name: 'Your location', lat, lng, kind: 'here' });
   }, err => {
     b.classList.remove('busy');
@@ -660,7 +704,7 @@ $('detail').addEventListener('click', e => {
 });
 $('nav').addEventListener('click', e => {
   const a = e.target.closest('a[data-nav]');
-  if (a) { store.set('toy.nav', a.dataset.nav); closeNavigate(); return; }
+  if (a) { track('navigate_clicked', { provider: a.dataset.nav, carpark_id: picked ? picked.id : '' }, true); store.set('toy.nav', a.dataset.nav); closeNavigate(); return; }
   if (e.target === $('nav') || e.target.closest('#navClose')) closeNavigate();
 });
 $('tilt').onclick = () => { flat = !flat; $('tilt').textContent = flat ? '3D view' : 'Flat map';
