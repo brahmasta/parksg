@@ -19,7 +19,7 @@ export type SiteNavProps = {
   /** Path of the current page, to mark its link. */
   current?: string;
   user?: User | null;
-  /** Opens the Add carpark dialog. The item is hidden without it. */
+  /** No longer used: Add carpark is a link to its page. Kept so callers need no change. */
   onAddCarpark?: () => void;
   /**
    * Called for every in-site link before the browser follows it. Call
@@ -43,7 +43,6 @@ export function SiteNav({
   overlay = false,
   current,
   user = null,
-  onAddCarpark,
   onNavigate,
   mainItems = MAIN_NAV_ITEMS,
   aboutItems = ABOUT_NAV_ITEMS,
@@ -158,28 +157,15 @@ export function SiteNav({
               </a>
             );
           })}
-          {!isNative ? (
-            <a
-              href={ADD_CARPARK_PATH}
-              onClick={go(ADD_CARPARK_PATH)}
-              aria-current={current === ADD_CARPARK_PATH ? "page" : undefined}
-              data-track="nav_add_carpark"
-              className={linkClass(current === ADD_CARPARK_PATH)}
-            >
-              Add carpark
-            </a>
-          ) : (
-            onAddCarpark && (
-              <button
-                type="button"
-                onClick={onAddCarpark}
-                data-track="nav_add_carpark"
-                className={cn(linkClass(false), "cursor-pointer")}
-              >
-                Add carpark
-              </button>
-            )
-          )}
+          <a
+            href={ADD_CARPARK_PATH}
+            onClick={go(ADD_CARPARK_PATH)}
+            aria-current={current === ADD_CARPARK_PATH ? "page" : undefined}
+            data-track="nav_add_carpark"
+            className={linkClass(current === ADD_CARPARK_PATH)}
+          >
+            Add carpark
+          </a>
           {aboutItems.map((item) => {
             const active = current === item.href;
             return (
@@ -240,31 +226,15 @@ export function SiteNav({
                 {item.label}
               </a>
             ))}
-            {!isNative ? (
-              <a
-                href={ADD_CARPARK_PATH}
-                onClick={go(ADD_CARPARK_PATH)}
-                aria-current={current === ADD_CARPARK_PATH ? "page" : undefined}
-                data-track="nav_add_carpark"
-                className="font-heading border-b border-ploy-border-primary py-4 text-2xl font-semibold tracking-tight text-ploy-text-primary"
-              >
-                Add carpark
-              </a>
-            ) : (
-              onAddCarpark && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(false);
-                    onAddCarpark();
-                  }}
-                  data-track="nav_add_carpark"
-                  className="font-heading cursor-pointer border-b border-ploy-border-primary py-4 text-left text-2xl font-semibold tracking-tight text-ploy-text-primary"
-                >
-                  Add carpark
-                </button>
-              )
-            )}
+            <a
+              href={ADD_CARPARK_PATH}
+              onClick={go(ADD_CARPARK_PATH)}
+              aria-current={current === ADD_CARPARK_PATH ? "page" : undefined}
+              data-track="nav_add_carpark"
+              className="font-heading border-b border-ploy-border-primary py-4 text-2xl font-semibold tracking-tight text-ploy-text-primary"
+            >
+              Add carpark
+            </a>
             {aboutItems.map((item) => (
               <a
                 key={item.href}
