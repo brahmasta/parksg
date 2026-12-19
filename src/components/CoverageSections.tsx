@@ -46,7 +46,7 @@ const COVERAGE = {
   layers: [
     { key: 'EV', name: 'EV Charging', provider: 'LTA EVCBatch', value: 'Live · 5 min', desc: 'Charging connectors joined to carparks within 50 m, with live connector status.', colorVar: '--src-ev' },
     { key: 'WALK', name: 'Walking Routes', provider: 'OneMap', value: 'Islandwide', desc: 'Real pedestrian routes & walk times from the carpark entrance to your destination.', colorVar: '--src-ura' },
-    { key: 'MOTO', name: 'HDB Motorcycle Lots', provider: 'r/singapore community map', value: 'Dec 2022', desc: 'Which HDB carparks have motorcycle lots — HDB\'s live feed doesn\'t say. From the "SG Motorcycle Parking" map shared on r/singapore.', colorVar: '--src-hdb' },
+    { key: 'MOTO', name: 'HDB Motorcycle Lots', provider: 'r/singapore community map', value: 'Dec 2022', desc: 'Which HDB carparks have motorcycle lots. HDB\'s live feed doesn\'t say. From the "SG Motorcycle Parking" map shared on r/singapore.', colorVar: '--src-hdb' },
     { key: 'GEO', name: 'Place Search', provider: 'Google Places', value: 'Typeahead', desc: 'Destination autocomplete + nearby supplementary carparks where our feeds have gaps.', colorVar: '--src-lta' },
   ],
 };
@@ -61,12 +61,6 @@ export function CoverageSections() {
   const c = COVERAGE;
   return (
     <section style={{ marginTop: 40 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <span style={{ color: 'var(--accent)', display: 'inline-flex' }}><IconDatabase size={16} stroke={2} /></span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--accent)', letterSpacing: 1, textTransform: 'uppercase', fontWeight: 600 }}>
-          Data coverage
-        </span>
-      </div>
       <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 5vw, 30px)', fontWeight: 600, letterSpacing: -0.6, lineHeight: 1.1 }}>
         Every public carpark in Singapore, from the source.
       </h2>
@@ -114,7 +108,7 @@ export function CoverageSections() {
                   <IconDatabase size={19} stroke={2} />
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-mono)', fontSize: 10.5, fontWeight: 600, color: live ? 'var(--ok)' : 'var(--text-3)', padding: '3px 8px', borderRadius: 999, background: live ? 'var(--ok-bg)' : 'var(--bg-3)' }}>
-                  <span style={{ width: 6, height: 6, borderRadius: 999, background: live ? 'var(--ok)' : 'var(--text-3)' }} /> {live ? 'LIVE' : 'STATIC'}
+                  <span style={{ width: 6, height: 6, borderRadius: 999, background: live ? 'var(--ok)' : 'var(--text-3)' }} /> {live ? 'Live' : 'Static'}
                 </span>
               </div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, letterSpacing: -0.3, marginTop: 14 }}>{s.name}</div>

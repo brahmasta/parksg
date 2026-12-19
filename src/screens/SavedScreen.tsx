@@ -272,19 +272,6 @@ function TopBar({
         <IconChevronLeft size={18} stroke={2} />
       </button>
       <div style={{ flex: 1, minWidth: 0 }}>
-        {eyebrow && (
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 10.5,
-              color: 'var(--text-3)',
-              letterSpacing: 1,
-              textTransform: 'uppercase',
-            }}
-          >
-            {eyebrow}
-          </div>
-        )}
         <div
           style={{
             fontFamily: 'var(--font-display)',
@@ -300,6 +287,18 @@ function TopBar({
         >
           {title}
         </div>
+        {eyebrow && (
+          <div
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: 12.5,
+              color: 'var(--text-2)',
+              marginTop: 2,
+            }}
+          >
+            {eyebrow}
+          </div>
+        )}
       </div>
       {trailing}
     </div>
@@ -387,8 +386,8 @@ function SavedAllEmptyState({
             border: 0,
             padding: '11px 18px',
             borderRadius: 12,
-            background: 'var(--accent)',
-            color: 'var(--accent-on)',
+            background: 'var(--btn-bg)',
+            color: 'var(--btn-text)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -500,8 +499,8 @@ function FilterEmptyState({
           border: 0,
           padding: '9px 16px',
           borderRadius: 999,
-          background: 'var(--accent)',
-          color: 'var(--accent-on)',
+          background: 'var(--btn-bg)',
+          color: 'var(--btn-text)',
           display: 'inline-flex',
           alignItems: 'center',
           gap: 6,

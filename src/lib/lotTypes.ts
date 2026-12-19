@@ -36,6 +36,6 @@ export function vehicleEmptyCopy(vehicles: VehicleFilter[]): { title: string; hi
   const phrase = vehiclePhrase(vehicles);
   return {
     title: `No carparks with ${phrase} lots here`,
-    hint: `No carpark nearby is known to have ${phrase} lots. Others may still have them — we just don't have that data yet.`,
+    hint: `No carpark nearby is known to have ${phrase} lots. Others may still have them. We just don't have that data yet.`,
   };
 }

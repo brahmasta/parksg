@@ -53,6 +53,7 @@ import { parseSearchParams } from './lib/searchUrl';
 import { HomePage } from './pages/home/page';
 import { SearchPage } from './pages/search/page';
 import { AddCarparkDialog } from './components/AddCarparkDialog';
+import { SiteNav, SiteNavSpacer } from './components/sections/site-nav';
 
 /** The pages that only inform: no search state behind them. */
 type InfoPageProps = { user: User | null; onAddCarpark: () => void };
@@ -995,11 +996,34 @@ function App() {
     );
   }
 
+  // On the web the phone pages sit under the site header, like every other
+  // page. A carpark's page is full-screen with its own back button, and the
+  // apps keep their own chrome.
+  const phoneNav = !isNative && screen !== 'detail';
+
   return (
     <div className="psg-frame-wrap">
       <Analytics />
       <div className="psg-frame">
-        <div className="psg-app" data-screen={screen}>
+        <div
+          className="psg-app"
+          data-screen={screen}
+          // Under the site header the screens need only a small gap on top.
+          style={phoneNav ? ({ '--screen-top': '16px' } as React.CSSProperties) : undefined}
+        >
+          {phoneNav && (
+            <>
+              <SiteNav current={`/${screen}`} user={user} onAddCarpark={() => setAddCarparkOpen(true)} />
+              <SiteNavSpacer />
+              <AddCarparkDialog
+                key={addCarparkOpen ? 'add-open' : 'add-closed'}
+                open={addCarparkOpen}
+                onClose={() => setAddCarparkOpen(false)}
+                variant="sheet"
+                user={user}
+              />
+            </>
+          )}
           {body}
 
           <SignOutSheet

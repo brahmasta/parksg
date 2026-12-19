@@ -115,7 +115,7 @@ export function ReportInaccuracyDialog({
           Report submitted
         </div>
         <div style={{ fontSize: 13, color: 'var(--text-2)', maxWidth: 280, lineHeight: 1.45 }}>
-          Thanks for helping improve wheretopark.sg — we&rsquo;ll review it.
+          Thanks for helping improve wheretopark.sg. We&rsquo;ll review it.
         </div>
       </div>
     ) : (
@@ -240,7 +240,7 @@ export function ReportInaccuracyDialog({
         />
 
         {status === 'error' && (
-          <ErrorText>Couldn&rsquo;t submit — please check your connection and try again.</ErrorText>
+          <ErrorText>Couldn&rsquo;t submit. Please check your connection and try again.</ErrorText>
         )}
 
         {/* Actions */}
@@ -275,8 +275,8 @@ export function ReportInaccuracyDialog({
               padding: '12px 18px',
               borderRadius: 12,
               border: 0,
-              background: 'var(--accent)',
-              color: 'var(--accent-on)',
+              background: 'var(--btn-bg)',
+              color: 'var(--btn-text)',
               fontFamily: 'var(--font-display)',
               fontSize: 15,
               fontWeight: 600,

@@ -71,7 +71,7 @@ export class ErrorBoundary extends Component<Props, State> {
       >
         <div style={{ fontSize: 17, fontWeight: 600 }}>Something went wrong</div>
         <div style={{ fontSize: 14, color: '#6b6b6b', maxWidth: 280 }}>
-          The app hit a snag loading. Try again — your saves are safe.
+          The app hit a snag loading. Try again. Your saves are safe.
         </div>
         <button
           onClick={this.handleRetry}

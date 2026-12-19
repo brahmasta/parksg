@@ -48,7 +48,7 @@ export function EVSection({ ev }: { ev: CarparkEV | null | undefined }) {
           <span style={{ color: 'var(--warn)', display: 'inline-flex' }}>
             <IconWarning size={14} stroke={2} />
           </span>
-          Live connector status unavailable — tariff &amp; specs shown
+          Live connector status unavailable. Tariff &amp; specs shown
         </div>
       )}
 
@@ -102,7 +102,6 @@ function EVSectionHeader({ ev, stale }: { ev: CarparkEV; stale: boolean }) {
           fontSize: 10.5,
           color: 'var(--text-3)',
           letterSpacing: 1,
-          textTransform: 'uppercase',
           display: 'inline-flex',
           alignItems: 'center',
           gap: 6,
@@ -300,7 +299,7 @@ function ChargerGroupCard({
             }}
           >
             <AvailabilityDot status={dotStatus} size={7} />
-            {stale ? '— available' : `${avail} of ${total} available`}
+            {stale ? 'Live status unavailable' : `${avail} of ${total} available`}
           </div>
           <div
             style={{

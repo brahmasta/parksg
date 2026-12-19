@@ -263,9 +263,13 @@
    * Every screen written before the redesign reads these. They now point at
    * the tokens above, so those screens take the new palette in both themes
    * without being edited. New code should use the ploy- tokens. */
-  --font-display: var(--font-body);
+  --font-display: var(--font-heading);
   --font-mono: var(--font-body);
   --font-brand: var(--font-heading);
+
+  /* Filled buttons on those screens: mint with dark text, as on the new pages. */
+  --btn-bg: var(--ploy-button-primary-background);
+  --btn-text: var(--ploy-button-primary-text);
 
   --brand: var(--ploy-accent-primary);
   --brand-2: var(--ploy-accent-primary-500);

@@ -100,7 +100,6 @@ export function SavedFeedRow({
               fontFamily: 'var(--font-mono)',
               fontSize: 10,
               letterSpacing: 0.4,
-              textTransform: 'uppercase',
             }}
           >
             <span>{isDestination ? 'Destination' : 'Carpark'}</span>

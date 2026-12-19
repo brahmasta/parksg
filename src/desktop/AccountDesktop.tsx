@@ -55,7 +55,7 @@ function SignedIn({ user, savedCount, onSignOut, onDeleteAccount, onOpenSaved }:
           <div style={{ fontSize: 13, color: 'var(--text-3)', marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.email}</div>
         </div>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '5px 10px', borderRadius: 999, background: 'var(--accent-tint)', color: 'var(--accent)', fontSize: 10.5, fontFamily: 'var(--font-mono)', fontWeight: 600, letterSpacing: 0.5, flexShrink: 0 }}>
-          <span style={{ width: 5, height: 5, borderRadius: 999, background: 'var(--accent)' }} /> SYNCED
+          <span style={{ width: 5, height: 5, borderRadius: 999, background: 'var(--accent)' }} /> Synced
         </span>
       </div>
 
@@ -109,13 +109,13 @@ function SignedOut({ onSignIn }: { onSignIn: () => void }) {
 
       <Group label="What you'll unlock">
         <Perk icon={<IconBookmark filled size={15} />} title="Saved carparks" sub="Bookmark a carpark from any results screen." />
-        <Perk icon={<IconStar size={15} />} title="Saved destinations" sub="Name favourites like Office or Mum's place — one tap to search." />
+        <Perk icon={<IconStar size={15} />} title="Saved destinations" sub="Name favourites like Office or Mum's place, then search in one tap." />
         <Perk icon={<IconCloud size={15} />} title="Synced recents" sub="Recent searches follow you across every device." last />
       </Group>
 
       <div style={{ marginTop: 18, display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--text-3)', lineHeight: 1.5 }}>
         <IconShield size={14} stroke={1.75} />
-        <span>We store your saved carparks and destinations — never your location history or payment details.</span>
+        <span>We store your saved carparks and destinations, never your location history or payment details.</span>
       </div>
     </>
   );
@@ -124,7 +124,7 @@ function SignedOut({ onSignIn }: { onSignIn: () => void }) {
 function Group({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div style={{ marginTop: 26 }}>
-      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--text-3)', letterSpacing: 1, textTransform: 'uppercase' }}>{label}</span>
+      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--text-3)', letterSpacing: 1 }}>{label}</span>
       <div style={{ marginTop: 10, background: 'var(--bg-1)', border: '0.5px solid var(--line)', borderRadius: 14, overflow: 'hidden' }}>{children}</div>
     </div>
   );

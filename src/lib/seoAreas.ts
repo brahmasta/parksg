@@ -27,7 +27,7 @@ export type SeoArea = {
 };
 
 export const SEO_AREAS: SeoArea[] = [
-  { slug: 'orchard', name: 'Orchard Road', blurb: "Singapore's main shopping belt — ION, Ngee Ann City, 313@Somerset.", lat: 1.3036, lng: 103.8318, radiusM: 700 },
+  { slug: 'orchard', name: 'Orchard Road', blurb: "Singapore's main shopping belt: ION, Ngee Ann City, 313@Somerset.", lat: 1.3036, lng: 103.8318, radiusM: 700 },
   { slug: 'marina-bay', name: 'Marina Bay', blurb: 'Marina Bay Sands, Gardens by the Bay and the CBD waterfront.', lat: 1.2834, lng: 103.8607, radiusM: 900 },
   { slug: 'harbourfront', name: 'HarbourFront', blurb: 'VivoCity, HarbourFront Centre and the Sentosa gateway.', lat: 1.2653, lng: 103.8220, radiusM: 700 },
   { slug: 'cbd', name: 'the CBD (Raffles Place)', blurb: 'Raffles Place, Shenton Way and the central business district.', lat: 1.2840, lng: 103.8510, radiusM: 800 },

@@ -326,7 +326,7 @@ function SignedOutBody({
           <PerkRow
             icon={<IconStar size={15} />}
             title="Saved destinations"
-            sub="Name favourites like Office or Mum's place — one tap to search."
+            sub="Name favourites like Office or Mum's place, then search in one tap."
           />
           <PerkRow
             icon={<IconCloud size={15} />}
@@ -351,7 +351,7 @@ function SignedOutBody({
       >
         <IconShield size={13} stroke={1.75} />
         <span>
-          We store your saved carparks and destinations — never your location
+          We store your saved carparks and destinations, never your location
           history or payment details.
         </span>
       </div>
@@ -400,8 +400,8 @@ function SignedInBody({
             width: 52,
             height: 52,
             borderRadius: 14,
-            background: 'var(--accent)',
-            color: 'var(--accent-on)',
+            background: 'var(--btn-bg)',
+            color: 'var(--btn-text)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -464,10 +464,10 @@ function SignedInBody({
               width: 5,
               height: 5,
               borderRadius: 999,
-              background: 'var(--accent)',
+              background: 'var(--btn-bg)',
             }}
           />
-          SYNCED
+          Synced
         </span>
       </div>
 
@@ -721,7 +721,6 @@ function MonoLabel({ children }: { children: ReactNode }) {
         fontSize: 10.5,
         color: 'var(--text-3)',
         letterSpacing: 1,
-        textTransform: 'uppercase',
       }}
     >
       {children}

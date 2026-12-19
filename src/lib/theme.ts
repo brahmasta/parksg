@@ -40,7 +40,7 @@ export const THEME_OPTIONS: { id: ThemePref; label: string; blurb: string }[] = 
   {
     id: 'auto',
     label: 'Auto',
-    blurb: 'Follows your device — dark at night if your phone is set that way.',
+    blurb: 'Follows your device: dark at night if your phone is set that way.',
   },
   {
     id: 'light',

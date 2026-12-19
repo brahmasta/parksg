@@ -76,7 +76,7 @@ export function RateGridEditor<T extends EditableRate>({
               </tr>
             ))}
             {rates.length === 0 && (
-              <tr><td colSpan={12} style={{ color: 'var(--text-3)', padding: 10 }}>No rate rows yet — add one with “+ Add row”.</td></tr>
+              <tr><td colSpan={12} style={{ color: 'var(--text-3)', padding: 10 }}>No rate rows yet. Add one with “+ Add row”.</td></tr>
             )}
           </tbody>
         </table>

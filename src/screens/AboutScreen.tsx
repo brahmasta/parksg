@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Wordmark } from '../components/Wordmark';
+import { Logo } from '../components/ui/logo';
+import { isNative } from '../lib/platform';
 import { CoverageSections } from '../components/CoverageSections';
 import { FOUNDER_NOTE, FOUNDER_NOTE_TITLE, FOUNDER_LINKEDIN_URL, FOUNDER_SIGNOFF, FOUNDER_X_URL } from '../lib/aboutCopy';
 import { IconChevronLeft } from '../components/icons';
@@ -52,11 +53,11 @@ export function AboutScreen({ onBack }: AboutScreenProps) {
         </button>
         <span
           style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: 10.5,
-            color: 'var(--text-3)',
-            letterSpacing: 1,
-            textTransform: 'uppercase',
+            fontFamily: 'var(--font-brand)',
+            fontSize: 22,
+            fontWeight: 600,
+            letterSpacing: -0.4,
+            color: 'var(--text-1)',
           }}
         >
           About
@@ -67,9 +68,12 @@ export function AboutScreen({ onBack }: AboutScreenProps) {
       <div style={{ flex: 1, overflow: 'auto', padding: '0 16px 24px' }}>
         {/* Hero */}
         <section style={{ paddingTop: 18, paddingBottom: 14 }}>
-          <div style={{ marginBottom: 14 }}>
-            <Wordmark size={19} />
-          </div>
+          {/* The web shows the logo in the site header above. */}
+          {isNative && (
+            <div style={{ marginBottom: 14 }}>
+              <Logo />
+            </div>
+          )}
           <p
             style={{
               margin: 0,
@@ -128,7 +132,7 @@ export function AboutScreen({ onBack }: AboutScreenProps) {
                 fontWeight: 600,
               }}
             >
-              Say hi on X (@brahmasta) →
+              Say hi on X (@brahmasta)
             </a>
             <a
               href={FOUNDER_LINKEDIN_URL}
@@ -143,7 +147,7 @@ export function AboutScreen({ onBack }: AboutScreenProps) {
                 fontWeight: 600,
               }}
             >
-              Connect on LinkedIn →
+              Connect on LinkedIn
             </a>
           </div>
         </Section>
@@ -162,7 +166,7 @@ export function AboutScreen({ onBack }: AboutScreenProps) {
           >
             Carpark &amp; availability data © Singapore Land Transport
             Authority, HDB and URA, under the Singapore Open Data Licence. Rates
-            are estimates — always check the signboard.
+            are estimates. Check the signs at the carpark.
           </p>
         </Section>
       </div>
@@ -189,7 +193,6 @@ function Section({
           fontWeight: 500,
           color: 'var(--text-3)',
           letterSpacing: 1,
-          textTransform: 'uppercase',
         }}
       >
         {title}

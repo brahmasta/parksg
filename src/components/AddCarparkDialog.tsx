@@ -70,7 +70,7 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
         </span>
         <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, color: 'var(--text-1)' }}>Sent for review</div>
         <div style={{ fontSize: 13, color: 'var(--text-2)', maxWidth: 300, lineHeight: 1.45 }}>
-          Thanks — an admin will review this carpark before it&rsquo;s added to wheretopark.sg.
+          Thanks. An admin will review this carpark before it&rsquo;s added to wheretopark.sg.
         </div>
       </div>
     ) : (
@@ -131,7 +131,7 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
         <input id="ac-lots" inputMode="numeric" value={totalLots} onChange={(e) => setTotalLots(e.target.value.replace(/[^0-9]/g, ''))} placeholder="If you know it" style={fieldStyle} />
 
         <div style={{ margin: '16px 0 4px' }}>
-          <RateGridEditor rates={rates} setRates={setRates} makeBlank={blankEditableRate} note="Optional — add the rate schedule if you know it. Amounts in dollars; times 24h HH:MM." />
+          <RateGridEditor rates={rates} setRates={setRates} makeBlank={blankEditableRate} note="Optional. Add the rate schedule if you know it. Amounts in dollars; times 24h HH:MM." />
         </div>
 
         <Label htmlFor="ac-note">Note for the reviewer (optional)</Label>
@@ -152,13 +152,13 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
           </>
         )}
 
-        {status === 'error' && <ErrorText>Couldn&rsquo;t submit — please check your connection and try again.</ErrorText>}
+        {status === 'error' && <ErrorText>Couldn&rsquo;t submit. Please check your connection and try again.</ErrorText>}
 
         <div style={{ display: 'flex', gap: 10, marginTop: 18 }}>
           <button type="button" onClick={onClose} disabled={status === 'submitting'} style={{ appearance: 'none', flex: '0 0 auto', padding: '12px 18px', borderRadius: 12, border: '0.5px solid var(--line-strong)', background: 'var(--bg-1)', color: 'var(--text-2)', fontSize: 14, fontWeight: 600, cursor: status === 'submitting' ? 'default' : 'pointer' }}>
             Cancel
           </button>
-          <button type="button" onClick={submit} disabled={status === 'submitting'} data-track="add_carpark_submit" style={{ appearance: 'none', flex: 1, padding: '12px 18px', borderRadius: 12, border: 0, background: 'var(--accent)', color: 'var(--accent-on)', fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, cursor: status === 'submitting' ? 'wait' : 'pointer', opacity: status === 'submitting' ? 0.7 : 1 }}>
+          <button type="button" onClick={submit} disabled={status === 'submitting'} data-track="add_carpark_submit" style={{ appearance: 'none', flex: 1, padding: '12px 18px', borderRadius: 12, border: 0, background: 'var(--btn-bg)', color: 'var(--btn-text)', fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, cursor: status === 'submitting' ? 'wait' : 'pointer', opacity: status === 'submitting' ? 0.7 : 1 }}>
             {status === 'submitting' ? 'Submitting…' : 'Submit for review'}
           </button>
         </div>

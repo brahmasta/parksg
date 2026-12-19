@@ -20,7 +20,7 @@ export function DegradedBanner({ onRetry }: { onRetry: () => void }) {
         <IconWarning size={16} stroke={2} />
       </span>
       <div style={{ flex: 1, fontSize: 12.5, lineHeight: 1.35 }}>
-        Live availability unavailable — showing rates only.
+        Live availability unavailable. Showing rates only.
       </div>
       <button
         onClick={onRetry}

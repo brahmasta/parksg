@@ -72,22 +72,25 @@ export function cheapestWeekdayEstimate(
 const SEO_STYLE = `<style id="seo-style">
 :root{color-scheme:light dark}
 #root>main *{box-sizing:border-box}
-#root>main{max-width:720px;margin:0 auto;padding:24px 18px 64px;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-#root>main header a{font-weight:700;text-decoration:none;font-size:18px}
-#root>main h1{font-size:26px;line-height:1.2;margin:18px 0 6px}
-#root>main h2{font-size:18px;margin:28px 0 8px}
-#root>main h3{font-size:15px;margin:16px 0 4px}
-#root>main .muted{opacity:.7}
-#root>main .cta{display:inline-block;margin:18px 0;padding:11px 18px;border-radius:10px;background:#0a84ff;color:#fff;text-decoration:none;font-weight:600}
+#root>main{max-width:720px;margin:0 auto;padding:24px 20px 64px;font:16px/1.6 'Plus Jakarta Sans Variable','Helvetica Neue',system-ui,sans-serif}
+#root>main header a{font:700 19px/1 'Space Grotesk Variable','Helvetica Neue',system-ui,sans-serif;letter-spacing:-.4px;text-decoration:none;color:inherit}
+#root>main h1,#root>main h2,#root>main h3{font-family:'Space Grotesk Variable','Helvetica Neue',system-ui,sans-serif;letter-spacing:-.02em}
+#root>main h1{font-size:34px;line-height:1.1;margin:22px 0 8px}
+#root>main h2{font-size:20px;margin:30px 0 8px}
+#root>main h3{font-size:16px;margin:18px 0 4px}
+#root>main a{color:oklch(0.44 0.075 185);text-underline-offset:3px}
+#root>main .muted{opacity:.72}
+#root>main .cta{display:inline-block;margin:18px 0;padding:13px 22px;border-radius:14px;background:oklch(0.822 0.145 176.4);color:oklch(0.22 0.035 186);text-decoration:none;font-weight:600}
 #root>main table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
-#root>main th,#root>main td{text-align:left;padding:7px 10px;border-bottom:1px solid #8883}
+#root>main th,#root>main td{text-align:left;padding:8px 10px;border-bottom:1px solid #8883}
 #root>main ul.cards{list-style:none;padding:0;margin:8px 0}
 #root>main ul.cards li{padding:12px 0;border-bottom:1px solid #8883}
 #root>main ul.cards a{font-weight:600;text-decoration:none}
 #root>main ul.areas{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px}
-#root>main ul.areas a{display:inline-block;padding:6px 12px;border:1px solid #8884;border-radius:999px;text-decoration:none;font-size:14px}
+#root>main ul.areas a{display:inline-block;padding:8px 14px;border:1px solid #8884;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:inherit}
 #root>main .est{font-variant-numeric:tabular-nums}
 #root>main footer{margin-top:40px;font-size:14px}
+@media (prefers-color-scheme:dark){#root>main a{color:oklch(0.75 0.12 183)}}
 </style>`;
 
 type HeadOpts = {
@@ -126,7 +129,7 @@ function pageBody(inner: string): string {
   return `<main>
 <header><a href="/">${SITE_NAME}</a> <span class="muted">· Singapore parking rates</span></header>
 ${inner}
-<footer class="muted">Live availability and turn-by-turn search are in the app. Rates shown are estimates — confirm at the gantry.</footer>
+<footer class="muted">Live availability and turn-by-turn search are in the app. Rates shown are estimates. Check the signs at the carpark.</footer>
 </main>`;
 }
 
@@ -271,7 +274,7 @@ export function renderCarparkPage(
   const firstRow = cp.rates.weekday[0] ?? cp.rates.saturday[0] ?? cp.rates.sundayPH[0];
   const staleNote =
     firstRow?.source === 'LTA_DATAGOV'
-      ? '<p class="muted">Rates are from LTA’s November 2018 snapshot and may have changed — check at the gantry.</p>'
+      ? '<p class="muted">Rates are from LTA’s November 2018 snapshot and may have changed. Check the signs at the carpark.</p>'
       : '';
 
   const nearbyHtml =
@@ -374,7 +377,7 @@ function areaFaq(
       q: `How much is parking near ${area.name}?`,
       a:
         cheapPrice && cheapName
-          ? `The cheapest carpark we track near ${area.name} is ${cheapName}, from about ${cheapPrice}/hr on a weekday (estimate — confirm at the gantry). wheretopark.sg compares ${count} carparks in the area so you can pick the cheapest.`
+          ? `The cheapest carpark we track near ${area.name} is ${cheapName}, from about ${cheapPrice}/hr on a weekday (an estimate, so check the signs at the carpark). wheretopark.sg compares ${count} carparks in the area so you can pick the cheapest.`
           : `wheretopark.sg compares ${count} carparks near ${area.name} with weekday, Saturday and Sunday/PH rates so you can find the cheapest before you drive.`,
     },
     {

@@ -93,7 +93,7 @@ export function SuggestEditDialog({
           Sent for review
         </div>
         <div style={{ fontSize: 13, color: 'var(--text-2)', maxWidth: 300, lineHeight: 1.45 }}>
-          Thanks for helping improve wheretopark.sg — an admin will review your suggested changes before they go live.
+          Thanks for helping improve wheretopark.sg. An admin will review your suggested changes before they go live.
         </div>
       </div>
     ) : (
@@ -183,7 +183,7 @@ export function SuggestEditDialog({
         )}
 
         {status === 'error' && (
-          <ErrorText>Couldn&rsquo;t submit — please check your connection and try again.</ErrorText>
+          <ErrorText>Couldn&rsquo;t submit. Please check your connection and try again.</ErrorText>
         )}
 
         <div style={{ display: 'flex', gap: 10, marginTop: 18 }}>
@@ -200,7 +200,7 @@ export function SuggestEditDialog({
             onClick={submit}
             disabled={status === 'submitting'}
             data-track="suggest_edit_submit"
-            style={{ appearance: 'none', flex: 1, padding: '12px 18px', borderRadius: 12, border: 0, background: 'var(--accent)', color: 'var(--accent-on)', fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, cursor: status === 'submitting' ? 'wait' : 'pointer', opacity: status === 'submitting' ? 0.7 : 1 }}
+            style={{ appearance: 'none', flex: 1, padding: '12px 18px', borderRadius: 12, border: 0, background: 'var(--btn-bg)', color: 'var(--btn-text)', fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, cursor: status === 'submitting' ? 'wait' : 'pointer', opacity: status === 'submitting' ? 0.7 : 1 }}
           >
             {status === 'submitting' ? 'Submitting…' : 'Submit for review'}
           </button>
