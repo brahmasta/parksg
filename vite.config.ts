@@ -18,6 +18,7 @@ function seoRewrite(rawUrl: string): string {
   const area = pathOnly.match(/^\/parking-near\/([^/]+)\/?$/)
   if (area) return `/api/parking-near?area=${encodeURIComponent(decodeURIComponent(area[1]))}`
   if (pathOnly === '/sitemap.xml') return '/api/sitemap'
+  if (pathOnly === '/mcp') return '/api/parking-mcp'
   return rawUrl
 }
 
