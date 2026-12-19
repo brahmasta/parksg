@@ -11,7 +11,7 @@ import { getHdbAvailability } from '../lib/api/hdb';
 import { getLtaCarparks } from '../lib/api/lta';
 import { getJustParkLots } from '../lib/api/justpark';
 import { geocode, type GeocodedPlace } from '../lib/api/oneMap';
-import { nearbyParking, type NearbyGooglePlace } from '../lib/api/googlePlaces';
+import { nearbyParking, resolveText, type NearbyGooglePlace } from '../lib/api/googlePlaces';
 import { filterNewGooglePlaces, googlePlaceToCarpark } from '../lib/googleCarpark';
 import { GOOGLE_GAP_THRESHOLD } from '../lib/config';
 import { evSnapshotAgeMinutes, fetchEvAvailability } from '../lib/api/ltaEv';
@@ -77,6 +77,22 @@ const LOADING: SearchResult = {
  * very first render — so the app boots straight into the results screen with no
  * home-screen flash before an effect redirects.
  */
+/** A typed place name to coordinates: the place search the search box uses,
+ *  then OneMap's address search if that finds nothing or fails. */
+async function lookUpPlace(query: string): Promise<GeocodedPlace | null> {
+  const place = await resolveText(query).catch(() => null);
+  if (place) {
+    return {
+      label: place.label,
+      address: place.address,
+      postal: extractSgPostal(place.address) ?? '',
+      lat: place.lat,
+      lng: place.lng,
+    };
+  }
+  return geocode(query);
+}
+
 export function useCarparks(initialTrigger: Trigger | null = null) {
   const [trigger, setTrigger] = useState<Trigger | null>(initialTrigger);
   const [radiusM, setRadiusM] = useState<number>(DEFAULT_RADIUS_M);
@@ -208,7 +224,7 @@ export function useCarparks(initialTrigger: Trigger | null = null) {
                 lng: t.lng,
               }
             : // One dropped request should not dead-end the search.
-              await retryOnce(() => geocode(t.query)).catch(() => {
+              await retryOnce(() => lookUpPlace(t.query)).catch(() => {
                 geocodeFailed = true;
                 return null;
               });

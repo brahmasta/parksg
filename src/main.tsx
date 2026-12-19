@@ -12,6 +12,7 @@ import { installExternalLinkHandler } from './lib/openExternal.ts';
 import { initNativeShell } from './lib/nativeShell.ts';
 import { restoreNativeStorage } from './lib/storage.ts';
 import { followLaunchUrl, listenForAppLinks } from './lib/deepLinks.ts';
+import { installLinkRouting } from './lib/router.ts';
 import App from './App.tsx';
 import { AdminApp } from './admin/AdminApp.tsx';
 import { ErrorBoundary } from './components/ErrorBoundary.tsx';
@@ -43,6 +44,9 @@ function boot() {
   installExternalLinkHandler();
   initNativeShell();
   listenForAppLinks();
+  // In-app links change the page without a reload. The admin panel is its own
+  // surface and keeps normal links.
+  if (!isAdmin) installLinkRouting();
 
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

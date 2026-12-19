@@ -8,12 +8,13 @@ import { AddCarparkDialog } from '../components/AddCarparkDialog';
 import { SiteNav, SiteNavSpacer } from '../components/sections/site-nav';
 import { ABOUT_NAV_ITEMS } from '../components/sections/nav-items';
 import { LINKS } from '../lib/links';
+import { navigate, useNavigation } from '../lib/router';
 import type { SignInProvider } from '../lib/nativeAuth';
 
 type DesktopRoute = 'find' | 'saved' | 'about' | 'account';
 
-// The shell's routes as the header's link paths. The header's links are real
-// anchors; the shell handles the ones it owns and lets the rest load.
+// The shell's routes and their URLs. Any other path (a `/parking-near/` or
+// `/carpark/` page) shows Find parking.
 const ROUTE_PATH: Record<DesktopRoute, string> = {
   find: LINKS.findParking,
   saved: LINKS.saved,
@@ -21,7 +22,6 @@ const ROUTE_PATH: Record<DesktopRoute, string> = {
   account: LINKS.account,
 };
 const PATH_ROUTE: Record<string, DesktopRoute> = {
-  '/': 'find',
   ...Object.fromEntries(Object.entries(ROUTE_PATH).map(([route, path]) => [path, route as DesktopRoute])),
 };
 // Features, FAQ and Contact join the About menu when those pages exist.
@@ -43,7 +43,12 @@ export type DesktopShellProps = {
  * All data + handlers are shared with the phone flow (passed down from App).
  */
 export function DesktopShell({ find, saved, user, savedItemCount, onSignIn, onRequestSignOut, onDeleteAccount }: DesktopShellProps) {
-  const [route, setRoute] = useState<DesktopRoute>('find');
+  // The route is the URL: the header's links and the back button drive it.
+  const nav = useNavigation();
+  const route: DesktopRoute = PATH_ROUTE[nav.path] ?? 'find';
+  const setRoute = (next: DesktopRoute) => {
+    if (next !== route) navigate(ROUTE_PATH[next]);
+  };
   const [addOpen, setAddOpen] = useState(false);
 
   return (
@@ -53,12 +58,6 @@ export function DesktopShell({ find, saved, user, savedItemCount, onSignIn, onRe
         user={user}
         aboutItems={ABOUT_ITEMS}
         onAddCarpark={() => setAddOpen(true)}
-        onNavigate={(href, event) => {
-          const next = PATH_ROUTE[href];
-          if (!next) return;
-          event.preventDefault();
-          setRoute(next);
-        }}
       />
       <SiteNavSpacer />
 

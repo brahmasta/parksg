@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties } from 'react';
+import { type CSSProperties } from 'react';
 import type {
   MergedSaveItem,
   RecentDestination,
@@ -10,7 +10,7 @@ import { PlaceAutocomplete } from '../components/PlaceAutocomplete';
 import type { ResolvedPlace } from '../lib/api/googlePlaces';
 import { ThemeToggleButton } from '../components/ThemeToggleButton';
 import { Wordmark } from '../components/Wordmark';
-import { pickHeroCopy } from '../lib/heroCopy';
+import { HERO_COPY } from '../lib/heroCopy';
 import { HomeRecentSection, HomeSavedSection } from '../components/HomeSections';
 import {
   IconInfo,
@@ -70,7 +70,7 @@ export function HomeScreen({
 }) {
   // Pick one hero variant per mount and lock it in — no churn while the
   // user is on the screen. Random on each fresh app load.
-  const hero = useMemo(() => pickHeroCopy(), []);
+  const hero = HERO_COPY;
 
   return (
     <div

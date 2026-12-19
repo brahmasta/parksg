@@ -204,7 +204,11 @@ export function RealResultsMap({ carparks, cheapestId, duration, onSelect, degra
     }
 
     // Make sure tiles render after container layout settles.
-    setTimeout(() => map.invalidateSize(), 50);
+    // Skipped if the map was removed meanwhile (the page changed).
+    const settle = setTimeout(() => {
+      if (mapRef.current === map) map.invalidateSize();
+    }, 50);
+    return () => clearTimeout(settle);
   }, [carparks, cheapestId, duration, degraded, destinationCoords, destinationLabel, costOf, activeId, walkGeometry]);
 
   return (

@@ -20,7 +20,7 @@ import { vehicleEmptyCopy } from '../lib/lotTypes';
 import { useWalkRoute } from '../hooks/useWalkRoute';
 import { useCarparkNavigation } from '../hooks/useCarparkNavigation';
 import { RadiusSelect } from '../components/RadiusSelect';
-import { pickHeroCopy } from '../lib/heroCopy';
+import { HERO_COPY } from '../lib/heroCopy';
 import { AppFooter } from '../components/AppFooter';
 import { BetaInvite } from '../components/BetaInvite';
 import { HomeRecentSection, HomeSavedSection } from '../components/HomeSections';
@@ -409,7 +409,7 @@ function LandingDesktop({
   onOpenAccount: () => void;
 }) {
   // Same hero copy as the phone home, locked per mount.
-  const hero = useMemo(() => pickHeroCopy(), []);
+  const hero = HERO_COPY;
   return (
     <main className="psg-screen" style={{ flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', justifyContent: 'center' }}>
       <div style={{ width: '100%', maxWidth: 560, padding: '64px 24px 80px' }}>

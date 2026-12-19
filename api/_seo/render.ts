@@ -524,11 +524,10 @@ export function renderHomePage(): RenderedPage {
   ).join('')}</ul>`;
 
   const inner = `
-<h1>Find cheap parking in Singapore before you leave</h1>
-<p>Compare carpark rates and live availability across Singapore. ${escapeHtml(
-    'wheretopark.sg',
-  )} ranks the cheapest carparks near any destination using live HDB, URA and LTA data — so you know where to park before you drive.</p>
-<h2>Browse parking by area</h2>
+<h1>Circle less. Pay less.</h1>
+<p>See what parking will cost for your stay, and which carparks have free lots, before you leave.</p>
+<p>Free on iPhone and Android, with live lots on CarPlay. Prices are estimates. Check the signs at the carpark.</p>
+<h2>Popular areas</h2>
 ${areaLinks}
 ${faqHtml(HOME_FAQ)}
 `;

@@ -53,6 +53,10 @@ import { isNative } from './lib/platform';
 import type { SignInProvider } from './lib/nativeAuth';
 import { Spinner } from './components/atoms';
 import { persist } from './lib/storage';
+import { replaceUrl, useNavigation, type NavState } from './lib/router';
+import { parseSearchParams } from './lib/searchUrl';
+import { HomePage } from './pages/home/page';
+import { AddCarparkDialog } from './components/AddCarparkDialog';
 
 const VIEW_MODE_KEY = 'psg.viewMode';
 const AVAILABLE_ONLY_KEY = 'psg.availableOnly';
@@ -88,7 +92,25 @@ type InitialRoute =
   | { kind: 'saved' }
   | null;
 
+/** Where each app page sits in the phone flow. */
+const PATH_SCREEN: Record<string, Screen> = {
+  '/saved': 'saved',
+  '/about': 'about',
+  '/account': 'account',
+};
+
 function parseInitialRoute(): InitialRoute {
+  const route = readInitialRoute();
+  // `/` is the marketing homepage on the web. A deep link that lands there
+  // (`/?cp=`, `/?to=`, `/?q=`, an app shortcut) opens the app instead, so it
+  // moves to /search with its parameters before anything renders.
+  if (route && !isNative && window.location.pathname === '/') {
+    replaceUrl('/search' + window.location.search);
+  }
+  return route;
+}
+
+function readInitialRoute(): InitialRoute {
   if (typeof window === 'undefined') return null;
   const { pathname, search } = window.location;
   const params = new URLSearchParams(search);
@@ -108,8 +130,13 @@ function parseInitialRoute(): InitialRoute {
   const cpMatch = /^\/carpark\/([^/]+)\/?$/.exec(pathname);
   if (cpMatch) return { kind: 'carpark', slug: decodeURIComponent(cpMatch[1]) };
 
-  const q = params.get('q')?.trim();
-  if (q) return { kind: 'query', q };
+  // A results link: `?q=<place>&lat=&lng=` (+ optional `cp`). With coordinates
+  // it is the same thing as a shared link below; a bare `q` is looked up.
+  const place = parseSearchParams(search);
+  if (place.q && place.lat != null && place.lng != null) {
+    return { kind: 'share', cpId: place.cp, dest: place.q, lat: place.lat, lng: place.lng };
+  }
+  if (place.q) return { kind: 'query', q: place.q };
 
   // Shared link: `?to=lat,lng` (+ optional `cp`, `dest`) restores the carpark
   // and the walk distance to the shared destination.
@@ -150,8 +177,9 @@ function App() {
             : 'results'
           : initialRoute?.kind === 'saved'
             ? 'saved'
-            : 'home',
+            : (PATH_SCREEN[window.location.pathname] ?? 'home'),
   );
+  const nav = useNavigation();
   const [destinationInput, setDestinationInput] = useState<string>(() =>
     initialRoute?.kind === 'query'
       ? initialRoute.q
@@ -345,7 +373,7 @@ function App() {
     searchStartedByUser.current = true;
     trackEvent('search_submitted', { via: 'carpark_page' });
     if (!isNative) {
-      window.history.replaceState(null, '', place.areaSlug ? `/parking-near/${place.areaSlug}` : '/');
+      replaceUrl(place.areaSlug ? `/parking-near/${place.areaSlug}` : '/search');
     }
     setSelectedCarpark(null);
     setScreen('results');
@@ -751,13 +779,48 @@ function App() {
 
       // `?q=<query>` powered the search via the initial trigger; just tidy the
       // URL so a refresh/share doesn't carry the param.
-      if (route.kind === 'query') stripParam('q');
+      // On /search the place stays in the URL, which is the link to share.
+      if (route.kind === 'query' && window.location.pathname !== '/search') stripParam('q');
 
       // `area`: the initial trigger already ran the search and the clean
       // `/parking-near/:slug` URL is already correct and shareable — nothing
       // more to do here.
     })();
   }, [initialRoute, loadCarparkById, loadCarparkBySlug, onNearMe]);
+
+  // In-app navigation. A link or the search box changes the URL; this puts the
+  // matching screen up. `/search?q=&lat=&lng=` starts that search; the other
+  // app pages map straight to a screen. Cold loads are handled above.
+  useEffect(() => {
+    if (nav.seq === 0) return;
+    const pageScreen = PATH_SCREEN[nav.path];
+    if (pageScreen) {
+      // The URL is the outside system here: the screen follows it.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setScreen(pageScreen);
+      return;
+    }
+    if (nav.path !== '/search') return;
+    const place = parseSearchParams(nav.search);
+    if (!place.q) {
+      // Plain /search: the search home, unless a search is already up.
+      setScreen((s) => (s === 'results' || s === 'detail' ? s : 'home'));
+      return;
+    }
+    const via = (window.history.state as NavState)?.via;
+    searchStartedByUser.current = !!via;
+    trackEvent('search_submitted', { via: via ?? 'link' });
+    resultsScrollRef.current = 0;
+    setSelectedCarpark(null);
+    setDestinationInput(place.q);
+    setScreen('results');
+    if (place.lat != null && place.lng != null) searchAtCoords(place.q, place.lat, place.lng);
+    else search(place.q);
+    // Keyed on the navigation alone: `search` and `searchAtCoords` are stable.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nav.seq]);
+
+  const [addCarparkOpen, setAddCarparkOpen] = useState(false);
 
   const openSaveDestSheet = useCallback(() => {
     if (!result.destination) return;
@@ -793,6 +856,26 @@ function App() {
       saves.isDestinationSaved(result.destination.address)
     );
   }, [result.destination, saves]);
+
+  // ── Homepage ────────────────────────────────────────────────────────
+  // `/` on the web, at every width. The apps never show it: they open on
+  // search. Its search box and area chips go to /search.
+  if (!isNative && nav.path === '/') {
+    return (
+      <>
+        <Analytics />
+        <HomePage user={user} onAddCarpark={() => setAddCarparkOpen(true)} />
+        <AddCarparkDialog
+          key={addCarparkOpen ? 'add-open' : 'add-closed'}
+          open={addCarparkOpen}
+          onClose={() => setAddCarparkOpen(false)}
+          variant={isDesktop ? 'modal' : 'sheet'}
+          user={user}
+        />
+        <Toast toast={toast} bottomOffset={28} />
+      </>
+    );
+  }
 
   // ── Desktop/tablet shell (≥768px) ───────────────────────────────────
   // Shares every data hook + handler with the phone flow; only the
