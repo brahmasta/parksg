@@ -40,7 +40,7 @@ export function SiteFooter({ columns = DEFAULT_FOOTER_COLUMNS }: { columns?: Foo
       <Container className="py-16 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div className="max-w-sm">
-            <a href="/" aria-label="wheretopark.sg home" className="inline-block rounded-button">
+            <a href="/" aria-label="wheretopark.sg home" className="inline-flex min-h-10 items-center rounded-button">
               <Logo tone="inverse" />
             </a>
             <Text tone="inverse-muted" size="sm" className="mt-5">
@@ -51,13 +51,13 @@ export function SiteFooter({ columns = DEFAULT_FOOTER_COLUMNS }: { columns?: Foo
             {columns.map((col) => (
               <div key={col.title}>
                 <p className="font-heading text-sm font-semibold text-ploy-accent-primary">{col.title}</p>
-                <ul className="mt-4 space-y-3">
+                <ul className="mt-2">
                   {col.links.map((link) => (
                     <li key={link.label}>
                       <a
                         href={link.href}
                         {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
-                        className="text-sm break-all text-ploy-text-inverse-secondary underline-offset-4 transition-colors hover:text-ploy-text-inverse hover:underline"
+                        className="inline-flex min-h-10 items-center text-sm [overflow-wrap:anywhere] text-ploy-text-inverse-secondary underline-offset-4 transition-colors hover:text-ploy-text-inverse hover:underline"
                       >
                         {link.label}
                       </a>

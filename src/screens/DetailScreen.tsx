@@ -261,8 +261,8 @@ export function DetailScreen({
           aria-label="Back"
           style={{
             appearance: 'none',
-            width: 36,
-            height: 36,
+            width: 40,
+            height: 40,
             borderRadius: 999,
             background: 'var(--bg-1)',
             border: '0.5px solid var(--line-strong)',
@@ -283,8 +283,8 @@ export function DetailScreen({
           aria-label="Share carpark"
           style={{
             appearance: 'none',
-            width: 36,
-            height: 36,
+            width: 40,
+            height: 40,
             borderRadius: 999,
             background: 'var(--bg-1)',
             border: '0.5px solid var(--line-strong)',
@@ -323,7 +323,7 @@ export function DetailScreen({
               fontSize: 12.5,
               fontWeight: 600,
               letterSpacing: -0.1,
-              minHeight: 32,
+              minHeight: 40,
               transition: 'all 140ms ease',
             }}
           >

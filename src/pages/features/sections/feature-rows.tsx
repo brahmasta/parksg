@@ -84,7 +84,7 @@ function Map3dVignette() {
         <Box className="size-6" aria-hidden="true" />
       </span>
       <p className="font-heading text-2xl font-semibold tracking-tight">Try the 3D map</p>
-      <ButtonLink href={LINKS.map3d} target="_blank" rel="noopener" variant="primary" size="sm">
+      <ButtonLink href={LINKS.map3d} target="_blank" rel="noopener" variant="primary" size="md">
         Open the 3D map
       </ButtonLink>
     </div>
@@ -189,7 +189,7 @@ export function FeatureRows({ rows = DEFAULT_ROWS }: { rows?: Row[] }) {
             data-group
             className="feature-rows__row grid items-center gap-10 rounded-card bg-ploy-background-secondary p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-14"
           >
-            <div className={cn(i % 2 === 1 && "lg:order-2")}>
+            <div className={cn("min-w-0", i % 2 === 1 && "lg:order-2")}>
               <Heading size="lg" data-m="split">
                 {row.title}
               </Heading>
@@ -201,7 +201,7 @@ export function FeatureRows({ rows = DEFAULT_ROWS }: { rows?: Row[] }) {
                 ))}
               </div>
             </div>
-            <div data-m="rise" className={cn("mx-auto w-full max-w-lg", i % 2 === 1 && "lg:order-1")}>
+            <div data-m="rise" className={cn("mx-auto w-full max-w-lg min-w-0", i % 2 === 1 && "lg:order-1")}>
               {row.visual}
             </div>
           </article>

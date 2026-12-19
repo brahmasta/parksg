@@ -80,7 +80,7 @@ export function StayPlanner({
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           style={{
-            appearance: 'none', border: 0, background: 'transparent', padding: 0, width: '100%',
+            appearance: 'none', border: 0, background: 'transparent', padding: '11px 0', margin: '-11px 0', width: '100%',
             display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
             cursor: 'pointer', marginBottom: open ? 12 : 0,
           }}

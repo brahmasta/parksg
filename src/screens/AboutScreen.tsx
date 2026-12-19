@@ -37,8 +37,8 @@ export function AboutScreen({ onBack }: AboutScreenProps) {
           data-track="nav_back"
           style={{
             appearance: 'none',
-            width: 36,
-            height: 36,
+            width: 40,
+            height: 40,
             borderRadius: 999,
             background: 'var(--bg-1)',
             border: '0.5px solid var(--line-strong)',
@@ -126,6 +126,9 @@ export function AboutScreen({ onBack }: AboutScreenProps) {
               data-track="founder_x_link"
               style={{
                 alignSelf: 'flex-start',
+                display: 'inline-flex',
+                alignItems: 'center',
+                minHeight: 40,
                 fontSize: 13.5,
                 color: 'var(--accent)',
                 textDecoration: 'none',
@@ -141,6 +144,9 @@ export function AboutScreen({ onBack }: AboutScreenProps) {
               data-track="founder_linkedin_link"
               style={{
                 alignSelf: 'flex-start',
+                display: 'inline-flex',
+                alignItems: 'center',
+                minHeight: 40,
                 fontSize: 13.5,
                 color: 'var(--accent)',
                 textDecoration: 'none',

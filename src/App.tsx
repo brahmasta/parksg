@@ -65,6 +65,7 @@ const INFO_PAGES: Record<string, LazyExoticComponent<(p: InfoPageProps) => JSX.E
 };
 const DEFAULT_TITLE = 'wheretopark.sg — Find parking before you leave';
 const INFO_TITLES: Record<string, string> = {
+  '/search': 'Find parking | wheretopark.sg',
   '/features': 'Features | wheretopark.sg',
   '/faq': 'FAQ | wheretopark.sg',
   '/contact': 'Contact | wheretopark.sg',
@@ -176,11 +177,6 @@ function App() {
             : (PATH_SCREEN[window.location.pathname] ?? 'home'),
   );
   const nav = useNavigation();
-  // The tab title follows the page. Results set their own ("Parking near …").
-  useEffect(() => {
-    if (nav.path === '/search' || /^\/(parking-near|carpark)\//.test(nav.path)) return;
-    document.title = INFO_TITLES[nav.path] ?? DEFAULT_TITLE;
-  }, [nav.path]);
   const [destinationInput, setDestinationInput] = useState<string>(() =>
     initialRoute?.kind === 'query'
       ? initialRoute.q
@@ -232,6 +228,14 @@ function App() {
     loadCarparkById,
     loadCarparkBySlug,
   } = useCarparks(initialTrigger);
+
+  // The tab title follows the page. Results set their own ("Parking near …").
+  useEffect(() => {
+    if (/^\/(parking-near|carpark)\//.test(nav.path)) return;
+    // Results name their place once it is found; until then, the plain title.
+    if (nav.path === '/search' && result.destination) return;
+    document.title = INFO_TITLES[nav.path] ?? DEFAULT_TITLE;
+  }, [nav.path, result.destination]);
 
 
   // Deep-link cold loads open a carpark and resolve a search without anyone

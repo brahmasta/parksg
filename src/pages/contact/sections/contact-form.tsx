@@ -58,7 +58,7 @@ export function ContactForm({ user }: { user: User | null }) {
   return (
     <section ref={ref} className="contact-form bg-ploy-background-primary pb-24 lg:pb-32">
       <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div data-group className="contact-form__panel rounded-card bg-ploy-background-secondary p-6 sm:p-10 lg:col-span-7 lg:p-12">
+        <div data-group className="contact-form__panel min-w-0 rounded-card bg-ploy-background-secondary p-6 sm:p-10 lg:col-span-7 lg:p-12">
           {status === "sent" ? (
             <div role="status" className="flex min-h-96 flex-col justify-center">
               <Heading size="lg">Thanks, it's on its way.</Heading>
@@ -104,7 +104,7 @@ export function ContactForm({ user }: { user: User | null }) {
           )}
         </div>
 
-        <div className="contact-form__aside space-y-6 lg:col-span-5">
+        <div className="contact-form__aside min-w-0 space-y-6 lg:col-span-5">
           <a
             data-group
             href={`mailto:${LINKS.email}`}
@@ -114,7 +114,7 @@ export function ContactForm({ user }: { user: User | null }) {
               <Mail className="size-6" aria-hidden="true" />
             </span>
             <p data-m="fade" className="mt-6 text-ploy-text-inverse/80">Prefer email?</p>
-            <p data-m="fade" className="mt-1 font-heading text-2xl font-semibold tracking-tight underline-offset-4 group-hover:underline group-focus-visible:underline sm:text-3xl">
+            <p data-m="fade" className="mt-1 font-heading text-2xl font-semibold tracking-tight [overflow-wrap:anywhere] underline-offset-4 group-hover:underline group-focus-visible:underline sm:text-3xl">
               {LINKS.email}
             </p>
           </a>

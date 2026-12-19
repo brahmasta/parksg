@@ -53,7 +53,7 @@ export function HomeHero({
                 href={searchHref({ label: area.query })}
                 data-via="area_chip"
                 data-track="hero_area_chip"
-                className="rounded-full border border-ploy-text-inverse/25 px-4 py-2 text-sm font-semibold text-ploy-text-inverse transition-colors hover:border-ploy-accent-primary hover:bg-ploy-accent-primary hover:text-ploy-text-on-accent-primary focus-visible:border-ploy-accent-primary focus-visible:bg-ploy-accent-primary focus-visible:text-ploy-text-on-accent-primary focus-visible:outline-none"
+                className="inline-flex min-h-10 items-center rounded-full border border-ploy-text-inverse/25 px-4 py-2 text-sm font-semibold text-ploy-text-inverse transition-colors hover:border-ploy-accent-primary hover:bg-ploy-accent-primary hover:text-ploy-text-on-accent-primary focus-visible:border-ploy-accent-primary focus-visible:bg-ploy-accent-primary focus-visible:text-ploy-text-on-accent-primary focus-visible:outline-none"
               >
                 {area.label}
               </a>

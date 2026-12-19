@@ -102,8 +102,8 @@ export function SavedScreen({
               data-track="add_destination"
               style={{
                 appearance: 'none',
-                width: 36,
-                height: 36,
+                width: 40,
+                height: 40,
                 borderRadius: 999,
                 background: 'var(--accent-tint-strong)',
                 border: '1px solid var(--accent)',
@@ -256,8 +256,8 @@ function TopBar({
         aria-label="Back"
         style={{
           appearance: 'none',
-          width: 36,
-          height: 36,
+          width: 40,
+          height: 40,
           borderRadius: 999,
           background: 'var(--bg-1)',
           border: '0.5px solid var(--line-strong)',

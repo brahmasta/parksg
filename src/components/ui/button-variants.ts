@@ -21,7 +21,7 @@ export const buttonVariants = cva(
           "border-ploy-border-inverse bg-ploy-neutral-inverse-s0/30 text-ploy-text-inverse hover:border-ploy-accent-primary hover:text-ploy-accent-primary",
       },
       size: {
-        sm: "h-9 px-3.5 text-sm",
+        sm: "h-10 px-3.5 text-sm",
         md: "h-11 px-5 text-sm",
         lg: "h-14 px-6 text-base",
       },

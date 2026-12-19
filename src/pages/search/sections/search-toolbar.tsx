@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { DURATIONS, FILTERS, SORTS, formatDuration, toLocalInput, type FilterKey, type SortKey } from "../lib";
 
 const controlClass =
-  "h-12 rounded-input border border-ploy-input-border bg-ploy-input-background px-3 text-sm font-semibold text-ploy-text-primary transition-colors hover:border-ploy-accent-secondary focus:border-ploy-accent-secondary focus:outline-none focus:ring-4 focus:ring-ploy-accent-primary/30";
+  "h-12 rounded-input border border-ploy-input-border bg-ploy-input-background px-3 text-base font-semibold text-ploy-text-primary transition-colors hover:border-ploy-accent-secondary focus:border-ploy-accent-secondary focus:outline-none focus:ring-4 focus:ring-ploy-accent-primary/30";
 
 /**
  * Results page toolbar, sticky under the nav: compact SearchBox, Arriving (date and time, with a Now reset) and Staying (30 min to 12 hr) controls that re-price every result instantly, then sort (Cheapest, Nearest, Most free lots) and filter chips.
@@ -75,7 +75,7 @@ export function SearchToolbar({
                 <select
                   value={minutes}
                   onChange={(e) => onStay({ ...stay, hours: clampHours(Number(e.target.value) / 60) })}
-                  className={cn(controlClass, "w-32 pt-4")}
+                  className={cn(controlClass, "w-28 pt-4 sm:w-32")}
                 >
                   {durations.map((m) => (
                     <option key={m} value={m}>
@@ -98,7 +98,7 @@ export function SearchToolbar({
                 onClick={() => onSort(s.key)}
                 data-track={`sort_${s.key}`}
                 className={cn(
-                  "h-8 cursor-pointer whitespace-nowrap rounded-[0.65rem] px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-ploy-accent-secondary",
+                  "h-10 cursor-pointer whitespace-nowrap rounded-[0.65rem] px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-ploy-accent-secondary",
                   sort === s.key
                     ? "bg-ploy-neutral-primary-s0 text-ploy-text-primary shadow-[0_1px_3px_var(--ploy-shadow-color)]"
                     : "text-ploy-text-secondary hover:text-ploy-text-primary",

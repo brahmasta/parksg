@@ -1,5 +1,5 @@
 /**
- * Vercel Edge SSR: /features, /faq and /contact.
+ * Vercel Edge SSR: /features, /faq, /contact and /search.
  *
  * Serves the built SPA shell with the page's own title, description and
  * heading injected, and on /faq every question plus FAQPage structured data.

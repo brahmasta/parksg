@@ -6,7 +6,7 @@ import { searchHref } from "@/lib/searchUrl";
 import type { MergedSaveItem, RecentDestination } from "@/lib/types";
 
 const chipClass =
-  "inline-flex cursor-pointer items-center gap-2 rounded-full border border-ploy-border-primary bg-ploy-neutral-primary-s0 px-4 py-2 text-sm font-semibold text-ploy-text-primary transition-colors hover:border-ploy-accent-primary hover:bg-ploy-accent-primary hover:text-ploy-text-on-accent-primary focus-visible:border-ploy-accent-primary focus-visible:bg-ploy-accent-primary focus-visible:text-ploy-text-on-accent-primary focus-visible:outline-none";
+  "inline-flex cursor-pointer items-center gap-2 rounded-full border border-ploy-border-primary bg-ploy-neutral-primary-s0 min-h-10 px-4 py-2 text-sm font-semibold text-ploy-text-primary transition-colors hover:border-ploy-accent-primary hover:bg-ploy-accent-primary hover:text-ploy-text-on-accent-primary focus-visible:border-ploy-accent-primary focus-visible:bg-ploy-accent-primary focus-visible:text-ploy-text-on-accent-primary focus-visible:outline-none";
 
 /**
  * /search with no place yet: headline, the hero-size SearchBox (focused) and every popular area as a one-tap search. Saved places, saved carparks and recent searches follow when there are any.

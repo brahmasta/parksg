@@ -17,8 +17,8 @@ export function AboutDesktop() {
           <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: 'var(--text-1)', fontWeight: 600 }}>
             {FOUNDER_SIGNOFF}
           </p>
-          <a href={FOUNDER_X_URL} target="_blank" rel="noopener noreferrer" data-track="founder_x_link" style={{ alignSelf: 'flex-start', fontSize: 15, color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>Say hi on X (@brahmasta)</a>
-          <a href={FOUNDER_LINKEDIN_URL} target="_blank" rel="noopener noreferrer" data-track="founder_linkedin_link" style={{ alignSelf: 'flex-start', fontSize: 15, color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>Connect on LinkedIn</a>
+          <a href={FOUNDER_X_URL} target="_blank" rel="noopener noreferrer" data-track="founder_x_link" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', minHeight: 40, fontSize: 15, color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>Say hi on X (@brahmasta)</a>
+          <a href={FOUNDER_LINKEDIN_URL} target="_blank" rel="noopener noreferrer" data-track="founder_linkedin_link" style={{ alignSelf: 'flex-start', display: 'inline-flex', alignItems: 'center', minHeight: 40, fontSize: 15, color: 'var(--accent)', textDecoration: 'none', fontWeight: 600 }}>Connect on LinkedIn</a>
         </div>
       </Section>
 

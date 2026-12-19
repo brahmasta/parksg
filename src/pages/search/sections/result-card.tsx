@@ -200,9 +200,9 @@ export function ResultCard({
                   target="_blank"
                   rel="noopener"
                   data-track={`navigate_${provider}`}
-                  className="flex h-11 items-center justify-center gap-1.5 rounded-button bg-ploy-background-inverse px-2 text-sm font-semibold text-ploy-text-inverse transition-colors hover:bg-ploy-neutral-inverse-s3 focus-visible:bg-ploy-neutral-inverse-s3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ploy-accent-secondary"
+                  className="flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-button bg-ploy-background-inverse px-2 text-[0.8125rem] font-semibold text-ploy-text-inverse transition-colors hover:bg-ploy-neutral-inverse-s3 focus-visible:bg-ploy-neutral-inverse-s3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ploy-accent-secondary"
                 >
-                  <Navigation className="size-3.5 text-ploy-accent-primary" aria-hidden="true" />
+                  <Navigation className="size-3.5 text-ploy-accent-primary max-[420px]:hidden" aria-hidden="true" />
                   {MAPS_PROVIDER_LABELS[provider]}
                 </a>
               ))}

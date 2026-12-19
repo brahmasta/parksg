@@ -42,7 +42,7 @@ function Segment({
           aria-pressed={value === opt}
           onClick={() => onChange(opt)}
           className={cn(
-            "h-9 rounded-[0.65rem] px-4 text-sm font-semibold transition-colors",
+            "h-10 rounded-[0.65rem] px-4 text-sm font-semibold transition-colors",
             value === opt
               ? "bg-ploy-neutral-primary-s0 text-ploy-text-primary shadow-[0_1px_3px_var(--ploy-shadow-color)]"
               : "text-ploy-text-secondary hover:text-ploy-text-primary"

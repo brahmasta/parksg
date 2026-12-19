@@ -21,11 +21,11 @@ export function BestPick({ result, duration, onSelect }: { result: Result; durat
     >
       <span className="flex items-start justify-between gap-4">
         <span className="min-w-0">
-          <span className="block text-sm font-semibold text-ploy-accent-primary">Best pick</span>
+          <span className="block text-sm font-semibold text-ploy-accent-primary dark:text-ploy-accent-secondary-800">Best pick</span>
           <span className="mt-1 block font-heading text-2xl leading-tight font-semibold tracking-tight">{result.name}</span>
         </span>
         <span className="shrink-0 text-right">
-          <span className="block font-heading text-3xl leading-none font-semibold tracking-tight text-ploy-accent-primary">
+          <span className="block font-heading text-3xl leading-none font-semibold tracking-tight text-ploy-accent-primary dark:text-ploy-accent-secondary-800">
             {formatCost(result.cost!)}
           </span>
           <span className="mt-1 block text-xs text-ploy-text-inverse/75">for {formatDuration(duration)}</span>
@@ -33,7 +33,7 @@ export function BestPick({ result, duration, onSelect }: { result: Result; durat
       </span>
       <span className="mt-3 block text-sm text-ploy-text-inverse/80">{reason}</span>
       <span className="mt-4 flex flex-wrap items-center gap-3 text-sm">
-        <LotsBadge lots={result.lots} />
+        <LotsBadge lots={result.lots} solid />
         <span className="inline-flex items-center gap-1 text-ploy-text-inverse/80">
           <Footprints className="size-3.5" aria-hidden="true" />
           About {result.walk} min walk

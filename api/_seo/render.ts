@@ -547,7 +547,7 @@ ${faqHtml(HOME_FAQ)}
 
 // ─── features, faq, contact ──────────────────────────────────────────────
 
-export type InfoPageKind = 'features' | 'faq' | 'contact';
+export type InfoPageKind = 'features' | 'faq' | 'contact' | 'search';
 
 const INFO_PAGES: Record<InfoPageKind, { title: string; description: string; h1: string; intro: string }> = {
   features: {
@@ -565,6 +565,13 @@ const INFO_PAGES: Record<InfoPageKind, { title: string; description: string; h1:
     h1: 'Questions drivers ask.',
     intro: 'Prices, free lots, accounts and privacy, answered.',
   },
+  search: {
+    title: 'Find parking | wheretopark.sg',
+    description:
+      'Search any place in Singapore to see nearby carparks, the estimated price for your stay, live free lots and walking time.',
+    h1: 'Where are you parking?',
+    intro: 'Search any place in Singapore to see nearby carparks, the estimated price for your stay, live free lots and walking time.',
+  },
   contact: {
     title: 'Contact | wheretopark.sg',
     description:
@@ -575,7 +582,7 @@ const INFO_PAGES: Record<InfoPageKind, { title: string; description: string; h1:
 };
 
 export function isInfoPage(kind: string | null): kind is InfoPageKind {
-  return kind === 'features' || kind === 'faq' || kind === 'contact';
+  return kind === 'features' || kind === 'faq' || kind === 'contact' || kind === 'search';
 }
 
 /** /features, /faq and /contact: the page's own title and description, its
@@ -588,7 +595,11 @@ export function renderInfoPage(kind: InfoPageKind): RenderedPage {
       ? faq.map(({ q, a }) => `<h2>${escapeHtml(q)}</h2><p class="muted">${escapeHtml(a)}</p>`).join('')
       : kind === 'contact'
         ? '<p><a href="mailto:contact@wheretopark.sg">contact@wheretopark.sg</a></p>'
-        : '';
+        : kind === 'search'
+          ? `<h2>Popular areas</h2><ul class="areas">${SEO_AREAS.map(
+              (ar) => `<li><a href="/parking-near/${ar.slug}">${escapeHtml(ar.name)}</a></li>`,
+            ).join('')}</ul>`
+          : '';
   const inner = `<h1>${escapeHtml(page.h1)}</h1>
 <p class="muted">${escapeHtml(page.intro)}</p>
 ${extra}

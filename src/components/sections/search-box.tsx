@@ -189,7 +189,7 @@ export function SearchBox({ size = "hero", defaultValue = "", onPick, autoFocus,
           onKeyDown={onKeyDown}
           className={cn(
             // 16px or more, so iOS does not zoom the page on focus.
-            "min-w-0 flex-1 bg-transparent font-medium placeholder:text-ploy-text-secondary/80 focus:outline-none focus-visible:!outline-none",
+            "min-w-0 flex-1 self-stretch bg-transparent font-medium placeholder:text-ploy-text-secondary/80 focus:outline-none focus-visible:!outline-none",
             hero ? "text-lg sm:text-xl" : "text-base",
           )}
         />
@@ -202,7 +202,7 @@ export function SearchBox({ size = "hero", defaultValue = "", onPick, autoFocus,
               setItems([]);
               inputRef.current?.focus();
             }}
-            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-ploy-text-secondary hover:bg-ploy-neutral-primary-s3 focus-visible:bg-ploy-neutral-primary-s3 focus-visible:outline-none"
+            className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ploy-text-secondary hover:bg-ploy-neutral-primary-s3 focus-visible:bg-ploy-neutral-primary-s3 focus-visible:outline-none"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -216,7 +216,7 @@ export function SearchBox({ size = "hero", defaultValue = "", onPick, autoFocus,
             "flex shrink-0 cursor-pointer items-center gap-2 rounded-[0.9rem] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-ploy-accent-secondary",
             hero
               ? "h-12 bg-ploy-accent-primary px-3 text-ploy-text-on-accent-primary hover:bg-ploy-accent-primary/85 sm:h-14 sm:px-5"
-              : "h-9 bg-ploy-neutral-primary-s3 px-3 text-sm text-ploy-text-primary hover:bg-ploy-neutral-primary-s4",
+              : "h-10 bg-ploy-neutral-primary-s3 px-3 text-sm text-ploy-text-primary hover:bg-ploy-neutral-primary-s4",
           )}
         >
           {busy === "locate" ? (

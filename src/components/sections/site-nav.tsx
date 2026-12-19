@@ -155,7 +155,7 @@ export function SiteNav({
           onClick={go("/")}
           aria-label="wheretopark.sg home"
           data-track="nav_home_wordmark"
-          className="site-nav__home rounded-button"
+          className="site-nav__home flex min-h-10 items-center rounded-button"
         >
           <Logo tone={light ? "inverse" : "default"} />
         </a>

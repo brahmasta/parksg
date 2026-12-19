@@ -135,6 +135,7 @@ export function CheckinCard({
                 appearance: 'none',
                 flex: 1,
                 padding: '9px 6px',
+                minHeight: 40,
                 borderRadius: 10,
                 border: `0.5px solid color-mix(in srgb, var(${m.colorVar}) 45%, transparent)`,
                 background: `color-mix(in srgb, var(${m.colorVar}) 10%, transparent)`,
