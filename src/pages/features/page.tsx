@@ -1,4 +1,5 @@
 import type { User } from "@/lib/types";
+import { isNative } from "@/lib/platform";
 import { SiteNav } from "@/components/sections/site-nav";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { PageHeader } from "@/components/sections/page-header";
@@ -18,10 +19,10 @@ export function FeaturesPage({ user, onAddCarpark }: PageProps) {
           title="Everything the app does, in plain words."
           intro="Real rates for thousands of carparks across Singapore, live free lots where they're published, and directions to the door."
         >
-          <StoreButtons />
+          {!isNative && <StoreButtons />}
         </PageHeader>
         <FeatureRows />
-        <DownloadCta />
+        {!isNative && <DownloadCta />}
       </main>
       <SiteFooter />
     </div>

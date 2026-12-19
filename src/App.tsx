@@ -100,6 +100,9 @@ const PATH_SCREEN: Record<string, Screen> = {
   '/account': 'account',
 };
 
+/** Pages the URL alone picks, whatever the `screen` state says. */
+const PAGE_PATHS = new Set(['/features', '/faq', '/contact', '/add-carpark']);
+
 function parseInitialRoute(): InitialRoute {
   const route = readInitialRoute();
   // `/` is the marketing homepage on the web. A deep link that lands there
@@ -434,6 +437,8 @@ function App() {
     const handle = CapApp.addListener('backButton', () => {
       const { screen: s, user: u, signOutOpen: open } = backState.current;
       if (open) setSignOutOpen(false);
+      // Features, FAQ, Contact and Add carpark are picked by the URL.
+      else if (PAGE_PATHS.has(window.location.pathname)) navigate('/search');
       else if (s === 'detail') setScreen('results');
       else if (s === 'saved') setScreen(u ? 'account' : 'home');
       else if (s !== 'home') setScreen('home');
@@ -738,8 +743,8 @@ function App() {
   }, [nav.seq]);
 
   const [addCarparkOpen, setAddCarparkOpen] = useState(false);
-  // The web has an Add carpark page; the apps open the form as a sheet.
-  const openAddCarpark = () => (isNative ? setAddCarparkOpen(true) : navigate('/add-carpark'));
+  // Add carpark is a page, on the web and in the apps.
+  const openAddCarpark = () => navigate('/add-carpark');
 
   const openSaveDestSheet = useCallback(() => {
     if (!result.destination) return;
@@ -796,8 +801,8 @@ function App() {
     );
   }
 
-  // ── Add carpark (web) ───────────────────────────────────────────────
-  if (!isNative && nav.path === '/add-carpark') {
+  // ── Add carpark ─────────────────────────────────────────────────────
+  if (nav.path === '/add-carpark') {
     return (
       <>
         <Analytics />
@@ -887,18 +892,16 @@ function App() {
     );
   }
 
-  // ── Saved, About and Account on the web ─────────────────────────────
-  // One page layout at every width (pages/saved, about, account), sharing
-  // every data hook and handler with the app flow. On wide screens the URL
-  // picks the page; on phones the `screen` state does. The apps keep the
-  // phone screens below.
-  const webPage: Screen | undefined = isNative
-    ? undefined
-    : isDesktop
-      ? PATH_SCREEN[nav.path]
-      : screen === 'saved' || screen === 'about' || screen === 'account'
-        ? screen
-        : undefined;
+  // ── Saved, About and Account ────────────────────────────────────────
+  // One page layout at every width and in the apps (pages/saved, about,
+  // account), sharing every data hook and handler with the app flow. On wide
+  // screens the URL picks the page; on phones and in the apps the `screen`
+  // state does.
+  const webPage: Screen | undefined = isDesktop
+    ? PATH_SCREEN[nav.path]
+    : screen === 'saved' || screen === 'about' || screen === 'account'
+      ? screen
+      : undefined;
   if (webPage) {
     const go = (next: 'home' | 'saved' | 'about' | 'account') => {
       if (isDesktop) navigate(next === 'home' ? '/search' : `/${next}`);

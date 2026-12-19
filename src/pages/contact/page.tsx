@@ -1,4 +1,5 @@
 import type { User } from "@/lib/types";
+import { isNative } from "@/lib/platform";
 import { SiteNav } from "@/components/sections/site-nav";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { PageHeader } from "@/components/sections/page-header";
@@ -18,7 +19,7 @@ export function ContactPage({ user, onAddCarpark }: PageProps) {
           intro="Found a wrong rate, hit a bug or have an idea? Send it over."
         />
         <ContactForm user={user} />
-        <DownloadCta />
+        {!isNative && <DownloadCta />}
       </main>
       <SiteFooter />
     </div>

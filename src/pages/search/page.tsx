@@ -2,6 +2,7 @@ import * as React from "react";
 import { Map as MapIcon, List, RotateCw, Bookmark, Share2 } from "lucide-react";
 import { SiteNav } from "@/components/sections/site-nav";
 import { SiteFooter } from "@/components/sections/site-footer";
+import { isNative } from "@/lib/platform";
 import { Button } from "@/components/ui/button";
 import { DegradedBanner } from "@/components/DegradedBanner";
 import { PoweredByGoogle } from "@/components/PoweredByGoogle";
@@ -219,7 +220,7 @@ export function SearchPage(props: SearchPageProps) {
   return (
     <div className="search-page min-h-screen bg-ploy-background-primary" style={{ ["--tb" as string]: `${hasToolbar ? toolbarH : 0}px` }}>
       <SiteNav current="/search" user={user} onAddCarpark={onAddCarpark} />
-      <main className="pt-16 lg:pt-[72px]">
+      <main className="pt-[calc(4rem+var(--safe-top))] lg:pt-[calc(72px+var(--safe-top))]">
         {status === "empty" && !showingDetail ? (
           <SearchEmpty
             // On a phone the keyboard would cover the saved places.
@@ -233,7 +234,7 @@ export function SearchPage(props: SearchPageProps) {
         ) : (
           <>
             {hasToolbar && (
-              <div ref={toolbarRef} className="sticky top-16 z-30 lg:top-[72px]">
+              <div ref={toolbarRef} className="sticky top-[calc(64px+var(--safe-top))] z-30 lg:top-[calc(72px+var(--safe-top))]">
                 <SearchToolbar
                   label={label}
                   stay={stay}
@@ -250,7 +251,7 @@ export function SearchPage(props: SearchPageProps) {
               {showingDetail ? (
                 <section
                   aria-label="Carpark"
-                  className="flex h-[calc(100svh-64px)] flex-col overflow-hidden border-r border-ploy-border-primary lg:sticky lg:top-[72px] lg:h-[calc(100svh-72px)]"
+                  className="flex h-[calc(100svh-64px-var(--safe-top))] flex-col overflow-hidden border-r border-ploy-border-primary lg:sticky lg:top-[calc(72px+var(--safe-top))] lg:h-[calc(100svh-72px-var(--safe-top))]"
                 >
                   {detailCp ? (
                     <DetailScreen
@@ -277,7 +278,7 @@ export function SearchPage(props: SearchPageProps) {
                   )}
                 </section>
               ) : (
-                <section aria-label="Carparks" className="px-4 pt-5 pb-28 sm:px-6 lg:px-8 lg:pb-16">
+                <section aria-label="Carparks" className="px-4 pt-5 pb-[calc(7rem+var(--safe-bottom))] sm:px-6 lg:px-8 lg:pb-16">
                   {status === "loading" && (
                     <div aria-busy="true" aria-live="polite">
                       <p className="text-sm font-semibold text-ploy-text-secondary">
@@ -411,8 +412,8 @@ export function SearchPage(props: SearchPageProps) {
               {(mapPlace || detailResult) && (
                 <div
                   className={cn(
-                    "lg:sticky lg:top-[calc(72px+var(--tb))] lg:z-0 lg:block lg:h-[calc(100svh-72px-var(--tb))]",
-                    view === "map" && !showingDetail ? "fixed inset-x-0 bottom-0 top-[calc(64px+var(--tb))] z-20 block" : "hidden",
+                    "lg:sticky lg:top-[calc(72px+var(--safe-top)+var(--tb))] lg:z-0 lg:block lg:h-[calc(100svh-72px-var(--safe-top)-var(--tb))]",
+                    view === "map" && !showingDetail ? "fixed inset-x-0 bottom-0 top-[calc(64px+var(--safe-top)+var(--tb))] z-20 block" : "hidden",
                   )}
                 >
                   <ResultsMap
@@ -430,7 +431,7 @@ export function SearchPage(props: SearchPageProps) {
                 type="button"
                 onClick={() => setView((v) => (v === "list" ? "map" : "list"))}
                 data-track="toggle_map"
-                className="fixed bottom-5 left-1/2 z-40 flex h-12 -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-ploy-background-inverse px-5 font-semibold text-ploy-text-inverse shadow-[0_12px_30px_-10px_var(--ploy-shadow-color)] transition-colors hover:bg-ploy-neutral-inverse-s3 focus-visible:bg-ploy-neutral-inverse-s3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ploy-accent-secondary lg:hidden"
+                className="fixed bottom-[calc(1.25rem+var(--safe-bottom))] left-1/2 z-40 flex h-12 -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full bg-ploy-background-inverse px-5 font-semibold text-ploy-text-inverse shadow-[0_12px_30px_-10px_var(--ploy-shadow-color)] transition-colors hover:bg-ploy-neutral-inverse-s3 focus-visible:bg-ploy-neutral-inverse-s3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ploy-accent-secondary lg:hidden"
               >
                 {view === "list" ? <MapIcon className="size-5" aria-hidden="true" /> : <List className="size-5" aria-hidden="true" />}
                 {view === "list" ? "Show map" : "Show list"}
@@ -439,7 +440,7 @@ export function SearchPage(props: SearchPageProps) {
           </>
         )}
       </main>
-      {!showingDetail && view === "list" && <SiteFooter />}
+      {!isNative && !showingDetail && view === "list" && <SiteFooter />}
     </div>
   );
 }

@@ -1,10 +1,11 @@
 import { Logo } from "@/components/ui/logo";
 import { Container, Text } from "@/components/ui/typography";
 import { LINKS } from "@/lib/links";
+import { isNative } from "@/lib/platform";
 
 type FooterColumn = { title: string; links: { label: string; href: string; external?: boolean }[] };
 
-const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
+const ALL_FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Explore",
     links: [
@@ -31,13 +32,16 @@ const DEFAULT_FOOTER_COLUMNS: FooterColumn[] = [
   },
 ];
 
+// Inside the apps there is nothing to download.
+const DEFAULT_FOOTER_COLUMNS = isNative ? ALL_FOOTER_COLUMNS.filter((c) => c.title !== "Get the app") : ALL_FOOTER_COLUMNS;
+
 /**
  * Site footer on the deep ink-green surface: logo, one-line promise, link columns (DEFAULT_FOOTER_COLUMNS), data sources and the independence note from the app listing.
  */
 export function SiteFooter({ columns = DEFAULT_FOOTER_COLUMNS }: { columns?: FooterColumn[] }) {
   return (
     <footer className="site-footer bg-ploy-background-inverse text-ploy-text-inverse">
-      <Container className="py-16 lg:py-20">
+      <Container className="pt-16 pb-[calc(4rem+var(--safe-bottom))] lg:pt-20 lg:pb-[calc(5rem+var(--safe-bottom))]">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div className="max-w-sm">
             <a href="/" aria-label="wheretopark.sg home" className="inline-flex min-h-10 items-center rounded-button">

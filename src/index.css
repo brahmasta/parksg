@@ -710,9 +710,15 @@ html {
  * below already supplies that space, so only a small gap is added. */
 :root {
   --screen-top: 52px;
+  /* Status bar and gesture bar insets. Zero on the web; the native shell
+   * draws edge to edge, so the fixed header and floating buttons add them. */
+  --safe-top: 0px;
+  --safe-bottom: 0px;
 }
 html.native {
   --screen-top: 12px;
+  --safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
 }
 
 html.native .psg-frame {

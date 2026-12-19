@@ -1,4 +1,5 @@
 import type { User } from "@/lib/types";
+import { isNative } from "@/lib/platform";
 import { SiteNav } from "@/components/sections/site-nav";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { PageHeader } from "@/components/sections/page-header";
@@ -18,7 +19,7 @@ export function FaqPage({ user, onAddCarpark }: PageProps) {
           intro="Prices, free lots, accounts and privacy, answered."
         />
         <FaqGroups />
-        <DownloadCta />
+        {!isNative && <DownloadCta />}
       </main>
       <SiteFooter />
     </div>

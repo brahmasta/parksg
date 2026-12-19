@@ -19,7 +19,7 @@ export function PageHeader({
   return (
     <section
       className={cn(
-        "page-header relative isolate overflow-x-clip bg-ploy-background-primary pt-36 pb-16 sm:pt-44 lg:pb-20",
+        "page-header relative isolate overflow-x-clip bg-ploy-background-primary pt-[calc(9rem+var(--safe-top))] pb-16 sm:pt-[calc(11rem+var(--safe-top))] lg:pb-20",
         className,
       )}
     >
