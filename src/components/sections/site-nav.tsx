@@ -125,7 +125,7 @@ export function SiteNav({
   return (
     <header
       className={cn(
-        "site-nav fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
+        "site-nav fixed inset-x-0 top-0 z-50 pt-[var(--safe-top)] transition-[background-color,border-color] duration-300",
         light
           ? "on-photo border-b border-transparent bg-transparent"
           : "border-b border-ploy-border-primary bg-ploy-neutral-primary-s0",
@@ -225,7 +225,7 @@ export function SiteNav({
       {open && (
         <div
           id="site-nav-menu"
-          className="site-nav__menu max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ploy-border-primary bg-ploy-neutral-primary-s0 px-5 pt-3 pb-6 lg:hidden"
+          className="site-nav__menu max-h-[calc(100dvh-4rem-var(--safe-top))] overflow-y-auto border-t border-ploy-border-primary bg-ploy-neutral-primary-s0 px-5 pt-3 pb-6 lg:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col">
             {mainItems.map((item) => (
@@ -301,6 +301,6 @@ export function SiteNav({
 
 /** Reserves the fixed header's height on pages where content starts below it. */
 export function SiteNavSpacer({ className }: { className?: string }) {
-  return <div aria-hidden="true" className={cn("h-16 shrink-0 lg:h-[72px]", className)} />;
+  return <div aria-hidden="true" className={cn("h-[calc(4rem+var(--safe-top))] shrink-0 lg:h-[calc(72px+var(--safe-top))]", className)} />;
 }
 

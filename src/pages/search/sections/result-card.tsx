@@ -85,7 +85,7 @@ export function ResultCard({
       onMouseEnter={() => onHover?.(r.id)}
       onMouseLeave={() => onHover?.(null)}
       className={cn(
-        "result-card scroll-mt-[calc(var(--tb,0px)+6rem)] rounded-[1.25rem] border bg-ploy-neutral-primary-s0 transition-[border-color,box-shadow]",
+        "result-card scroll-mt-[calc(var(--tb,0px)+6rem+var(--safe-top))] rounded-[1.25rem] border bg-ploy-neutral-primary-s0 transition-[border-color,box-shadow]",
         selected
           ? "border-ploy-accent-secondary shadow-[0_0_0_3px_var(--ploy-accent-primary)]"
           : "border-ploy-border-primary hover:border-ploy-accent-secondary",
