@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DEFAULT_RADIUS_M, widerRadius } from '../lib/radius';
+import { SEARCH_RADIUS_M, WIDE_RADIUS_M, WIDEN_BELOW, widerRadius } from '../lib/radius';
 import type { Carpark, ResultsState } from '../lib/types';
 import {
   fetchCarparkById,
@@ -95,7 +95,7 @@ async function lookUpPlace(query: string): Promise<GeocodedPlace | null> {
 
 export function useCarparks(initialTrigger: Trigger | null = null) {
   const [trigger, setTrigger] = useState<Trigger | null>(initialTrigger);
-  const [radiusM, setRadiusM] = useState<number>(DEFAULT_RADIUS_M);
+  const [radiusM, setRadiusM] = useState<number>(SEARCH_RADIUS_M);
   const [result, setResult] = useState<SearchResult>(
     initialTrigger ? LOADING : EMPTY,
   );
@@ -164,11 +164,13 @@ export function useCarparks(initialTrigger: Trigger | null = null) {
 
   const run = useCallback(
     async (t: Trigger, opts: { radius?: number; availabilityOnly?: boolean } = {}) => {
-      const radius = opts.radius ?? radiusM;
-      setRadiusM(radius);
-
       const seq = ++requestSeq.current;
       const isAvailOnly = opts.availabilityOnly === true;
+      // A new search starts close to the place and widens once if little is
+      // there. A refresh, or an explicit radius, keeps the radius it is given.
+      const mayWiden = !isAvailOnly && opts.radius == null;
+      let radius = opts.radius ?? (isAvailOnly ? radiusM : SEARCH_RADIUS_M);
+      setRadiusM(radius);
 
       if (!isAvailOnly) {
         setResult({
@@ -239,14 +241,26 @@ export function useCarparks(initialTrigger: Trigger | null = null) {
         // upstream APIs because those values change every minute. Each is
         // independent — a failed availability call yields a degraded
         // result rather than blocking the whole search.
-        const [dbCarparks, hdbAvail, ltaAvail, jpAvail, evSettled] = await Promise.all([
-          retryOnce(() => fetchNearbyCarparks(dest, radius)).catch(() => null),
+        const nearFirst = radius;
+        const [dbNear, hdbAvail, ltaAvail, jpAvail, evSettled] = await Promise.all([
+          retryOnce(() => fetchNearbyCarparks(dest, nearFirst)).catch(() => null),
           withTimeout(getHdbAvailability(), AVAIL_TIMEOUT_MS).catch(() => null),
           withTimeout(getLtaCarparks(), 8_000).catch(() => null),
           withTimeout(getJustParkLots(), 8_000).catch(() => null),
           withTimeout(fetchEvAvailability(), 10_000).catch(() => null),
         ]);
         if (requestSeq.current !== seq) return;
+
+        let dbCarparks = dbNear;
+        if (mayWiden && dbNear && dbNear.length < WIDEN_BELOW && radius < WIDE_RADIUS_M) {
+          const wide = await retryOnce(() => fetchNearbyCarparks(dest, WIDE_RADIUS_M)).catch(() => null);
+          if (requestSeq.current !== seq) return;
+          if (wide) {
+            dbCarparks = wide;
+            radius = WIDE_RADIUS_M;
+            setRadiusM(radius);
+          }
+        }
 
         if (hdbAvail || ltaAvail) lastFetchedAt.current = Date.now();
 

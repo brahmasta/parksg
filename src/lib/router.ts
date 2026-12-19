@@ -48,15 +48,24 @@ export function useNavigation(): Navigation {
   return useSyncExternalStore(subscribe, () => current);
 }
 
-/** What started a navigation, read by the page it lands on. */
-export type NavState = { via?: string } | null;
+/**
+ * What started a navigation, read by the page it lands on. `place` carries a
+ * place that must not go in the address bar: the visitor's own location.
+ */
+export type NavState = {
+  via?: string;
+  place?: { label: string; lat: number; lng: number };
+} | null;
 
 /**
  * Go to an in-app URL. `via` says what the visitor did (picked a place, tapped
  * an area chip), so the search it starts is counted as theirs.
  */
-export function navigate(url: string, opts: { replace?: boolean; via?: string } = {}): void {
-  const state: NavState = opts.via ? { via: opts.via } : null;
+export function navigate(
+  url: string,
+  opts: { replace?: boolean; via?: string; place?: { label: string; lat: number; lng: number } } = {},
+): void {
+  const state: NavState = opts.via || opts.place ? { via: opts.via, place: opts.place } : null;
   if (opts.replace) window.history.replaceState(state, '', url);
   else window.history.pushState(state, '', url);
   window.scrollTo(0, 0);

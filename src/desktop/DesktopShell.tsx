@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { User } from '../lib/types';
-import { FindParkingDesktop, type FindParkingDesktopProps, type DesktopSavedProps } from './FindParkingDesktop';
+import type { MergedSaveItem } from '../lib/types';
 import { SavedScreen } from '../screens/SavedScreen';
 import { AboutDesktop } from './AboutDesktop';
 import { AccountDesktop } from './AccountDesktop';
@@ -27,8 +27,18 @@ const PATH_ROUTE: Record<string, DesktopRoute> = {
 // Features, FAQ and Contact join the About menu when those pages exist.
 const ABOUT_ITEMS = ABOUT_NAV_ITEMS.filter((item) => item.href === LINKS.about);
 
+export type DesktopSavedProps = {
+  merged: MergedSaveItem[];
+  destinationCount: number;
+  carparkCount: number;
+  onSearchDestination: (item: MergedSaveItem & { kind: 'destination' }) => void;
+  onOpenCarpark: (item: MergedSaveItem & { kind: 'carpark' }) => void;
+  onRemoveDestination: (id: string) => void;
+  onUnsaveCarpark: (id: string) => void;
+  onAddDestination: () => void;
+};
+
 export type DesktopShellProps = {
-  find: FindParkingDesktopProps;
   saved: DesktopSavedProps;
   user: User | null;
   savedItemCount: number;
@@ -38,11 +48,11 @@ export type DesktopShellProps = {
 };
 
 /**
- * Desktop/tablet shell (≥768px): a sticky top nav over a routed content area.
- * Find parking is a two-pane view; About/Account are peer routes.
+ * Desktop/tablet shell (≥768px): the site nav over Saved, About and Account.
+ * Find parking is its own page (pages/search), rendered by App.
  * All data + handlers are shared with the phone flow (passed down from App).
  */
-export function DesktopShell({ find, saved, user, savedItemCount, onSignIn, onRequestSignOut, onDeleteAccount }: DesktopShellProps) {
+export function DesktopShell({ saved, user, savedItemCount, onSignIn, onRequestSignOut, onDeleteAccount }: DesktopShellProps) {
   // The route is the URL: the header's links and the back button drive it.
   const nav = useNavigation();
   const route: DesktopRoute = PATH_ROUTE[nav.path] ?? 'find';
@@ -68,17 +78,6 @@ export function DesktopShell({ find, saved, user, savedItemCount, onSignIn, onRe
         variant="modal"
         user={user}
       />
-
-      {route === 'find' && (
-        <FindParkingDesktop
-          {...find}
-          // Sign-in needs the privacy policy ticked, which lives on Account.
-          onRequireSignIn={() => setRoute('account')}
-          saved={saved}
-          onOpenSaved={() => setRoute('saved')}
-          onOpenAccount={() => setRoute('account')}
-        />
-      )}
 
       {route === 'saved' && (
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>

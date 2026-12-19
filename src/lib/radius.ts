@@ -12,3 +12,9 @@ export function fmtRadius(m: number): string {
 export function widerRadius(m: number): number | null {
   return RADIUS_OPTIONS.find((r) => r > m) ?? null;
 }
+
+/** A search looks this far from the place first. */
+export const SEARCH_RADIUS_M = 800;
+/** When fewer than WIDEN_BELOW carparks are that close, it looks this far. */
+export const WIDE_RADIUS_M = 1500;
+export const WIDEN_BELOW = 6;

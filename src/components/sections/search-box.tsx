@@ -93,6 +93,8 @@ export function SearchBox({ size = "hero", defaultValue = "", onPick, autoFocus,
     setValue(dest.label);
     session.current = newSessionToken();
     if (onPick) onPick(dest, via);
+    // The visitor's own position stays out of the address bar.
+    else if (via === "near_me") navigate("/search", { via, place: dest });
     else navigate(searchHref(dest), { via });
   };
 
