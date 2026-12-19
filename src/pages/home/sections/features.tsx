@@ -8,7 +8,7 @@ import { LINKS } from "@/lib/links";
 import {
   FilterChipsVignette,
   SavedPlacesVignette,
-  CheckInVignette,
+  ReportVignette,
   LiveLotsVignette,
 } from "@/components/sections/feature-vignettes";
 import { cn } from "@/lib/utils";
@@ -62,7 +62,7 @@ function Tile({
 }
 
 /**
- * Feature bento: live lots, filters (tappable), saved places, community check-in (tappable demo) and CarPlay, each with a small piece of the app's UI. Ends with a link to the Features page.
+ * Feature bento: live lots, filters (tappable), saved places, reporting a wrong detail (tappable demo) and CarPlay, each with a small piece of the app's UI. Ends with a link to the Features page.
  */
 export function HomeFeatures({
   title = "Everything you'd want to know before the gantry.",
@@ -135,9 +135,9 @@ export function HomeFeatures({
             className="lg:col-span-2"
             tone="mint"
             title="Drivers keep it honest"
-            body="Spot a wrong rate or a missing carpark? Report it in the app, or check in to tell others when a carpark is full."
+            body="Spot a wrong rate or a missing carpark? Report it in the app and it gets checked and fixed."
           >
-            <CheckInVignette />
+            <ReportVignette />
           </Tile>
         </div>
       </Container>

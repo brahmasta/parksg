@@ -40,7 +40,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     group: "Prices and lots",
     q: "A rate is wrong or a carpark is missing. What do I do?",
-    a: "Report it in the app, or check in to tell other drivers whether a carpark is full. You can also email contact@wheretopark.sg.",
+    a: "Report it in the app, or email contact@wheretopark.sg.",
   },
   {
     group: "Using the app",

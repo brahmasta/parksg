@@ -18,6 +18,7 @@ import { ReportInaccuracyDialog } from '../components/ReportInaccuracyDialog';
 import { SuggestEditDialog } from '../components/SuggestEditDialog';
 import type { EditableRate } from '../components/rateGrid';
 import { CheckinCard } from '../components/CheckinCard';
+import { CHECKINS_ENABLED } from '../lib/api/checkins';
 import {
   availabilityColorVar,
   availabilityStatus,
@@ -873,12 +874,14 @@ export function DetailScreen({
             Below the rates and details: it's a contribution, not something a
             driver needs before deciding, so it sits with the other feedback
             actions at the foot of the page. */}
-        <CheckinCard
-          carparkId={cp.id}
-          user={user}
-          onRequireSignIn={onRequireSignIn ?? (() => {})}
-          hasSensor={cp.lotsAvailable != null}
-        />
+        {CHECKINS_ENABLED && (
+          <CheckinCard
+            carparkId={cp.id}
+            user={user}
+            onRequireSignIn={onRequireSignIn ?? (() => {})}
+            hasSensor={cp.lotsAvailable != null}
+          />
+        )}
 
         {/* Suggest an edit — structured rate/lots proposal for admin review.
             Hidden for Google carparks (no DB row to edit). Open to everyone. */}

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Footprints, ChevronDown, Ruler, Bike, Truck, Navigation, Zap, Bookmark, Share2 } from "lucide-react";
 import { CheckinCard } from "@/components/CheckinCard";
+import { CHECKINS_ENABLED } from "@/lib/api/checkins";
 import { formatCost, formatDistance, googleRateHint } from "@/lib/availability";
 import { MAPS_PROVIDER_LABELS, mapsDirectionsUrl, type MapsProvider } from "@/lib/maps";
 import { synthesizeCap, synthesizeRate, synthesizeWindow } from "@/lib/rateDisplay";
@@ -30,7 +31,7 @@ const action =
   "inline-flex h-11 cursor-pointer items-center justify-center gap-1.5 rounded-button border border-ploy-border-primary bg-ploy-neutral-primary-s0 px-4 text-sm font-semibold text-ploy-text-primary transition-colors hover:border-ploy-accent-secondary focus-visible:border-ploy-accent-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ploy-accent-secondary";
 
 /**
- * One carpark in the results list: name, type, about-walk time, live lot badge and the estimated price for the chosen stay. The header is a button that expands today's rate windows, height limit, lot counts, one-tap directions (Google Maps, Apple Maps, Waze), Save and Share, the "is it full now?" check-in and a link to the full carpark page. `selected` ties it to the map marker; hover and focus call onHover.
+ * One carpark in the results list: name, type, about-walk time, live lot badge and the estimated price for the chosen stay. The header is a button that expands today's rate windows, height limit, lot counts, one-tap directions (Google Maps, Apple Maps, Waze), Save and Share and a link to the full carpark page. `selected` ties it to the map marker; hover and focus call onHover.
  */
 export function ResultCard({
   result,
@@ -224,7 +225,7 @@ export function ResultCard({
               {shareNote}
             </span>
           </div>
-          {!google && (
+          {CHECKINS_ENABLED && !google && (
             <CheckinCard carparkId={cp.id} user={user} onRequireSignIn={onRequireSignIn} hasSensor={cp.lotsAvailable != null} />
           )}
         </div>

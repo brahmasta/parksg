@@ -156,39 +156,39 @@ export function SavedPlacesVignette() {
 }
 
 /**
- * The community check-in: "Is Shaw House full?" with Has space / Full answers. Tapping an answer shows a thank-you state; it is a demo and sends nothing.
+ * Reporting a wrong detail: "Something wrong at Shaw House?" with Wrong rate / Wrong lot count answers. Tapping an answer shows a thank-you state; it is a demo and sends nothing.
  */
-export function CheckInVignette({
+export function ReportVignette({
   carpark = "Shaw House",
 }: {
   carpark?: string;
 }) {
-  const [answer, setAnswer] = React.useState<null | "space" | "full">(null);
+  const [answer, setAnswer] = React.useState<null | "rate" | "lots">(null);
   return (
     <div className="rounded-[1rem] border border-ploy-border-primary bg-ploy-neutral-primary-s0 p-4">
       <p className="text-sm font-semibold text-ploy-text-primary">
-        Is {carpark} full right now?
+        Something wrong at {carpark}?
       </p>
       {answer ? (
         <p className="mt-3 flex h-10 items-center gap-2 text-sm font-semibold text-ploy-accent-secondary-700">
-          <Check className="size-4" aria-hidden="true" /> Thanks. Other drivers
-          will see it.
+          <Check className="size-4" aria-hidden="true" /> Thanks. We will check
+          it.
         </p>
       ) : (
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={() => setAnswer("space")}
+            onClick={() => setAnswer("rate")}
             className="h-10 rounded-button bg-ploy-accent-primary text-sm font-semibold text-ploy-text-on-accent-primary transition-colors hover:bg-ploy-accent-primary-300"
           >
-            Has space
+            Wrong rate
           </button>
           <button
             type="button"
-            onClick={() => setAnswer("full")}
+            onClick={() => setAnswer("lots")}
             className="h-10 rounded-button border border-ploy-border-primary text-sm font-semibold text-ploy-text-primary transition-colors hover:border-ploy-accent-tertiary"
           >
-            Full
+            Wrong lot count
           </button>
         </div>
       )}

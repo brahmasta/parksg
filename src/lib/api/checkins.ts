@@ -90,3 +90,11 @@ export async function fetchCheckinSummary(
     return null;
   }
 }
+
+/**
+ * Whether the "is it full right now?" check-in card is shown. Off since
+ * Dec 2026: it had 7 check-ins against about 10,000 searches, so the card was
+ * nearly always empty. The table and functions are still in place; set this
+ * back to true to show the card again.
+ */
+export const CHECKINS_ENABLED = false;
