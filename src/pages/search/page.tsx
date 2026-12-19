@@ -220,7 +220,7 @@ export function SearchPage(props: SearchPageProps) {
   return (
     <div className="search-page min-h-screen bg-ploy-background-primary" style={{ ["--tb" as string]: `${hasToolbar ? toolbarH : 0}px` }}>
       <SiteNav current="/search" user={user} onAddCarpark={onAddCarpark} />
-      <main className="pt-16 lg:pt-[72px]">
+      <main className="pt-[calc(4rem+var(--safe-top))] lg:pt-[calc(72px+var(--safe-top))]">
         {status === "empty" && !showingDetail ? (
           <SearchEmpty
             // On a phone the keyboard would cover the saved places.

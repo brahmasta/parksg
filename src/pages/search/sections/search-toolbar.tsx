@@ -53,7 +53,7 @@ export function SearchToolbar({
                   onChange={(e) => {
                     if (e.target.value) onStay({ ...stay, startMode: "later", startAt: new Date(e.target.value) });
                   }}
-                  className={cn(controlClass, "w-full min-w-0 pt-4 lg:w-56")}
+                  className={cn(controlClass, "block w-full min-w-0 appearance-none pt-4 lg:w-56 [&::-webkit-date-and-time-value]:text-left")}
                 />
               </span>
             </label>
