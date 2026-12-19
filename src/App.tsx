@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type JSX, type LazyExoticComponent } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import { Analytics } from '@vercel/analytics/react';
 import type {
@@ -7,6 +7,7 @@ import type {
   RecentDestination,
   SavedDestination,
   Screen,
+  User,
 } from './lib/types';
 import { DetailScreen, type CompareTarget } from './screens/DetailScreen';
 import { AboutScreen } from './screens/AboutScreen';
@@ -52,6 +53,21 @@ import { parseSearchParams } from './lib/searchUrl';
 import { HomePage } from './pages/home/page';
 import { SearchPage } from './pages/search/page';
 import { AddCarparkDialog } from './components/AddCarparkDialog';
+
+/** The pages that only inform: no search state behind them. */
+type InfoPageProps = { user: User | null; onAddCarpark: () => void };
+// Loaded on demand: they bring the scroll-animation library with them.
+const INFO_PAGES: Record<string, LazyExoticComponent<(p: InfoPageProps) => JSX.Element> | undefined> = {
+  '/features': lazy(() => import('./pages/features/page').then((m) => ({ default: m.FeaturesPage }))),
+  '/faq': lazy(() => import('./pages/faq/page').then((m) => ({ default: m.FaqPage }))),
+  '/contact': lazy(() => import('./pages/contact/page').then((m) => ({ default: m.ContactPage }))),
+};
+const DEFAULT_TITLE = 'wheretopark.sg — Find parking before you leave';
+const INFO_TITLES: Record<string, string> = {
+  '/features': 'Features | wheretopark.sg',
+  '/faq': 'FAQ | wheretopark.sg',
+  '/contact': 'Contact | wheretopark.sg',
+};
 
 /** What the cold-load URL maps to. Parsed once, synchronously, so the app can
  * boot straight into the right screen (results / detail) with no home-screen
@@ -159,6 +175,11 @@ function App() {
             : (PATH_SCREEN[window.location.pathname] ?? 'home'),
   );
   const nav = useNavigation();
+  // The tab title follows the page. Results set their own ("Parking near …").
+  useEffect(() => {
+    if (nav.path === '/search' || /^\/(parking-near|carpark)\//.test(nav.path)) return;
+    document.title = INFO_TITLES[nav.path] ?? DEFAULT_TITLE;
+  }, [nav.path]);
   const [destinationInput, setDestinationInput] = useState<string>(() =>
     initialRoute?.kind === 'query'
       ? initialRoute.q
@@ -752,6 +773,27 @@ function App() {
       <>
         <Analytics />
         <HomePage user={user} onAddCarpark={() => setAddCarparkOpen(true)} />
+        <AddCarparkDialog
+          key={addCarparkOpen ? 'add-open' : 'add-closed'}
+          open={addCarparkOpen}
+          onClose={() => setAddCarparkOpen(false)}
+          variant={isDesktop ? 'modal' : 'sheet'}
+          user={user}
+        />
+        <Toast toast={toast} bottomOffset={28} />
+      </>
+    );
+  }
+
+  // ── Features, FAQ, Contact ──────────────────────────────────────────
+  const InfoPage = INFO_PAGES[nav.path];
+  if (InfoPage) {
+    return (
+      <>
+        <Analytics />
+        <Suspense fallback={<div className="min-h-screen bg-ploy-background-primary" />}>
+          <InfoPage user={user} onAddCarpark={() => setAddCarparkOpen(true)} />
+        </Suspense>
         <AddCarparkDialog
           key={addCarparkOpen ? 'add-open' : 'add-closed'}
           open={addCarparkOpen}

@@ -6,7 +6,6 @@ import { AboutDesktop } from './AboutDesktop';
 import { AccountDesktop } from './AccountDesktop';
 import { AddCarparkDialog } from '../components/AddCarparkDialog';
 import { SiteNav, SiteNavSpacer } from '../components/sections/site-nav';
-import { ABOUT_NAV_ITEMS } from '../components/sections/nav-items';
 import { LINKS } from '../lib/links';
 import { navigate, useNavigation } from '../lib/router';
 import type { SignInProvider } from '../lib/nativeAuth';
@@ -24,8 +23,6 @@ const ROUTE_PATH: Record<DesktopRoute, string> = {
 const PATH_ROUTE: Record<string, DesktopRoute> = {
   ...Object.fromEntries(Object.entries(ROUTE_PATH).map(([route, path]) => [path, route as DesktopRoute])),
 };
-// Features, FAQ and Contact join the About menu when those pages exist.
-const ABOUT_ITEMS = ABOUT_NAV_ITEMS.filter((item) => item.href === LINKS.about);
 
 export type DesktopSavedProps = {
   merged: MergedSaveItem[];
@@ -66,7 +63,6 @@ export function DesktopShell({ saved, user, savedItemCount, onSignIn, onRequestS
       <SiteNav
         current={ROUTE_PATH[route]}
         user={user}
-        aboutItems={ABOUT_ITEMS}
         onAddCarpark={() => setAddOpen(true)}
       />
       <SiteNavSpacer />

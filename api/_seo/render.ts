@@ -19,6 +19,7 @@
  */
 
 import type { RateRow } from '../../src/lib/types';
+import { FAQ_ITEMS } from '../../src/lib/faq';
 import { estimateCostCentsAt } from '../../src/lib/rateMath';
 import {
   synthesizeWindow,
@@ -541,6 +542,64 @@ ${faqHtml(HOME_FAQ)}
   });
 }
 
+// ─── features, faq, contact ──────────────────────────────────────────────
+
+export type InfoPageKind = 'features' | 'faq' | 'contact';
+
+const INFO_PAGES: Record<InfoPageKind, { title: string; description: string; h1: string; intro: string }> = {
+  features: {
+    title: 'Features | wheretopark.sg',
+    description:
+      'Search any Singapore destination, see the estimated price for your stay, live free lots, EV and motorcycle filters, walking routes, CarPlay and saved places.',
+    h1: 'Everything the app does, in plain words.',
+    intro:
+      "Real rates for thousands of carparks across Singapore, live free lots where they're published, and directions to the door.",
+  },
+  faq: {
+    title: 'FAQ | wheretopark.sg',
+    description:
+      'Answers about wheretopark.sg: is it free, where prices and live free lots come from, how the price for your stay is worked out, accounts and privacy.',
+    h1: 'Questions drivers ask.',
+    intro: 'Prices, free lots, accounts and privacy, answered.',
+  },
+  contact: {
+    title: 'Contact | wheretopark.sg',
+    description:
+      'Contact wheretopark.sg about a wrong carpark rate, a missing carpark, an app problem or an idea. Email contact@wheretopark.sg or use the form.',
+    h1: 'Say hello.',
+    intro: 'Found a wrong rate, hit a bug or have an idea? Send it over.',
+  },
+};
+
+export function isInfoPage(kind: string | null): kind is InfoPageKind {
+  return kind === 'features' || kind === 'faq' || kind === 'contact';
+}
+
+/** /features, /faq and /contact: the page's own title and description, its
+ * heading for crawlers, and on /faq every question with FAQPage JSON-LD. */
+export function renderInfoPage(kind: InfoPageKind): RenderedPage {
+  const page = INFO_PAGES[kind];
+  const faq = FAQ_ITEMS.map(({ q, a }) => ({ q, a }));
+  const extra =
+    kind === 'faq'
+      ? faq.map(({ q, a }) => `<h2>${escapeHtml(q)}</h2><p class="muted">${escapeHtml(a)}</p>`).join('')
+      : kind === 'contact'
+        ? '<p><a href="mailto:contact@wheretopark.sg">contact@wheretopark.sg</a></p>'
+        : '';
+  const inner = `<h1>${escapeHtml(page.h1)}</h1>
+<p class="muted">${escapeHtml(page.intro)}</p>
+${extra}
+<p><a href="/">Find parking</a></p>
+`;
+  return buildPage({
+    title: page.title,
+    description: page.description,
+    canonical: `${ORIGIN}/${kind}`,
+    inner,
+    jsonLd: kind === 'faq' ? [{ ...faqLd(faq), name: 'wheretopark.sg FAQ' }] : [],
+  });
+}
+
 // ─── sitemap ─────────────────────────────────────────────────────────────
 
 type SitemapEntry = { loc: string; changefreq: string; priority: string };
@@ -552,6 +611,9 @@ export function renderSitemap(
 ): string {
   const entries: SitemapEntry[] = [
     { loc: `${ORIGIN}/`, changefreq: 'daily', priority: '1.0' },
+    { loc: `${ORIGIN}/features`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${ORIGIN}/faq`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${ORIGIN}/contact`, changefreq: 'monthly', priority: '0.4' },
   ];
   for (const slug of areaSlugs) {
     entries.push({
