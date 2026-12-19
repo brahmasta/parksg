@@ -40,8 +40,12 @@ by Google, the same as a search typed on the site.
 - 30 tool calls per caller per minute, then `429`. The counter lives in one
   server instance's memory, so it slows a single noisy client; it is not a hard
   global limit.
-- For a hard limit, add a Vercel Firewall rate-limit rule on the path `/mcp`
-  (Project → Firewall → Add rule). This is not set up by the code.
+- The hard limit is a Vercel Firewall rule, "Rate limit /mcp" (Project →
+  Firewall): 60 requests per IP per minute on `/mcp` and `/api/parking-mcp`,
+  then `403` until the minute is over. It lives in the Vercel project, not in
+  the code, so it has to be added again if the project is recreated. The rule
+  names both paths because a rule on `/mcp` alone does not cover the direct
+  address.
 - Request body up to 20 kB, batches of up to 5 messages.
 
 ## Connecting an assistant
