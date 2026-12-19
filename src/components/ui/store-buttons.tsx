@@ -3,6 +3,12 @@ import { cn } from "@/lib/utils";
 import { LINKS, MEDIA_URLS } from "@/lib/links";
 import { isNative } from "@/lib/platform";
 
+/** A store logo drawn in the badge's own text colour, so it stays visible in both themes and on photo sections. */
+function StoreLogo({ src }: { src: string }) {
+  const mask = `url(${src}) center / contain no-repeat`;
+  return <span aria-hidden="true" className="block size-5 bg-ploy-text-inverse" style={{ mask, WebkitMask: mask }} />;
+}
+
 const badge =
   "store-buttons__badge group inline-flex h-14 items-center gap-3 rounded-button border px-5 transition-[background-color,border-color,transform] duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ploy-accent-secondary";
 
@@ -29,8 +35,7 @@ export function StoreButtons({
     tone === "inverse"
       ? "border-ploy-text-inverse bg-ploy-text-inverse text-ploy-text-primary hover:bg-ploy-accent-primary hover:border-ploy-accent-primary"
       : "border-ploy-background-inverse bg-ploy-background-inverse text-ploy-text-inverse hover:bg-ploy-neutral-inverse-s3";
-  // The store logos are white SVGs; on the light (inverse-tone) badge they are
-  // shown inside an ink disc so they stay visible.
+  // On the light (inverse-tone) badge the logos sit inside an ink disc.
   const logoWrap =
     tone === "inverse"
       ? "flex size-8 items-center justify-center rounded-full bg-ploy-background-inverse"
@@ -53,7 +58,7 @@ export function StoreButtons({
         aria-label="Download wheretopark.sg on the App Store"
       >
         <span className={logoWrap}>
-          <img src={MEDIA_URLS.appleLogo} alt="" className="size-5 dark:invert" width={20} height={20} />
+          <StoreLogo src={MEDIA_URLS.appleLogo} />
         </span>
         <span className="flex flex-col items-start leading-none">
           <span className="text-xs font-medium opacity-75">Download on the</span>
@@ -69,7 +74,7 @@ export function StoreButtons({
         aria-label="Get wheretopark.sg on Google Play"
       >
         <span className={logoWrap}>
-          <img src={MEDIA_URLS.googlePlayLogo} alt="" className="size-5 dark:invert" width={20} height={20} />
+          <StoreLogo src={MEDIA_URLS.googlePlayLogo} />
         </span>
         <span className="flex flex-col items-start leading-none">
           <span className="text-xs font-medium opacity-75">Get it on</span>

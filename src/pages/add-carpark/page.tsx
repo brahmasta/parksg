@@ -1,21 +1,19 @@
 import type { User } from "@/lib/types";
-import { navigate } from "@/lib/router";
-import { AddCarparkDialog } from "@/components/AddCarparkDialog";
-import { AppPage } from "@/components/sections/app-page";
+import { SiteNav } from "@/components/sections/site-nav";
+import { SiteFooter } from "@/components/sections/site-footer";
+import { PageHeader } from "@/components/sections/page-header";
+import { AddCarparkForm } from "./sections/add-carpark-form";
 
-/** Add carpark page on the web (/add-carpark): the submit-for-review form (location, name, lots, rates, contact) in a panel, in the Features and Contact layout. Cancel goes back to Find parking. */
+/** Add carpark page on the web (/add-carpark): page header, the submit-for-review form beside its notes, and the footer. */
 export function AddCarparkPage({ user }: { user: User | null }) {
   return (
-    <AppPage
-      current="/add-carpark"
-      title="Add a carpark"
-      intro="Missing one? Submit it for review."
-      user={user}
-      onAddCarpark={() => {}}
-    >
-      <div className="rounded-card bg-ploy-background-secondary p-6 sm:p-10">
-        <AddCarparkDialog open variant="page" user={user} onClose={() => navigate("/search")} />
-      </div>
-    </AppPage>
+    <div className="add-carpark-page min-h-screen bg-ploy-background-primary">
+      <SiteNav current="/add-carpark" user={user} />
+      <main>
+        <PageHeader title="Add a carpark" intro="Missing one? Submit it for review." />
+        <AddCarparkForm user={user} />
+      </main>
+      <SiteFooter />
+    </div>
   );
 }

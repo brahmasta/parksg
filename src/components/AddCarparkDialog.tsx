@@ -12,8 +12,7 @@ import type { User } from '../lib/types';
 type Props = {
   open: boolean;
   onClose: () => void;
-  /** `page` renders the form inline, for the web's Add carpark page. */
-  variant?: 'sheet' | 'modal' | 'page';
+  variant?: 'sheet' | 'modal';
   user?: User | null;
 };
 
@@ -31,13 +30,13 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
 
   useEffect(() => {
-    if (!open || variant === 'page') return;
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, onClose, variant]);
+  }, [open, onClose]);
 
   const missingName = touched && !name.trim();
   const missingLoc = touched && (lat == null || lng == null);
@@ -60,8 +59,7 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
       contactName: (user?.name ?? contactName).trim() || null,
     });
     setStatus(ok ? 'success' : 'error');
-    // A page stays on its thank-you; a dialog closes itself.
-    if (ok && variant !== 'page') window.setTimeout(onClose, 1600);
+    if (ok) window.setTimeout(onClose, 1600);
   };
 
   const body =
@@ -76,8 +74,7 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
         </div>
       </div>
     ) : (
-      <div className="psg-rich" style={{ padding: variant === 'page' ? 0 : variant === 'modal' ? '32px 32px 32px' : '8px 20px 24px' }}>
-        {variant !== 'page' && (
+      <div className="psg-rich" style={{ padding: variant === 'modal' ? '32px 32px 32px' : '8px 20px 24px' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
           <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 600, color: 'var(--text-1)', letterSpacing: -0.6, lineHeight: 1.1 }}>
             Add a carpark
@@ -88,7 +85,6 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
             </button>
           )}
         </div>
-        )}
 
         <div style={{ display: 'flex', gap: 8, marginBottom: 6, padding: '14px 16px', background: 'var(--ploy-accent-primary-100)', borderRadius: 14 }}>
           <span style={{ color: 'var(--text-1)', display: 'inline-flex', flexShrink: 0, marginTop: 3 }}>
@@ -168,8 +164,6 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
         </div>
       </div>
     );
-
-  if (variant === 'page') return open ? body : null;
 
   if (variant === 'modal') {
     if (!open || typeof document === 'undefined') return null;

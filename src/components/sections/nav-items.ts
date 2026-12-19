@@ -8,7 +8,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   { label: "Saved", href: LINKS.saved, track: "nav_saved" },
 ];
 
-/** Grouped under the "About" menu on desktop; listed in full on mobile. */
+/** The pages about the site, listed after the app's own destinations. */
 export const ABOUT_NAV_ITEMS: NavItem[] = [
   { label: "About", href: LINKS.about, track: "nav_about" },
   { label: "Features", href: LINKS.features, track: "nav_features" },
