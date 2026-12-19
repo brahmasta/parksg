@@ -9,6 +9,7 @@ import {
   FilterChipsVignette,
   SavedPlacesVignette,
   ReportVignette,
+  AssistantChatVignette,
   LiveLotsVignette,
   SortToggleVignette,
 } from "@/components/sections/feature-vignettes";
@@ -91,7 +92,7 @@ function Map3dVignette() {
   );
 }
 
-type Row = { title: string; body: string[]; visual: React.ReactNode };
+type Row = { title: string; body: string[]; visual: React.ReactNode; link?: { label: string; href: string } };
 
 const DEFAULT_ROWS: Row[] = [
   {
@@ -161,6 +162,15 @@ const DEFAULT_ROWS: Row[] = [
     visual: <ReportVignette />,
   },
   {
+    title: "Ask your AI assistant",
+    body: [
+      "wheretopark.sg has an MCP server, so an assistant like Claude can look up carparks, estimated prices and live free lots for you.",
+      "It's free, with no account or key.",
+    ],
+    visual: <AssistantChatVignette />,
+    link: { label: "How to add it", href: LINKS.assistants },
+  },
+  {
     title: "A 3D map of Singapore, in beta",
     body: [
       "The same prices and free lots on a toy map of Singapore. Tap Try the 3D map on the home screen of the app or the website.",
@@ -169,7 +179,7 @@ const DEFAULT_ROWS: Row[] = [
   },
 ];
 
-/** Features page body: alternating rows of heading, copy and a working piece of the app's UI (search results, sort toggles, live lots, filters with EV photo, directions, saves, reporting, 3D map). Copy follows the App Store and Google Play listings. Each row reveals as it scrolls in. */
+/** Features page body: alternating rows of heading, copy and a working piece of the app's UI (search results, sort toggles, live lots, filters with EV photo, directions, saves, reporting, AI assistants, 3D map). Copy follows the App Store and Google Play listings; a row can end with a link. Each row reveals as it scrolls in. */
 export function FeatureRows({ rows = DEFAULT_ROWS }: { rows?: Row[] }) {
   const ref = React.useRef<HTMLElement>(null);
   useGSAP(
@@ -200,6 +210,11 @@ export function FeatureRows({ rows = DEFAULT_ROWS }: { rows?: Row[] }) {
                   </Text>
                 ))}
               </div>
+              {row.link && (
+                <ButtonLink href={row.link.href} variant="ink" size="md" className="mt-7" data-m="fade">
+                  {row.link.label}
+                </ButtonLink>
+              )}
             </div>
             <div data-m="rise" className={cn("mx-auto w-full max-w-lg min-w-0", i % 2 === 1 && "lg:order-1")}>
               {row.visual}

@@ -65,6 +65,7 @@ const INFO_PAGES: Record<string, LazyExoticComponent<(p: InfoPageProps) => JSX.E
   '/features': lazy(() => import('./pages/features/page').then((m) => ({ default: m.FeaturesPage }))),
   '/faq': lazy(() => import('./pages/faq/page').then((m) => ({ default: m.FaqPage }))),
   '/contact': lazy(() => import('./pages/contact/page').then((m) => ({ default: m.ContactPage }))),
+  '/assistants': lazy(() => import('./pages/assistants/page').then((m) => ({ default: m.AssistantsPage }))),
 };
 const DEFAULT_TITLE = 'wheretopark.sg — Find parking before you leave';
 const INFO_TITLES: Record<string, string> = {
@@ -72,6 +73,7 @@ const INFO_TITLES: Record<string, string> = {
   '/features': 'Features | wheretopark.sg',
   '/faq': 'FAQ | wheretopark.sg',
   '/contact': 'Contact | wheretopark.sg',
+  '/assistants': 'Use it in your AI assistant | wheretopark.sg',
   '/add-carpark': 'Add a carpark | wheretopark.sg',
 };
 
@@ -101,7 +103,7 @@ const PATH_SCREEN: Record<string, Screen> = {
 };
 
 /** Pages the URL alone picks, whatever the `screen` state says. */
-const PAGE_PATHS = new Set(['/features', '/faq', '/contact', '/add-carpark']);
+const PAGE_PATHS = new Set(['/features', '/faq', '/contact', '/assistants', '/add-carpark']);
 
 function parseInitialRoute(): InitialRoute {
   const route = readInitialRoute();

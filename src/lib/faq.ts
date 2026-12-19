@@ -59,6 +59,11 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     group: "Using the app",
+    q: "Can I use it from an AI assistant?",
+    a: "Yes. wheretopark.sg has a free MCP server at https://wheretopark.sg/mcp. Add that address to an assistant that supports MCP, such as Claude, and ask it where to park. There's no account or key. See wheretopark.sg/assistants for how.",
+  },
+  {
+    group: "Using the app",
     q: "What is the 3D map?",
     a: "A beta that shows the same prices and free lots on a toy map of Singapore. Tap Try the 3D map on the home screen of the app or the website.",
   },
