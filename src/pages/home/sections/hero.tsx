@@ -18,7 +18,7 @@ export function HomeHero({
   image?: string;
 }) {
   return (
-    <section id="search" className="hero relative isolate scroll-mt-20 bg-ploy-background-inverse">
+    <section id="search" className="hero on-photo relative isolate scroll-mt-20 bg-ploy-background-inverse">
       <div className="hero__media absolute inset-0 -z-10 overflow-hidden">
         <img
           src={image}

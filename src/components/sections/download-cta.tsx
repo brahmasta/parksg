@@ -43,7 +43,7 @@ export function DownloadCta({
     <section
       ref={ref}
       id="download"
-      className="download relative isolate scroll-mt-16 overflow-hidden bg-ploy-background-inverse"
+      className="download on-photo relative isolate scroll-mt-16 overflow-hidden bg-ploy-background-inverse"
     >
       <img
         data-drift

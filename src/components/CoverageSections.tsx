@@ -75,7 +75,7 @@ export function CoverageSections() {
 
       {/* Breakdown by source */}
       <SectionTitle>Breakdown by source</SectionTitle>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24, alignItems: 'center', background: 'var(--bg-1)', border: '0.5px solid var(--line-strong)', borderRadius: 18, padding: 22 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24, alignItems: 'center', background: 'var(--bg-1)', border: '0.5px solid var(--line-strong)', borderRadius: 'var(--card-radius, 18px)', padding: 22 }}>
         <SourceDonut sources={c.sources} total={c.totalCarparks} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {c.sources.map((s, i) => {
@@ -102,7 +102,7 @@ export function CoverageSections() {
         {c.sources.map((s) => {
           const live = s.freshness.toLowerCase().startsWith('live');
           return (
-            <div key={s.key} style={{ background: 'var(--bg-1)', border: '0.5px solid var(--line-strong)', borderRadius: 16, padding: 20, display: 'flex', flexDirection: 'column' }}>
+            <div key={s.key} style={{ background: 'var(--bg-1)', border: '0.5px solid var(--line-strong)', borderRadius: 'var(--card-radius, 16px)', padding: 20, display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ width: 38, height: 38, borderRadius: 10, background: `color-mix(in srgb, var(${s.colorVar}) 16%, transparent)`, color: `var(${s.colorVar})`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                   <IconDatabase size={19} stroke={2} />
@@ -135,7 +135,7 @@ export function CoverageSections() {
       <SectionTitle>Enriched with</SectionTitle>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
         {c.layers.map((l) => (
-          <div key={l.key} style={{ background: 'var(--bg-1)', border: '0.5px solid var(--line)', borderRadius: 14, padding: 18, display: 'flex', alignItems: 'flex-start', gap: 13 }}>
+          <div key={l.key} style={{ background: 'var(--bg-1)', border: '0.5px solid var(--line)', borderRadius: 'var(--card-radius, 14px)', padding: 18, display: 'flex', alignItems: 'flex-start', gap: 13 }}>
             <span style={{ width: 36, height: 36, borderRadius: 9, flexShrink: 0, background: `color-mix(in srgb, var(${l.colorVar}) 16%, transparent)`, color: `var(${l.colorVar})`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
               {l.key === 'EV' ? <IconBolt size={18} stroke={2} /> : l.key === 'WALK' ? <IconWalk size={18} stroke={2} /> : <IconSearch size={17} stroke={2} />}
             </span>
@@ -165,7 +165,7 @@ function BigStat({ value, label, icon, accent }: { value: string; label: string;
       style={{
         background: accent ? 'var(--accent)' : 'var(--bg-1)',
         border: accent ? '1px solid var(--accent)' : '0.5px solid var(--line-strong)',
-        borderRadius: 16,
+        borderRadius: 'var(--card-radius, 16px)',
         padding: '18px 16px',
         boxShadow: accent ? 'var(--shadow-card)' : undefined,
       }}

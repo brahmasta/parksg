@@ -22,7 +22,9 @@ import {
 } from './components/icons';
 import { useCarparks, type Trigger } from './hooks/useCarparks';
 import { useMediaQuery } from './hooks/useMediaQuery';
-import { DesktopShell } from './desktop/DesktopShell';
+import { AboutPage } from './pages/about/page';
+import { SavedPage } from './pages/saved/page';
+import { AccountPage } from './pages/account/page';
 import { clampHours, estCostForStay, roundedSoon, type Stay } from './lib/stay';
 import { findArea } from './lib/seoAreas';
 import { haversineMeters, inSingapore, walkMinutesFromMeters } from './lib/geo';
@@ -871,34 +873,69 @@ function App() {
     );
   }
 
-  // ── Desktop/tablet shell (≥768px) ───────────────────────────────────
-  // Shares every data hook + handler with the phone flow; only the
-  // presentation layer forks. The desktop "Find parking" view manages its
-  // own detail panel via selectedCarpark (the phone `screen` state is unused
-  // here). Overlays (sheets, toast) still mount alongside.
-  if (isDesktop) {
+  // ── Saved, About and Account on the web ─────────────────────────────
+  // One page layout at every width (pages/saved, about, account), sharing
+  // every data hook and handler with the app flow. On wide screens the URL
+  // picks the page; on phones the `screen` state does. The apps keep the
+  // phone screens below.
+  const webPage: Screen | undefined = isNative
+    ? undefined
+    : isDesktop
+      ? PATH_SCREEN[nav.path]
+      : screen === 'saved' || screen === 'about' || screen === 'account'
+        ? screen
+        : undefined;
+  if (webPage) {
+    const go = (next: 'home' | 'saved' | 'about' | 'account') => {
+      if (isDesktop) navigate(next === 'home' ? '/search' : `/${next}`);
+      else setScreen(next);
+    };
+    const openAddCarpark = () => setAddCarparkOpen(true);
     return (
       <>
         <Analytics />
-        <DesktopShell
-          saved={{
-            merged: saves.merged,
-            destinationCount: saves.destinations.length,
-            carparkCount: saves.savedCarparks.length,
-            onSearchDestination: (item) => handleSearchSavedDestination(item.destination),
-            onOpenCarpark: (item) => handleOpenSavedCarpark(item),
-            onRemoveDestination: handleRemoveDest,
-            onUnsaveCarpark: (id) => saves.toggleCarpark(id),
-            onAddDestination: () => {
+        {webPage === 'about' && <AboutPage user={user} onAddCarpark={openAddCarpark} />}
+        {webPage === 'saved' && (
+          <SavedPage
+            user={user}
+            onAddCarpark={openAddCarpark}
+            merged={saves.merged}
+            destinationCount={saves.destinations.length}
+            carparkCount={saves.savedCarparks.length}
+            onSearchDestination={(item) => {
+              handleSearchSavedDestination(item.destination);
+              if (isDesktop) navigate('/search');
+            }}
+            onOpenCarpark={(item) => {
+              handleOpenSavedCarpark(item);
+              if (isDesktop) navigate('/search');
+            }}
+            onRemoveDestination={handleRemoveDest}
+            onUnsaveCarpark={(id) => saves.toggleCarpark(id)}
+            onAddDestination={() => {
               setDestPrefill(null);
               setAddDestOpen(true);
-            },
-          }}
+            }}
+            onGoFindCarpark={() => go('home')}
+          />
+        )}
+        {webPage === 'account' && (
+          <AccountPage
+            user={user}
+            onAddCarpark={openAddCarpark}
+            savedItemCount={saves.merged.length}
+            onSignIn={handleSignIn}
+            onOpenSaved={() => go('saved')}
+            onRequestSignOut={() => setSignOutOpen(true)}
+            onDeleteAccount={handleDeleteAccount}
+          />
+        )}
+        <AddCarparkDialog
+          key={addCarparkOpen ? 'add-open' : 'add-closed'}
+          open={addCarparkOpen}
+          onClose={() => setAddCarparkOpen(false)}
+          variant={isDesktop ? 'modal' : 'sheet'}
           user={user}
-          savedItemCount={saves.merged.length}
-          onSignIn={handleSignIn}
-          onRequestSignOut={() => setSignOutOpen(true)}
-          onDeleteAccount={handleDeleteAccount}
         />
         <SignOutSheet
           open={signOutOpen}

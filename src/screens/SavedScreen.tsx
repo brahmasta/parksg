@@ -47,7 +47,10 @@ export function SavedScreen({
   onUnsaveCarpark,
   onAddDestination,
   onGoFindCarpark,
+  embedded = false,
 }: {
+  /** Inside a web page that has its own header and scrolling. */
+  embedded?: boolean;
   merged: MergedSaveItem[];
   destinationCount: number;
   carparkCount: number;
@@ -82,14 +85,14 @@ export function SavedScreen({
   return (
     <div
       className="psg-screen"
-      style={{
+      style={embedded ? undefined : {
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
       }}
     >
-      <TopBar
+      {!embedded && <TopBar
         onBack={onBack}
         title="Saved"
         eyebrow={empty ? null : `${merged.length} synced`}
@@ -119,11 +122,11 @@ export function SavedScreen({
             </button>
           )
         }
-      />
+      />}
 
       {/* Filter chips — visible whenever the feed isn't empty */}
       {!empty && (
-        <div style={{ padding: '0 16px 12px', flexShrink: 0 }}>
+        <div style={{ padding: embedded ? '0 0 16px' : '0 16px 12px', flexShrink: 0 }}>
           <div
             className="psg-no-scrollbar"
             style={{ display: 'flex', gap: 6, overflowX: 'auto' }}
@@ -142,7 +145,8 @@ export function SavedScreen({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 6,
-                    padding: '7px 13px',
+                    minHeight: 40,
+                    padding: '7px 16px',
                     borderRadius: 999,
                     border: active
                       ? '1px solid var(--accent)'
@@ -151,8 +155,8 @@ export function SavedScreen({
                       ? 'var(--accent-tint-strong)'
                       : 'var(--bg-1)',
                     color: active ? 'var(--accent)' : 'var(--text-2)',
-                    fontSize: 12.5,
-                    fontWeight: active ? 600 : 500,
+                    fontSize: 14,
+                    fontWeight: 600,
                     letterSpacing: -0.1,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
@@ -177,7 +181,7 @@ export function SavedScreen({
         </div>
       )}
 
-      <div style={{ flex: 1, overflow: 'auto', padding: '0 16px 24px' }}>
+      <div style={embedded ? undefined : { flex: 1, overflow: 'auto', padding: '0 16px 24px' }}>
         {empty ? (
           <SavedAllEmptyState
             onAddDestination={onAddDestination}
@@ -326,7 +330,7 @@ function SavedAllEmptyState({
         style={{
           width: 64,
           height: 64,
-          borderRadius: 16,
+          borderRadius: 'var(--card-radius, 16px)',
           background: 'var(--accent-tint)',
           border: '0.5px solid var(--accent)',
           color: 'var(--accent)',

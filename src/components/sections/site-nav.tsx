@@ -145,11 +145,11 @@ export function SiteNav({
       className={cn(
         "site-nav fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300",
         light
-          ? "border-b border-transparent bg-transparent"
+          ? "on-photo border-b border-transparent bg-transparent"
           : "border-b border-ploy-border-primary bg-ploy-neutral-primary-s0",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-[72px]">
+      <div className="flex h-16 w-full items-center justify-between gap-6 px-5 sm:px-8 lg:h-[72px]">
         <a
           href="/"
           onClick={go("/")}

@@ -128,8 +128,11 @@
 
 /* ── Design tokens (light, the default) ──────────────────────────────────────
  * Mint brand, teal for live and interactive, amber for filling up, deep ink
- * green for emphasis. Values are the reference's OKLCH tokens. */
-:root {
+ * green for emphasis. Values are the reference's OKLCH tokens.
+ * `.on-photo` sections sit on a dark photo in both themes, so in dark mode they
+ * keep these light-theme values (light text on the ink overlay). */
+:root,
+[data-theme='dark'] .on-photo {
   --radius: 0.75rem;
   --radius-button: 0.875rem;
   --radius-card: 1.5rem;
@@ -757,4 +760,18 @@ html.native .psg-frame {
 }
 .psg-range::-moz-range-track {
   background: transparent;
+}
+
+/* Saved and Account inside a web page (components/sections/app-page): their
+ * cards take the page's card surface and radius, like the Contact form panel. */
+.app-page__body {
+  --bg-1: var(--ploy-background-secondary);
+  --card-radius: var(--radius-card);
+}
+
+/* The privacy tick-box is sized for the phone screens; on the web page it
+ * reads at body size. */
+.account-consent label {
+  margin-top: 0 !important;
+  font-size: 15px !important;
 }
