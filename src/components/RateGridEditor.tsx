@@ -26,7 +26,7 @@ const cell: React.CSSProperties = {
 };
 const addBtn: React.CSSProperties = {
   appearance: 'none', border: '0.5px solid var(--line-strong)', background: 'var(--bg-1)',
-  color: 'var(--accent)', borderRadius: 999, padding: '6px 12px', fontSize: 12.5, fontWeight: 600, cursor: 'pointer',
+  color: 'var(--accent)', borderRadius: 999, minHeight: 40, padding: '6px 16px', fontSize: 14, fontWeight: 600, cursor: 'pointer',
 };
 
 export function RateGridEditor<T extends EditableRate>({
@@ -76,7 +76,7 @@ export function RateGridEditor<T extends EditableRate>({
               </tr>
             ))}
             {rates.length === 0 && (
-              <tr><td colSpan={12} style={{ color: 'var(--text-3)', padding: 10 }}>No rate rows yet — add one with “+ Add row”.</td></tr>
+              <tr><td colSpan={12} style={{ color: 'var(--text-3)', padding: 10 }}>No rate rows yet. Add one with “+ Add row”.</td></tr>
             )}
           </tbody>
         </table>

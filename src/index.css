@@ -1,156 +1,447 @@
 @import 'tailwindcss';
 
-/* ── Design tokens (mirrors the prototype's styles.css) ──────────────────── */
+/* Dark mode follows `data-theme` on <html> (src/lib/theme.ts), not a class. */
+@custom-variant dark (&:is([data-theme='dark'] *));
 
-:root {
-  /* Unified UI is Plus Jakarta Sans throughout; the logo is pinned to Space
-     Grotesk via --font-brand so the mark never changes. */
-  --font-display: 'Plus Jakarta Sans', 'Helvetica Neue', system-ui, sans-serif;
-  --font-body: 'Plus Jakarta Sans', 'Helvetica Neue', system-ui, sans-serif;
-  --font-mono: 'Plus Jakarta Sans', 'Helvetica Neue', system-ui, sans-serif;
-  --font-brand: 'Space Grotesk', 'Helvetica Neue', system-ui, sans-serif;
+/* ── Tailwind bindings ───────────────────────────────────────────────────────
+ * Token names match the new-design reference (design-reference/src/styles/
+ * globals.css) so ported components read the same next to it. */
+@theme inline {
+  --color-ploy-neutral-primary: var(--ploy-neutral-primary);
+  --color-ploy-neutral-secondary: var(--ploy-neutral-secondary);
+  --color-ploy-neutral-inverse: var(--ploy-neutral-inverse);
+  --color-ploy-neutral-light: var(--ploy-neutral-light);
+  --color-ploy-neutral-dark: var(--ploy-neutral-dark);
+  --color-ploy-accent-primary: var(--ploy-accent-primary);
+  --color-ploy-accent-secondary: var(--ploy-accent-secondary);
+  --color-ploy-accent-tertiary: var(--ploy-accent-tertiary);
+  --color-ploy-text-primary: var(--ploy-text-primary);
+  --color-ploy-text-secondary: var(--ploy-text-secondary);
+  --color-ploy-text-inverse: var(--ploy-text-inverse);
+  --color-ploy-text-inverse-secondary: var(--ploy-text-inverse-secondary);
+  --color-ploy-text-on-accent-primary: var(--ploy-text-on-accent-primary);
+  --color-ploy-text-on-accent-secondary: var(--ploy-text-on-accent-secondary);
+  --color-ploy-text-on-accent-tertiary: var(--ploy-text-on-accent-tertiary);
+  --color-ploy-button-primary-background: var(--ploy-button-primary-background);
+  --color-ploy-button-primary-text: var(--ploy-button-primary-text);
+  --color-ploy-button-primary-border: var(--ploy-button-primary-border);
+  --color-ploy-button-secondary-background: var(--ploy-button-secondary-background);
+  --color-ploy-button-secondary-text: var(--ploy-button-secondary-text);
+  --color-ploy-button-secondary-border: var(--ploy-button-secondary-border);
+  --color-ploy-background-primary: var(--ploy-background-primary);
+  --color-ploy-background-secondary: var(--ploy-background-secondary);
+  --color-ploy-background-accent-primary: var(--ploy-background-accent-primary);
+  --color-ploy-background-accent-secondary: var(--ploy-background-accent-secondary);
+  --color-ploy-background-accent-tertiary: var(--ploy-background-accent-tertiary);
+  --color-ploy-background-inverse: var(--ploy-background-inverse);
+  --color-ploy-border-primary: var(--ploy-border-primary);
+  --color-ploy-border-inverse: var(--ploy-border-inverse);
+  --color-ploy-input-background: var(--ploy-input-background);
+  --color-ploy-input-border: var(--ploy-input-border);
+  --color-destructive: var(--destructive);
 
-  /* Brand — logo ONLY (bright mint teal; deliberately NOT the UI accent) */
-  --brand: #2ee3c2;
-  --brand-2: #14c9b6;
-  --brand-on: #0b2e2a;
-  --brand-glow: rgba(46, 227, 194, 0.45);
-  --uui-gradient-brand: linear-gradient(76.7deg, #921fff 2%, #ff0a58 51%, #ffbf57 99%);
+  --color-ploy-neutral-primary-50: var(--ploy-neutral-primary-50);
+  --color-ploy-neutral-primary-100: var(--ploy-neutral-primary-100);
+  --color-ploy-neutral-primary-200: var(--ploy-neutral-primary-200);
+  --color-ploy-neutral-primary-300: var(--ploy-neutral-primary-300);
+  --color-ploy-neutral-primary-400: var(--ploy-neutral-primary-400);
+  --color-ploy-neutral-primary-500: var(--ploy-neutral-primary-500);
+  --color-ploy-neutral-primary-600: var(--ploy-neutral-primary-600);
+  --color-ploy-neutral-primary-700: var(--ploy-neutral-primary-700);
+  --color-ploy-neutral-primary-800: var(--ploy-neutral-primary-800);
+  --color-ploy-neutral-primary-900: var(--ploy-neutral-primary-900);
+  --color-ploy-neutral-primary-950: var(--ploy-neutral-primary-950);
+  --color-ploy-accent-primary-50: var(--ploy-accent-primary-50);
+  --color-ploy-accent-primary-100: var(--ploy-accent-primary-100);
+  --color-ploy-accent-primary-200: var(--ploy-accent-primary-200);
+  --color-ploy-accent-primary-300: var(--ploy-accent-primary-300);
+  --color-ploy-accent-primary-400: var(--ploy-accent-primary-400);
+  --color-ploy-accent-primary-500: var(--ploy-accent-primary-500);
+  --color-ploy-accent-primary-600: var(--ploy-accent-primary-600);
+  --color-ploy-accent-primary-700: var(--ploy-accent-primary-700);
+  --color-ploy-accent-primary-800: var(--ploy-accent-primary-800);
+  --color-ploy-accent-primary-900: var(--ploy-accent-primary-900);
+  --color-ploy-accent-primary-950: var(--ploy-accent-primary-950);
+  --color-ploy-accent-secondary-50: var(--ploy-accent-secondary-50);
+  --color-ploy-accent-secondary-100: var(--ploy-accent-secondary-100);
+  --color-ploy-accent-secondary-200: var(--ploy-accent-secondary-200);
+  --color-ploy-accent-secondary-300: var(--ploy-accent-secondary-300);
+  --color-ploy-accent-secondary-400: var(--ploy-accent-secondary-400);
+  --color-ploy-accent-secondary-500: var(--ploy-accent-secondary-500);
+  --color-ploy-accent-secondary-600: var(--ploy-accent-secondary-600);
+  --color-ploy-accent-secondary-700: var(--ploy-accent-secondary-700);
+  --color-ploy-accent-secondary-800: var(--ploy-accent-secondary-800);
+  --color-ploy-accent-secondary-900: var(--ploy-accent-secondary-900);
+  --color-ploy-accent-secondary-950: var(--ploy-accent-secondary-950);
 
-  /* Surfaces — Unified UI clean light */
-  --bg-0: #fafafa;
-  --bg-1: #ffffff;
-  --bg-2: #f5f7f9;
-  --bg-3: #eef2f8;
-  --line: #e9eff7;
-  --line-strong: #c1d0e5;
-  --text-1: #242a33;
-  --text-2: #58677d;
-  --text-3: #8a97aa;
+  /* Inverse (ink-green) scale and slots: photo scrims and dark surfaces. */
+  --color-ploy-neutral-inverse-50: var(--ploy-neutral-inverse-50);
+  --color-ploy-neutral-inverse-100: var(--ploy-neutral-inverse-100);
+  --color-ploy-neutral-inverse-200: var(--ploy-neutral-inverse-200);
+  --color-ploy-neutral-inverse-300: var(--ploy-neutral-inverse-300);
+  --color-ploy-neutral-inverse-400: var(--ploy-neutral-inverse-400);
+  --color-ploy-neutral-inverse-500: var(--ploy-neutral-inverse-500);
+  --color-ploy-neutral-inverse-600: var(--ploy-neutral-inverse-600);
+  --color-ploy-neutral-inverse-700: var(--ploy-neutral-inverse-700);
+  --color-ploy-neutral-inverse-800: var(--ploy-neutral-inverse-800);
+  --color-ploy-neutral-inverse-900: var(--ploy-neutral-inverse-900);
+  --color-ploy-neutral-inverse-950: var(--ploy-neutral-inverse-950);
+  --color-ploy-neutral-inverse-s0: var(--ploy-neutral-inverse-s0);
+  --color-ploy-neutral-inverse-s1: var(--ploy-neutral-inverse-s1);
+  --color-ploy-neutral-inverse-s2: var(--ploy-neutral-inverse-s2);
+  --color-ploy-neutral-inverse-s3: var(--ploy-neutral-inverse-s3);
+  --color-ploy-neutral-inverse-s4: var(--ploy-neutral-inverse-s4);
+  --color-ploy-neutral-inverse-s5: var(--ploy-neutral-inverse-s5);
 
-  /* Availability semantics — Unified UI success / warning / error */
-  --ok: #0e9e6e;
-  --ok-bg: #e2f7ef;
-  --warn: #b8810f;
-  --warn-bg: #fef1dc;
-  --bad: #ec113a;
-  --bad-bg: #fbe0e5;
-  --muted-status: #58677d;
-  --muted-status-bg: #eef2f8;
+  /* Layered surfaces s0-s5. */
+  --color-ploy-neutral-primary-s0: var(--ploy-neutral-primary-s0);
+  --color-ploy-neutral-primary-s1: var(--ploy-neutral-primary-s1);
+  --color-ploy-neutral-primary-s2: var(--ploy-neutral-primary-s2);
+  --color-ploy-neutral-primary-s3: var(--ploy-neutral-primary-s3);
+  --color-ploy-neutral-primary-s4: var(--ploy-neutral-primary-s4);
+  --color-ploy-neutral-primary-s5: var(--ploy-neutral-primary-s5);
 
-  /* Accent — functional deep teal. Tints derive from accent + surface. */
-  --accent: #0d9488;
-  --accent-on: #ffffff;
+  --radius-button: var(--radius-button, var(--radius));
+  --radius-card: var(--radius-card, var(--radius));
+  --radius-input: var(--radius-input, var(--radius));
+
+  /* Type scale: text-* utilities follow the brand sizes. */
+  --text-9xl: var(--font-size-9xl, 8rem);
+  --text-8xl: var(--font-size-8xl, 6rem);
+  --text-7xl: var(--font-size-7xl, 4.5rem);
+  --text-6xl: var(--font-size-6xl, 3.75rem);
+  --text-5xl: var(--font-size-5xl, 3rem);
+  --text-4xl: var(--font-size-4xl, 2.25rem);
+  --text-3xl: var(--font-size-3xl, 1.875rem);
+  --text-2xl: var(--font-size-2xl, 1.5rem);
+  --text-xl: var(--font-size-xl, 1.25rem);
+  --text-lg: var(--font-size-lg, 1.125rem);
+  --text-base: var(--font-size-base, 1rem);
+  --text-sm: var(--font-size-sm, 0.875rem);
+  --text-xs: var(--font-size-xs, 0.75rem);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+  --font-button: var(--font-button, var(--font-body));
+}
+
+/* ── Design tokens (light, the default) ──────────────────────────────────────
+ * Mint brand, teal for live and interactive, amber for filling up, deep ink
+ * green for emphasis. Values are the reference's OKLCH tokens.
+ * `.on-photo` sections sit on a dark photo in both themes, so in dark mode they
+ * keep these light-theme values (light text on the ink overlay). */
+:root,
+[data-theme='dark'] .on-photo {
+  --radius: 0.75rem;
+  --radius-button: 0.875rem;
+  --radius-card: 1.5rem;
+  --radius-input: 0.875rem;
+
+  /* Fonts are bundled with Fontsource (imported in main.tsx). */
+  --font-heading: 'Space Grotesk Variable', 'Helvetica Neue', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans Variable', 'Helvetica Neue', system-ui, sans-serif;
+  --font-button: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  --font-size-9xl: 10rem;
+  --font-size-8xl: 7.5rem;
+  --font-size-7xl: 5.5rem;
+  --font-size-6xl: 4.25rem;
+  --font-size-5xl: 3.25rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-xl: 1.25rem;
+  --font-size-lg: 1.125rem;
+  --font-size-base: 1rem;
+  --font-size-sm: 0.875rem;
+  --font-size-xs: 0.75rem;
+
+  --font-heading-weight: 600;
+  --font-heading-bold-weight: 700;
+  --font-heading-letter-spacing: -0.035em;
+  --font-heading-line-height: 1.02;
+  --font-body-weight: 400;
+  --font-body-bold-weight: 600;
+  --font-body-letter-spacing: -0.005em;
+  --font-body-line-height: 1.55;
+  --font-button-weight: 600;
+  --font-button-letter-spacing: -0.01em;
+  --font-button-line-height: 1;
+
+  /* Every shadow is tinted with this ink colour, never grey-black. */
+  --ploy-shadow-color: oklch(0.275 0.04 184.6 / 0.14);
+
+  --ploy-neutral-primary: oklch(0.985 0.002 250);
+  --ploy-neutral-secondary: oklch(0.96 0.009 220);
+  --ploy-neutral-inverse: oklch(0.22 0.035 186);
+  --ploy-neutral-light: oklch(1 0 0);
+  --ploy-neutral-dark: oklch(0.22 0.035 186);
+  --ploy-neutral-primary-s0: oklch(1 0 0);
+  --ploy-neutral-primary-s1: var(--ploy-neutral-primary);
+  --ploy-neutral-primary-s2: var(--ploy-neutral-secondary);
+  --ploy-neutral-primary-s3: oklch(0.95 0.012 220);
+  --ploy-neutral-primary-s4: oklch(0.92 0.016 225);
+  --ploy-neutral-primary-s5: oklch(0.88 0.022 240);
+  --ploy-neutral-inverse-s0: oklch(0.18 0.03 186);
+  --ploy-neutral-inverse-s1: var(--ploy-neutral-inverse);
+  --ploy-neutral-inverse-s2: oklch(0.26 0.038 186);
+  --ploy-neutral-inverse-s3: oklch(0.3 0.04 186);
+  --ploy-neutral-inverse-s4: oklch(0.35 0.04 186);
+  --ploy-neutral-inverse-s5: oklch(0.42 0.04 186);
+  --ploy-accent-primary: oklch(0.822 0.145 176.4);
+  --ploy-accent-secondary: oklch(0.6 0.104 184.7);
+  --ploy-accent-tertiary: oklch(0.72 0.14 75);
+  --ploy-text-primary: oklch(0.283 0.019 258.4);
+  --ploy-text-secondary: oklch(0.51 0.04 257.9);
+  --ploy-text-inverse: oklch(0.985 0.004 180);
+  --ploy-text-inverse-secondary: oklch(0.985 0.004 180 / 68%);
+  --ploy-text-on-accent-primary: oklch(0.275 0.04 184.6);
+  --ploy-text-on-accent-secondary: oklch(1 0 0);
+  --ploy-text-on-accent-tertiary: oklch(0.275 0.04 184.6);
+  --ploy-button-primary-background: var(--ploy-accent-primary);
+  --ploy-button-primary-text: var(--ploy-text-on-accent-primary);
+  --ploy-button-primary-border: var(--ploy-accent-primary);
+  --ploy-button-secondary-background: var(--ploy-neutral-primary-s0);
+  --ploy-button-secondary-text: var(--ploy-text-primary);
+  --ploy-button-secondary-border: var(--ploy-neutral-primary-s5);
+  --ploy-background-primary: var(--ploy-neutral-primary-s1);
+  --ploy-background-secondary: var(--ploy-neutral-secondary);
+  --ploy-background-accent-primary: var(--ploy-accent-primary);
+  --ploy-background-accent-secondary: var(--ploy-accent-secondary);
+  --ploy-background-accent-tertiary: var(--ploy-accent-tertiary);
+  --ploy-background-inverse: var(--ploy-neutral-inverse-s1);
+  --ploy-border-primary: var(--ploy-neutral-primary-s5);
+  --ploy-border-inverse: oklch(1 0 0 / 14%);
+  --ploy-input-background: var(--ploy-neutral-primary-s0);
+  --ploy-input-border: var(--ploy-neutral-primary-s5);
+  --destructive: oklch(0.6 0.236 21.6);
+
+  --ploy-neutral-primary-50: oklch(0.985 0.002 250);
+  --ploy-neutral-primary-100: oklch(0.96 0.008 250);
+  --ploy-neutral-primary-200: oklch(0.92 0.014 252);
+  --ploy-neutral-primary-300: oklch(0.853 0.034 256.8);
+  --ploy-neutral-primary-400: oklch(0.72 0.032 257.8);
+  --ploy-neutral-primary-500: oklch(0.6 0.036 257.8);
+  --ploy-neutral-primary-600: oklch(0.51 0.04 257.9);
+  --ploy-neutral-primary-700: oklch(0.42 0.035 258);
+  --ploy-neutral-primary-800: oklch(0.34 0.025 258);
+  --ploy-neutral-primary-900: oklch(0.283 0.019 258.4);
+  --ploy-neutral-primary-950: oklch(0.2 0.012 260);
+  --ploy-neutral-inverse-50: oklch(0.97 0.012 186);
+  --ploy-neutral-inverse-100: oklch(0.92 0.02 186);
+  --ploy-neutral-inverse-200: oklch(0.84 0.03 186);
+  --ploy-neutral-inverse-300: oklch(0.72 0.035 186);
+  --ploy-neutral-inverse-400: oklch(0.6 0.04 186);
+  --ploy-neutral-inverse-500: oklch(0.5 0.04 186);
+  --ploy-neutral-inverse-600: oklch(0.42 0.04 186);
+  --ploy-neutral-inverse-700: oklch(0.35 0.04 186);
+  --ploy-neutral-inverse-800: oklch(0.275 0.04 184.6);
+  --ploy-neutral-inverse-900: oklch(0.22 0.035 186);
+  --ploy-neutral-inverse-950: oklch(0.16 0.028 186);
+  --ploy-accent-primary-50: oklch(0.97 0.03 176);
+  --ploy-accent-primary-100: oklch(0.94 0.06 176);
+  --ploy-accent-primary-200: oklch(0.9 0.1 176);
+  --ploy-accent-primary-300: oklch(0.86 0.13 176);
+  --ploy-accent-primary-400: oklch(0.822 0.145 176.4);
+  --ploy-accent-primary-500: oklch(0.752 0.132 182.9);
+  --ploy-accent-primary-600: oklch(0.66 0.115 183);
+  --ploy-accent-primary-700: oklch(0.55 0.095 184);
+  --ploy-accent-primary-800: oklch(0.42 0.07 184.6);
+  --ploy-accent-primary-900: oklch(0.32 0.05 184.6);
+  --ploy-accent-primary-950: oklch(0.275 0.04 184.6);
+  --ploy-accent-secondary-50: oklch(0.97 0.02 185);
+  --ploy-accent-secondary-100: oklch(0.93 0.04 185);
+  --ploy-accent-secondary-200: oklch(0.86 0.07 185);
+  --ploy-accent-secondary-300: oklch(0.78 0.09 185);
+  --ploy-accent-secondary-400: oklch(0.69 0.1 185);
+  --ploy-accent-secondary-500: oklch(0.6 0.104 184.7);
+  --ploy-accent-secondary-600: oklch(0.52 0.09 185);
+  --ploy-accent-secondary-700: oklch(0.44 0.075 185);
+  --ploy-accent-secondary-800: oklch(0.36 0.06 185);
+  --ploy-accent-secondary-900: oklch(0.29 0.045 185);
+  --ploy-accent-secondary-950: oklch(0.22 0.035 186);
+
+  /* ── Names the app's existing screens use ──────────────────────────────────
+   * Every screen written before the redesign reads these. They now point at
+   * the tokens above, so those screens take the new palette in both themes
+   * without being edited. New code should use the ploy- tokens. */
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-body);
+  --font-brand: var(--font-heading);
+
+  /* Filled buttons on those screens: mint with dark text, as on the new pages. */
+  --btn-bg: var(--ploy-button-primary-background);
+  --btn-text: var(--ploy-button-primary-text);
+
+  --brand: var(--ploy-accent-primary);
+  --brand-2: var(--ploy-accent-primary-500);
+  --brand-on: var(--ploy-text-on-accent-primary);
+  --brand-glow: color-mix(in srgb, var(--ploy-accent-primary) 45%, transparent);
+
+  --bg-0: var(--ploy-background-primary);
+  --bg-1: var(--ploy-neutral-primary-s0);
+  --bg-2: var(--ploy-neutral-primary-s2);
+  --bg-3: var(--ploy-neutral-primary-s3);
+  --line: var(--ploy-neutral-primary-s4);
+  --line-strong: var(--ploy-neutral-primary-s5);
+  --text-1: var(--ploy-text-primary);
+  --text-2: var(--ploy-text-secondary);
+  --text-3: oklch(0.56 0.038 257.8);
+
+  /* Lot states: teal for free, amber for few left, red only for errors. */
+  --ok: var(--ploy-accent-secondary-700);
+  --ok-bg: var(--ploy-accent-primary-100);
+  --warn: oklch(0.5 0.11 70);
+  --warn-bg: oklch(0.95 0.05 80);
+  --bad: oklch(0.55 0.22 21.6);
+  --bad-bg: oklch(0.95 0.03 21.6);
+  --muted-status: var(--ploy-text-secondary);
+  --muted-status-bg: var(--ploy-neutral-primary-s3);
+
+  --accent: var(--ploy-accent-secondary);
+  --accent-on: var(--ploy-text-on-accent-secondary);
   --accent-tint: color-mix(in srgb, var(--accent) 11%, var(--bg-1));
   --accent-tint-strong: color-mix(in srgb, var(--accent) 20%, var(--bg-1));
 
-  /* Interactive blue — links / info highlights */
-  --accent-blue: #5050fa;
-  --accent-blue-bg: #ececfe;
+  /* Links: teal, not the old blue. */
+  --accent-blue: var(--ploy-accent-secondary-700);
+  --accent-blue-bg: var(--ploy-accent-secondary-50);
 
-  /* Glass overlay (walk-map chips) — adapts to theme via bg-1 */
   --glass: color-mix(in srgb, var(--bg-1) 82%, transparent);
 
-  /* Elevation — soft, low-opacity, navy-tinted */
-  --shadow-sm: 0 1px 2px rgba(28, 39, 76, 0.05);
-  --shadow-card: 0 2px 8px rgba(28, 39, 76, 0.06);
-  --shadow-raised: 0 10px 28px rgba(28, 39, 76, 0.12);
-  --shadow-modal: 0 20px 50px rgba(28, 39, 76, 0.2);
+  --shadow-sm: 0 1px 2px var(--ploy-shadow-color);
+  --shadow-card: 0 4px 12px -4px var(--ploy-shadow-color);
+  --shadow-raised: 0 12px 30px -10px var(--ploy-shadow-color);
+  --shadow-modal: 0 24px 60px -16px oklch(0.275 0.04 184.6 / 0.3);
 
-  /* Per-source chart colors (Coverage page) — Unified UI bento palette */
-  --src-hdb: var(--accent); /* teal */
-  --src-ura: #5050fa; /* blue */
-  --src-lta: #fcae30; /* gold */
-  --src-ev: #921fff; /* purple */
-  --src-op: #f0506e; /* coral */
+  /* Per-source chart colours (Coverage page). */
+  --src-hdb: var(--accent);
+  --src-ura: #5050fa;
+  --src-lta: #fcae30;
+  --src-ev: #921fff;
+  --src-op: #f0506e;
 }
 
-/* ── Themes ──────────────────────────────────────────────────────────────────
- * `:root` above is the Standard (soft) light theme. The two blocks below are
- * selected by `data-theme` on <html>, set by src/lib/theme.ts (and by an
- * inline pre-paint script in index.html so there is no flash).
- *
- * Both are TOKEN-ONLY overrides: no component knows a theme exists, so a
- * theme can be added or retuned without touching a single .tsx file.
- * Ratios in the comments are measured WCAG contrast against the surface the
- * token actually sits on. */
-
+/* ── Dark ────────────────────────────────────────────────────────────────────
+ * Selected by `data-theme='dark'` on <html>, set by src/lib/theme.ts and by an
+ * inline pre-paint script in index.html. Token-only: no component knows a
+ * theme exists. Inverse surfaces flip to light. */
 [data-theme='dark'] {
-  --bg-0: #12151a;
-  --bg-1: #1a1e25;
-  --bg-2: #20252e;
-  --bg-3: #2a313c;
-  /* Raised from 0.08 / 0.16: dividers were near-invisible and control
-     outlines sat at 1.7:1, under the 3:1 that WCAG 1.4.11 asks of them. */
-  --line: rgba(255, 255, 255, 0.14);
-  --line-strong: rgba(255, 255, 255, 0.34); /* 3.0:1 on --bg-1 */
-  --text-1: #f5f7fa;
-  --text-2: rgba(245, 247, 250, 0.66); /* 7.4:1 */
-  /* Was 0.42 → 3.8:1, which failed AA for the addresses and source lines. */
-  --text-3: rgba(245, 247, 250, 0.52); /* 5.2:1 */
+  color-scheme: dark;
+  --ploy-shadow-color: oklch(0 0 0 / 0.4);
+  --ploy-neutral-primary: oklch(0.195 0.011 260.7);
+  --ploy-neutral-secondary: oklch(0.23 0.014 255);
+  --ploy-neutral-inverse: oklch(0.985 0.002 250);
+  --ploy-neutral-light: oklch(0.985 0.002 250);
+  --ploy-neutral-dark: oklch(0.16 0.01 260);
+  --ploy-neutral-primary-s0: oklch(0.16 0.01 260);
+  --ploy-neutral-primary-s3: oklch(0.26 0.015 255);
+  --ploy-neutral-primary-s4: oklch(0.3 0.016 255);
+  --ploy-neutral-primary-s5: oklch(0.36 0.018 255);
+  --ploy-neutral-inverse-s0: oklch(1 0 0);
+  --ploy-neutral-inverse-s2: oklch(0.94 0.006 250);
+  --ploy-neutral-inverse-s3: oklch(0.9 0.01 250);
+  --ploy-neutral-inverse-s4: oklch(0.85 0.014 250);
+  --ploy-neutral-inverse-s5: oklch(0.8 0.018 250);
+  --ploy-accent-secondary: oklch(0.75 0.12 183);
+  --ploy-accent-tertiary: oklch(0.76 0.14 75);
+  --ploy-text-primary: oklch(0.96 0.004 250);
+  --ploy-text-secondary: oklch(0.72 0.03 257.8);
+  --ploy-text-inverse: oklch(0.283 0.019 258.4);
+  --ploy-text-inverse-secondary: oklch(0.283 0.019 258.4 / 68%);
+  --ploy-text-on-accent-secondary: oklch(0.275 0.04 184.6);
+  --ploy-button-secondary-background: var(--ploy-neutral-primary-s2);
+  --ploy-border-inverse: oklch(0 0 0 / 14%);
+  --ploy-input-background: var(--ploy-neutral-primary-s2);
+  --destructive: oklch(0.62 0.22 21.6);
 
-  --ok: #25d092;
-  --ok-bg: rgba(37, 208, 146, 0.15);
-  --warn: #fcae30;
-  --warn-bg: rgba(252, 174, 48, 0.16);
-  --bad: #ff5a6e;
-  --bad-bg: rgba(255, 90, 110, 0.15);
-  --muted-status: #8a97aa;
-  --muted-status-bg: rgba(138, 151, 170, 0.16);
+  /* The reference leaves the 50-950 scales light-only. These are the stops
+     components use for tints and for teal text, re-pitched for a dark page. */
+  --ploy-accent-primary-50: oklch(0.26 0.035 180);
+  --ploy-accent-primary-100: oklch(0.3 0.05 180);
+  --ploy-accent-secondary-50: oklch(0.26 0.03 185);
+  --ploy-accent-secondary-100: oklch(0.3 0.04 185);
+  --ploy-accent-secondary-700: oklch(0.8 0.1 183);
 
-  /* Brighter teal accent so it sings on near-black */
-  --accent: #2dd4bf;
-  --accent-on: #062925;
+  --text-3: oklch(0.64 0.03 257.8);
+  --ok: var(--ploy-accent-secondary);
+  --warn: var(--ploy-accent-tertiary);
+  --warn-bg: oklch(0.3 0.05 75);
+  --bad: oklch(0.7 0.19 21.6);
+  --bad-bg: oklch(0.28 0.06 21.6);
+  --shadow-modal: 0 24px 60px -16px oklch(0 0 0 / 0.6);
 }
 
-/* Sunlight — the default theme.
- *
- * Built for the actual use case: a phone held at arm's length in Singapore
- * daylight, where a 6% shadow, a 1.13:1 hairline and a #fafafa page ground
- * all disappear at once. Three things carry it:
- *   1. a grey page ground, so white cards read as objects rather than
- *      white-on-white (the single biggest daylight win, and free);
- *   2. every text tier and status colour past 4.5:1 — several were under it;
- *   3. borders and shadows strong enough that a 0.5px hairline still shows. */
-[data-theme='sunlight'] {
-  --bg-0: #eef1f5; /* grey ground — 1.13:1 against a white card (was 1.02:1) */
-  --bg-1: #ffffff;
-  --bg-2: #e4e9f1;
-  --bg-3: #dbe2ec;
-  --line: #9aa4b5; /* 2.5:1 — hairline dividers and card edges (was 1.13:1) */
-  --line-strong: #7d8798; /* 3.6:1 — control outlines (was 1.6:1) */
-  --text-1: #141a22; /* 16.6:1 */
-  --text-2: #4a5768; /* 7.4:1  (was 5.8:1) */
-  --text-3: #5f6d80; /* 5.3:1  (was 2.96:1 — the worst offender: addresses,
-                        source lines, search placeholder, section labels) */
+/* Type roles used by the ported components. */
+.typography-heading {
+  font-weight: var(--font-heading-weight);
+  letter-spacing: var(--font-heading-letter-spacing);
+  line-height: var(--font-heading-line-height);
+}
+.typography-body {
+  font-weight: var(--font-body-weight);
+  letter-spacing: var(--font-body-letter-spacing);
+  line-height: var(--font-body-line-height);
+}
+.typography-button {
+  font-weight: var(--font-button-weight);
+  letter-spacing: var(--font-button-letter-spacing);
+  line-height: var(--font-button-line-height);
+}
 
-  --ok: #036347; /* 7.3:1 (was 3.4:1) — lot counts are the whole product */
-  --ok-bg: #d8f0e6;
-  --warn: #7a4e00; /* 7.2:1 (was 3.4:1) — amber is the first hue sun kills */
-  --warn-bg: #fbeacb;
-  --bad: #b00020; /* 7.3:1 (was 4.5:1) */
-  --bad-bg: #fbdde1;
-  --muted-status: #3a4657;
-  --muted-status-bg: #dde4ee;
+/* Hero entrance and ambient motion. CSS so it plays from the first frame. */
+@keyframes wtp-rise {
+  from {
+    opacity: 0.01;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wtp-ken-burns {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+  }
+}
+@keyframes wtp-pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wtp-rise {
+    animation: wtp-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .wtp-ken-burns {
+    animation: wtp-ken-burns 24s ease-in-out infinite alternate;
+  }
+  .wtp-pulse-dot {
+    animation: wtp-pulse-dot 2s ease-out infinite;
+  }
+}
 
-  --accent: #0b5c55; /* 7.9:1 as text; white on it is 7.9:1 too (was 3.7:1) */
-  --accent-on: #ffffff;
-  --accent-blue: #3636c9; /* 8.3:1 */
-  --accent-blue-bg: #e2e2fb;
-
-  /* Chips over the walk map need a near-solid backing outdoors. */
-  --glass: color-mix(in srgb, var(--bg-1) 94%, transparent);
-
-  --shadow-sm: 0 1px 2px rgba(20, 30, 60, 0.1);
-  --shadow-card: 0 2px 6px rgba(20, 30, 60, 0.14);
-  --shadow-raised: 0 10px 24px rgba(20, 30, 60, 0.22);
-  --shadow-modal: 0 20px 44px rgba(20, 30, 60, 0.32);
-
-  /* Chart series, darkened to match. --src-hdb tracks --accent already. */
-  --src-ura: #3636c9;
-  --src-lta: #7a4e00;
-  --src-ev: #6a10bd;
-  --src-op: #b0213d;
+/* Reduced motion: everything settles to its final state. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 * {
@@ -164,6 +455,9 @@ body {
 }
 body {
   font-family: var(--font-body);
+  font-weight: var(--font-body-weight);
+  letter-spacing: var(--font-body-letter-spacing);
+  line-height: var(--font-body-line-height);
   background: var(--bg-0);
   color: var(--text-1);
   -webkit-font-smoothing: antialiased;
@@ -171,10 +465,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-button {
-  font: inherit;
-  color: inherit;
-}
+/* Buttons inherit font and colour from Tailwind's base layer. Restating it
+ * here, outside a layer, would outrank every text utility on a button. */
 
 /* Keyboard focus — a visible accent ring for keyboard/AT users only
  * (:focus-visible keeps mouse clicks clean). !important is deliberate: many
@@ -355,7 +647,7 @@ html {
   border: 0.5px solid var(--line-strong);
   border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 2px 6px rgba(28, 39, 76, 0.18);
+  box-shadow: var(--shadow-card);
 }
 .leaflet-bar a,
 .leaflet-bar a:hover {
@@ -468,4 +760,18 @@ html.native .psg-frame {
 }
 .psg-range::-moz-range-track {
   background: transparent;
+}
+
+/* Saved and Account inside a web page (components/sections/app-page): their
+ * cards take the page's card surface and radius, like the Contact form panel. */
+.app-page__body {
+  --bg-1: var(--ploy-background-secondary);
+  --card-radius: var(--radius-card);
+}
+
+/* The privacy tick-box is sized for the phone screens; on the web page it
+ * reads at body size. */
+.account-consent label {
+  margin-top: 0 !important;
+  font-size: 15px !important;
 }

@@ -70,13 +70,13 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
         </span>
         <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, color: 'var(--text-1)' }}>Sent for review</div>
         <div style={{ fontSize: 13, color: 'var(--text-2)', maxWidth: 300, lineHeight: 1.45 }}>
-          Thanks — an admin will review this carpark before it&rsquo;s added to wheretopark.sg.
+          Thanks. An admin will review this carpark before it&rsquo;s added to wheretopark.sg.
         </div>
       </div>
     ) : (
-      <div className="psg-rich" style={{ padding: '4px 20px 22px' }}>
+      <div className="psg-rich" style={{ padding: variant === 'modal' ? '32px 32px 32px' : '8px 20px 24px' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, color: 'var(--text-1)', letterSpacing: -0.3 }}>
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 600, color: 'var(--text-1)', letterSpacing: -0.6, lineHeight: 1.1 }}>
             Add a carpark
           </span>
           {variant === 'modal' && (
@@ -86,11 +86,11 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
           )}
         </div>
 
-        <div style={{ display: 'flex', gap: 8, marginBottom: 14, padding: '10px 12px', background: 'var(--bg-2)', borderRadius: 10, border: '0.5px solid var(--line)' }}>
-          <span style={{ color: 'var(--warn, #A66B00)', display: 'inline-flex', flexShrink: 0, marginTop: 1 }}>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 6, padding: '14px 16px', background: 'var(--ploy-accent-primary-100)', borderRadius: 14 }}>
+          <span style={{ color: 'var(--text-1)', display: 'inline-flex', flexShrink: 0, marginTop: 3 }}>
             <IconInfo size={15} stroke={2} />
           </span>
-          <span style={{ fontSize: 12, color: 'var(--text-2)', lineHeight: 1.45 }}>
+          <span style={{ fontSize: 14, color: 'var(--text-1)', lineHeight: 1.5 }}>
             Search for the place or drop a pin on the map to set the location. An admin reviews every new carpark before it goes live.
           </span>
         </div>
@@ -108,7 +108,7 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
         <div style={{ marginTop: 10 }}>
           <LatLngPicker lat={lat} lng={lng} onChange={(la, ln) => { setLat(la); setLng(ln); }} height={240} />
         </div>
-        <div style={{ fontSize: 12, color: missingLoc ? 'var(--bad, #C0392B)' : 'var(--text-3)', marginTop: 6 }}>
+        <div style={{ fontSize: 13, color: missingLoc ? 'var(--bad, #C0392B)' : 'var(--text-3)', marginTop: 6 }}>
           {lat != null && lng != null
             ? `Pin: ${lat.toFixed(5)}, ${lng.toFixed(5)}`
             : 'Tap the map or pick a search result to drop a pin.'}
@@ -131,14 +131,14 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
         <input id="ac-lots" inputMode="numeric" value={totalLots} onChange={(e) => setTotalLots(e.target.value.replace(/[^0-9]/g, ''))} placeholder="If you know it" style={fieldStyle} />
 
         <div style={{ margin: '16px 0 4px' }}>
-          <RateGridEditor rates={rates} setRates={setRates} makeBlank={blankEditableRate} note="Optional — add the rate schedule if you know it. Amounts in dollars; times 24h HH:MM." />
+          <RateGridEditor rates={rates} setRates={setRates} makeBlank={blankEditableRate} note="Optional. Add the rate schedule if you know it. Amounts in dollars; times 24h HH:MM." />
         </div>
 
         <Label htmlFor="ac-note">Note for the reviewer (optional)</Label>
         <textarea id="ac-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Anything that helps verify this carpark…" rows={2} style={{ ...fieldStyle, resize: 'vertical', minHeight: 60, fontFamily: 'inherit' }} />
 
         {user ? (
-          <div style={{ marginTop: 14, fontSize: 12.5, color: 'var(--text-3)' }}>
+          <div style={{ marginTop: 18, fontSize: 14, color: 'var(--text-2)' }}>
             Submitting as <strong style={{ color: 'var(--text-2)' }}>{user.name || user.email}</strong>
             {user.name ? ` (${user.email})` : ''}
           </div>
@@ -152,13 +152,13 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
           </>
         )}
 
-        {status === 'error' && <ErrorText>Couldn&rsquo;t submit — please check your connection and try again.</ErrorText>}
+        {status === 'error' && <ErrorText>Couldn&rsquo;t submit. Please check your connection and try again.</ErrorText>}
 
         <div style={{ display: 'flex', gap: 10, marginTop: 18 }}>
-          <button type="button" onClick={onClose} disabled={status === 'submitting'} style={{ appearance: 'none', flex: '0 0 auto', padding: '12px 18px', borderRadius: 12, border: '0.5px solid var(--line-strong)', background: 'var(--bg-1)', color: 'var(--text-2)', fontSize: 14, fontWeight: 600, cursor: status === 'submitting' ? 'default' : 'pointer' }}>
+          <button type="button" onClick={onClose} disabled={status === 'submitting'} style={{ appearance: 'none', flex: '0 0 auto', minHeight: 48, padding: '12px 22px', borderRadius: 'var(--radius-button)', border: '0.5px solid var(--line-strong)', background: 'var(--bg-1)', color: 'var(--text-2)', fontSize: 14, fontWeight: 600, cursor: status === 'submitting' ? 'default' : 'pointer' }}>
             Cancel
           </button>
-          <button type="button" onClick={submit} disabled={status === 'submitting'} data-track="add_carpark_submit" style={{ appearance: 'none', flex: 1, padding: '12px 18px', borderRadius: 12, border: 0, background: 'var(--accent)', color: 'var(--accent-on)', fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, cursor: status === 'submitting' ? 'wait' : 'pointer', opacity: status === 'submitting' ? 0.7 : 1 }}>
+          <button type="button" onClick={submit} disabled={status === 'submitting'} data-track="add_carpark_submit" style={{ appearance: 'none', flex: 1, minHeight: 48, padding: '12px 22px', borderRadius: 'var(--radius-button)', border: 0, background: 'var(--btn-bg)', color: 'var(--btn-text)', fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, cursor: status === 'submitting' ? 'wait' : 'pointer', opacity: status === 'submitting' ? 0.7 : 1 }}>
             {status === 'submitting' ? 'Submitting…' : 'Submit for review'}
           </button>
         </div>
@@ -169,7 +169,7 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
     if (!open || typeof document === 'undefined') return null;
     return createPortal(
       <div role="dialog" aria-modal="true" aria-label="Add a carpark" onClick={onClose} style={{ position: 'fixed', inset: 0, zIndex: 10000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, background: 'rgba(14,16,20,0.42)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)' }}>
-        <div className="psg-screen" onClick={(e) => e.stopPropagation()} style={{ width: 'min(560px, 100%)', maxHeight: 'calc(100dvh - 40px)', overflowY: 'auto', background: 'var(--bg-0)', border: '0.5px solid var(--line-strong)', borderRadius: 20, boxShadow: '0 30px 80px rgba(0,0,0,0.35)' }}>
+        <div className="psg-screen" onClick={(e) => e.stopPropagation()} style={{ width: 'min(640px, 100%)', maxHeight: 'calc(100dvh - 40px)', overflowY: 'auto', background: 'var(--bg-0)', borderRadius: 'var(--radius-card)', boxShadow: '0 30px 80px rgba(0,0,0,0.35)' }}>
           {body}
         </div>
       </div>,
@@ -185,23 +185,23 @@ export function AddCarparkDialog({ open, onClose, variant = 'sheet', user = null
 }
 
 const fieldStyle: React.CSSProperties = {
-  width: '100%', padding: '11px 13px', borderRadius: 12,
-  border: '0.5px solid var(--line-strong)', background: 'var(--bg-1)',
-  color: 'var(--text-1)', fontSize: 14, outline: 'none',
+  width: '100%', minHeight: 48, padding: '12px 14px', borderRadius: 'var(--radius-input)',
+  border: '1px solid var(--ploy-input-border)', background: 'var(--ploy-input-background)',
+  color: 'var(--text-1)', fontSize: 16, fontWeight: 500,
 };
 const iconBtnStyle: React.CSSProperties = {
-  appearance: 'none', width: 32, height: 32, borderRadius: 999,
+  appearance: 'none', width: 40, height: 40, borderRadius: 999,
   border: '0.5px solid var(--line-strong)', background: 'var(--bg-1)', color: 'var(--text-2)',
   display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0,
 };
 
 function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--text-2)', margin: '12px 0 6px' }}>
+    <label htmlFor={htmlFor} style={{ display: 'block', fontSize: 14, fontWeight: 600, color: 'var(--text-1)', margin: '18px 0 8px' }}>
       {children}
     </label>
   );
 }
 function ErrorText({ children }: { children: React.ReactNode }) {
-  return <div style={{ fontSize: 12, color: 'var(--bad, #C0392B)', marginTop: 6 }}>{children}</div>;
+  return <div role="alert" style={{ fontSize: 13, color: 'var(--bad, #C0392B)', marginTop: 6 }}>{children}</div>;
 }

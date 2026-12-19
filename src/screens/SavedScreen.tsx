@@ -47,7 +47,10 @@ export function SavedScreen({
   onUnsaveCarpark,
   onAddDestination,
   onGoFindCarpark,
+  embedded = false,
 }: {
+  /** Inside a web page that has its own header and scrolling. */
+  embedded?: boolean;
   merged: MergedSaveItem[];
   destinationCount: number;
   carparkCount: number;
@@ -82,14 +85,14 @@ export function SavedScreen({
   return (
     <div
       className="psg-screen"
-      style={{
+      style={embedded ? undefined : {
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
       }}
     >
-      <TopBar
+      {!embedded && <TopBar
         onBack={onBack}
         title="Saved"
         eyebrow={empty ? null : `${merged.length} synced`}
@@ -102,8 +105,8 @@ export function SavedScreen({
               data-track="add_destination"
               style={{
                 appearance: 'none',
-                width: 36,
-                height: 36,
+                width: 40,
+                height: 40,
                 borderRadius: 999,
                 background: 'var(--accent-tint-strong)',
                 border: '1px solid var(--accent)',
@@ -119,11 +122,11 @@ export function SavedScreen({
             </button>
           )
         }
-      />
+      />}
 
       {/* Filter chips — visible whenever the feed isn't empty */}
       {!empty && (
-        <div style={{ padding: '0 16px 12px', flexShrink: 0 }}>
+        <div style={{ padding: embedded ? '0 0 16px' : '0 16px 12px', flexShrink: 0 }}>
           <div
             className="psg-no-scrollbar"
             style={{ display: 'flex', gap: 6, overflowX: 'auto' }}
@@ -142,7 +145,8 @@ export function SavedScreen({
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 6,
-                    padding: '7px 13px',
+                    minHeight: 40,
+                    padding: '7px 16px',
                     borderRadius: 999,
                     border: active
                       ? '1px solid var(--accent)'
@@ -151,8 +155,8 @@ export function SavedScreen({
                       ? 'var(--accent-tint-strong)'
                       : 'var(--bg-1)',
                     color: active ? 'var(--accent)' : 'var(--text-2)',
-                    fontSize: 12.5,
-                    fontWeight: active ? 600 : 500,
+                    fontSize: 14,
+                    fontWeight: 600,
                     letterSpacing: -0.1,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
@@ -177,7 +181,7 @@ export function SavedScreen({
         </div>
       )}
 
-      <div style={{ flex: 1, overflow: 'auto', padding: '0 16px 24px' }}>
+      <div style={embedded ? undefined : { flex: 1, overflow: 'auto', padding: '0 16px 24px' }}>
         {empty ? (
           <SavedAllEmptyState
             onAddDestination={onAddDestination}
@@ -256,8 +260,8 @@ function TopBar({
         aria-label="Back"
         style={{
           appearance: 'none',
-          width: 36,
-          height: 36,
+          width: 40,
+          height: 40,
           borderRadius: 999,
           background: 'var(--bg-1)',
           border: '0.5px solid var(--line-strong)',
@@ -272,19 +276,6 @@ function TopBar({
         <IconChevronLeft size={18} stroke={2} />
       </button>
       <div style={{ flex: 1, minWidth: 0 }}>
-        {eyebrow && (
-          <div
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 10.5,
-              color: 'var(--text-3)',
-              letterSpacing: 1,
-              textTransform: 'uppercase',
-            }}
-          >
-            {eyebrow}
-          </div>
-        )}
         <div
           style={{
             fontFamily: 'var(--font-display)',
@@ -300,6 +291,18 @@ function TopBar({
         >
           {title}
         </div>
+        {eyebrow && (
+          <div
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: 12.5,
+              color: 'var(--text-2)',
+              marginTop: 2,
+            }}
+          >
+            {eyebrow}
+          </div>
+        )}
       </div>
       {trailing}
     </div>
@@ -327,7 +330,7 @@ function SavedAllEmptyState({
         style={{
           width: 64,
           height: 64,
-          borderRadius: 16,
+          borderRadius: 'var(--card-radius, 16px)',
           background: 'var(--accent-tint)',
           border: '0.5px solid var(--accent)',
           color: 'var(--accent)',
@@ -387,8 +390,8 @@ function SavedAllEmptyState({
             border: 0,
             padding: '11px 18px',
             borderRadius: 12,
-            background: 'var(--accent)',
-            color: 'var(--accent-on)',
+            background: 'var(--btn-bg)',
+            color: 'var(--btn-text)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -500,8 +503,8 @@ function FilterEmptyState({
           border: 0,
           padding: '9px 16px',
           borderRadius: 999,
-          background: 'var(--accent)',
-          color: 'var(--accent-on)',
+          background: 'var(--btn-bg)',
+          color: 'var(--btn-text)',
           display: 'inline-flex',
           alignItems: 'center',
           gap: 6,

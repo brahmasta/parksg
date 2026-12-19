@@ -31,7 +31,10 @@ export function AccountScreen({
   onRequestSignOut,
   onDeleteAccount,
   onOpenAbout,
+  embedded = false,
 }: {
+  /** Inside a web page that has its own header and scrolling. */
+  embedded?: boolean;
   user: User | null;
   /** Combined count: saved destinations + saved carparks. */
   savedItemCount: number;
@@ -45,15 +48,15 @@ export function AccountScreen({
   return (
     <div
       className="psg-screen"
-      style={{
+      style={embedded ? undefined : {
         flex: 1,
         display: 'flex',
         flexDirection: 'column',
         overflow: 'hidden',
       }}
     >
-      <TopBar onBack={onBack} title="Account" />
-      <div style={{ flex: 1, overflow: 'auto', padding: '0 16px 24px' }}>
+      {!embedded && <TopBar onBack={onBack} title="Account" />}
+      <div style={embedded ? undefined : { flex: 1, overflow: 'auto', padding: '0 16px 24px' }}>
         {user ? (
           <SignedInBody
             user={user}
@@ -86,7 +89,7 @@ function AppearanceGroup() {
           marginTop: 10,
           background: 'var(--bg-1)',
           border: '0.5px solid var(--line)',
-          borderRadius: 14,
+          borderRadius: 'var(--card-radius, 14px)',
           padding: 14,
         }}
       >
@@ -113,7 +116,7 @@ function ExploreGroup({
   return (
     <div style={{ marginTop: 22 }}>
       <MonoLabel>Explore</MonoLabel>
-      <div style={{ marginTop: 10, background: 'var(--bg-1)', border: '0.5px solid var(--line)', borderRadius: 14, overflow: 'hidden' }}>
+      <div style={{ marginTop: 10, background: 'var(--bg-1)', border: '0.5px solid var(--line)', borderRadius: 'var(--card-radius, 14px)', overflow: 'hidden' }}>
         {onOpenSaved && (
           <div data-track="nav_saved">
             <NavRow icon={<IconBookmark filled size={16} />} title="Saved" sub={savedSub} onClick={onOpenSaved} />
@@ -155,8 +158,8 @@ function TopBar({ onBack, title }: { onBack: () => void; title: string }) {
         data-track="nav_back"
         style={{
           appearance: 'none',
-          width: 36,
-          height: 36,
+          width: 40,
+          height: 40,
           borderRadius: 999,
           background: 'var(--bg-1)',
           border: '0.5px solid var(--line-strong)',
@@ -202,7 +205,7 @@ function SignedOutBody({
         style={{
           background: 'var(--bg-1)',
           border: '0.5px solid var(--line)',
-          borderRadius: 18,
+          borderRadius: 'var(--card-radius, 18px)',
           padding: '24px 20px 22px',
           textAlign: 'center',
           marginTop: 4,
@@ -213,7 +216,7 @@ function SignedOutBody({
             margin: '0 auto 16px',
             width: 56,
             height: 56,
-            borderRadius: 14,
+            borderRadius: 'var(--card-radius, 14px)',
             background: 'var(--accent-tint)',
             color: 'var(--accent)',
             display: 'inline-flex',
@@ -314,7 +317,7 @@ function SignedOutBody({
             marginTop: 10,
             background: 'var(--bg-1)',
             border: '0.5px solid var(--line)',
-            borderRadius: 14,
+            borderRadius: 'var(--card-radius, 14px)',
             overflow: 'hidden',
           }}
         >
@@ -326,7 +329,7 @@ function SignedOutBody({
           <PerkRow
             icon={<IconStar size={15} />}
             title="Saved destinations"
-            sub="Name favourites like Office or Mum's place — one tap to search."
+            sub="Name favourites like Office or Mum's place, then search in one tap."
           />
           <PerkRow
             icon={<IconCloud size={15} />}
@@ -351,7 +354,7 @@ function SignedOutBody({
       >
         <IconShield size={13} stroke={1.75} />
         <span>
-          We store your saved carparks and destinations — never your location
+          We store your saved carparks and destinations, never your location
           history or payment details.
         </span>
       </div>
@@ -387,7 +390,7 @@ function SignedInBody({
         style={{
           background: 'var(--bg-1)',
           border: '0.5px solid var(--line)',
-          borderRadius: 14,
+          borderRadius: 'var(--card-radius, 14px)',
           padding: 16,
           display: 'flex',
           alignItems: 'center',
@@ -399,9 +402,9 @@ function SignedInBody({
           style={{
             width: 52,
             height: 52,
-            borderRadius: 14,
-            background: 'var(--accent)',
-            color: 'var(--accent-on)',
+            borderRadius: 'var(--card-radius, 14px)',
+            background: 'var(--btn-bg)',
+            color: 'var(--btn-text)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -464,10 +467,10 @@ function SignedInBody({
               width: 5,
               height: 5,
               borderRadius: 999,
-              background: 'var(--accent)',
+              background: 'var(--btn-bg)',
             }}
           />
-          SYNCED
+          Synced
         </span>
       </div>
 
@@ -480,7 +483,7 @@ function SignedInBody({
             marginTop: 10,
             background: 'var(--bg-1)',
             border: '0.5px solid var(--line)',
-            borderRadius: 14,
+            borderRadius: 'var(--card-radius, 14px)',
             overflow: 'hidden',
           }}
         >
@@ -515,7 +518,7 @@ function SignedInBody({
           width: '100%',
           marginTop: 22,
           padding: '14px 16px',
-          borderRadius: 14,
+          borderRadius: 'var(--card-radius, 14px)',
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -721,7 +724,6 @@ function MonoLabel({ children }: { children: ReactNode }) {
         fontSize: 10.5,
         color: 'var(--text-3)',
         letterSpacing: 1,
-        textTransform: 'uppercase',
       }}
     >
       {children}

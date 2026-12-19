@@ -59,7 +59,7 @@ export function DeleteAccountSection({
       style={{
         marginTop: 16,
         padding: 16,
-        borderRadius: 14,
+        borderRadius: 'var(--card-radius, 14px)',
         border: '1px solid var(--bad)',
         background: 'var(--bg-1)',
         textAlign: 'left',

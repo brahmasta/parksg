@@ -43,10 +43,9 @@ export function MonoLabel({ children }: { children: ReactNode }) {
     <span
       style={{
         fontFamily: 'var(--font-mono)',
-        fontSize: 10.5,
-        color: 'var(--text-3)',
-        letterSpacing: 1,
-        textTransform: 'uppercase',
+        fontSize: 12.5,
+        fontWeight: 600,
+        color: 'var(--text-2)',
       }}
     >
       {children}
@@ -128,7 +127,7 @@ export function OperatorBadge({
 export function GoogleBadge() {
   return (
     <span
-      title="Sourced from Google Maps — rates & availability unverified"
+      title="Sourced from Google Maps. Rates and availability unverified"
       style={{
         fontFamily: 'var(--font-mono)',
         fontSize: 10,
@@ -169,7 +168,6 @@ export function StaleRatesBadge() {
         background: 'var(--warn-bg)',
         color: 'var(--warn)',
         border: '0.5px solid var(--warn)',
-        textTransform: 'uppercase',
         whiteSpace: 'nowrap',
         display: 'inline-flex',
         alignItems: 'center',
@@ -373,8 +371,8 @@ export function SearchField({
               width: 30,
               height: 30,
               borderRadius: 999,
-              background: 'var(--accent)',
-              color: 'var(--accent-on)',
+              background: 'var(--btn-bg)',
+              color: 'var(--btn-text)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

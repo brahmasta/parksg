@@ -11,45 +11,7 @@ import {
   IconWalk,
 } from './icons';
 
-// Real figures from the Supabase carpark database. Verified against live counts
-// on 2026-09-28, after the commercial-building rate audit. Refresh with:
-//   select count(*) total,
-//          count(*) filter (where lat is not null and lng is not null) on_map
-//   from carparks;
-//   select agency, count(*),
-//          count(*) filter (where lat is not null and lng is not null) on_map
-//   from carparks group by agency;
-type CovSource = {
-  key: string;
-  name: string;
-  provider: string;
-  desc: string;
-  carparks: number;
-  onMap: number;
-  colorVar: string;
-  freshness: string;
-  url: string;
-};
-
-const COVERAGE = {
-  totalCarparks: 3846,
-  onMap: 3791,
-  withRates: 3778,
-  agencies: 5,
-  sources: [
-    { key: 'HDB', name: 'HDB Car Parks', provider: 'data.gov.sg', desc: 'Housing & Development Board public housing car parks. Live lot availability + capacity polled every minute.', carparks: 2265, onMap: 2265, colorVar: '--src-hdb', freshness: 'Live · ~1 min', url: 'https://data.gov.sg' },
-    { key: 'URA', name: 'URA Car Parks', provider: 'URA Data Service · LTA DataMall', desc: 'Urban Redevelopment Authority off- and on-street car parks. Real tiered rate schedules from URA; availability via DataMall.', carparks: 661, onMap: 660, colorVar: '--src-ura', freshness: 'Live · ~1 min', url: 'https://www.ura.gov.sg/maps/api/' },
-    { key: 'LTA', name: 'LTA Car Parks', provider: 'LTA DataMall', desc: 'LTA-managed + commercial/mall car parks. Many live via DataMall; most now carry rates verified in 2026, the rest a 2018 rate snapshot.', carparks: 298, onMap: 244, colorVar: '--src-lta', freshness: 'Live + verified 2026', url: 'https://datamall.lta.gov.sg' },
-    { key: 'OPR', name: 'Commercial Car Parks', provider: 'Operator & mall sites', desc: 'Malls, offices, hotels, hospitals and business parks, with rates checked against operator sites and rate listings in 2026.', carparks: 594, onMap: 594, colorVar: '--src-op', freshness: 'Verified 2026', url: 'https://www.motorist.sg/parking' },
-    { key: 'JTC', name: 'JTC Car Parks', provider: 'data.gov.sg', desc: 'JTC industrial-estate car parks (Ang Mo Kio, Bukit Merah, Aljunied, Depot Lane). Metadata + coordinates; season-parking sites.', carparks: 28, onMap: 28, colorVar: '--src-ev', freshness: 'Static', url: 'https://data.gov.sg' },
-  ] as CovSource[],
-  layers: [
-    { key: 'EV', name: 'EV Charging', provider: 'LTA EVCBatch', value: 'Live · 5 min', desc: 'Charging connectors joined to carparks within 50 m, with live connector status.', colorVar: '--src-ev' },
-    { key: 'WALK', name: 'Walking Routes', provider: 'OneMap', value: 'Islandwide', desc: 'Real pedestrian routes & walk times from the carpark entrance to your destination.', colorVar: '--src-ura' },
-    { key: 'MOTO', name: 'HDB Motorcycle Lots', provider: 'r/singapore community map', value: 'Dec 2022', desc: 'Which HDB carparks have motorcycle lots — HDB\'s live feed doesn\'t say. From the "SG Motorcycle Parking" map shared on r/singapore.', colorVar: '--src-hdb' },
-    { key: 'GEO', name: 'Place Search', provider: 'Google Places', value: 'Typeahead', desc: 'Destination autocomplete + nearby supplementary carparks where our feeds have gaps.', colorVar: '--src-lta' },
-  ],
-};
+import { COVERAGE, type CovSource } from '../lib/coverageData';
 
 /**
  * The "Data coverage" portion of the About page — hero stats, source breakdown,
@@ -61,12 +23,6 @@ export function CoverageSections() {
   const c = COVERAGE;
   return (
     <section style={{ marginTop: 40 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <span style={{ color: 'var(--accent)', display: 'inline-flex' }}><IconDatabase size={16} stroke={2} /></span>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--accent)', letterSpacing: 1, textTransform: 'uppercase', fontWeight: 600 }}>
-          Data coverage
-        </span>
-      </div>
       <h2 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 5vw, 30px)', fontWeight: 600, letterSpacing: -0.6, lineHeight: 1.1 }}>
         Every public carpark in Singapore, from the source.
       </h2>
@@ -81,7 +37,7 @@ export function CoverageSections() {
 
       {/* Breakdown by source */}
       <SectionTitle>Breakdown by source</SectionTitle>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24, alignItems: 'center', background: 'var(--bg-1)', border: '0.5px solid var(--line-strong)', borderRadius: 18, padding: 22 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 24, alignItems: 'center', background: 'var(--bg-1)', border: '0.5px solid var(--line-strong)', borderRadius: 'var(--card-radius, 18px)', padding: 22 }}>
         <SourceDonut sources={c.sources} total={c.totalCarparks} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           {c.sources.map((s, i) => {
@@ -108,13 +64,13 @@ export function CoverageSections() {
         {c.sources.map((s) => {
           const live = s.freshness.toLowerCase().startsWith('live');
           return (
-            <div key={s.key} style={{ background: 'var(--bg-1)', border: '0.5px solid var(--line-strong)', borderRadius: 16, padding: 20, display: 'flex', flexDirection: 'column' }}>
+            <div key={s.key} style={{ background: 'var(--bg-1)', border: '0.5px solid var(--line-strong)', borderRadius: 'var(--card-radius, 16px)', padding: 20, display: 'flex', flexDirection: 'column' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span style={{ width: 38, height: 38, borderRadius: 10, background: `color-mix(in srgb, var(${s.colorVar}) 16%, transparent)`, color: `var(${s.colorVar})`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
                   <IconDatabase size={19} stroke={2} />
                 </span>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: 'var(--font-mono)', fontSize: 10.5, fontWeight: 600, color: live ? 'var(--ok)' : 'var(--text-3)', padding: '3px 8px', borderRadius: 999, background: live ? 'var(--ok-bg)' : 'var(--bg-3)' }}>
-                  <span style={{ width: 6, height: 6, borderRadius: 999, background: live ? 'var(--ok)' : 'var(--text-3)' }} /> {live ? 'LIVE' : 'STATIC'}
+                  <span style={{ width: 6, height: 6, borderRadius: 999, background: live ? 'var(--ok)' : 'var(--text-3)' }} /> {live ? 'Live' : 'Static'}
                 </span>
               </div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, fontWeight: 600, letterSpacing: -0.3, marginTop: 14 }}>{s.name}</div>
@@ -141,7 +97,7 @@ export function CoverageSections() {
       <SectionTitle>Enriched with</SectionTitle>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14 }}>
         {c.layers.map((l) => (
-          <div key={l.key} style={{ background: 'var(--bg-1)', border: '0.5px solid var(--line)', borderRadius: 14, padding: 18, display: 'flex', alignItems: 'flex-start', gap: 13 }}>
+          <div key={l.key} style={{ background: 'var(--bg-1)', border: '0.5px solid var(--line)', borderRadius: 'var(--card-radius, 14px)', padding: 18, display: 'flex', alignItems: 'flex-start', gap: 13 }}>
             <span style={{ width: 36, height: 36, borderRadius: 9, flexShrink: 0, background: `color-mix(in srgb, var(${l.colorVar}) 16%, transparent)`, color: `var(${l.colorVar})`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
               {l.key === 'EV' ? <IconBolt size={18} stroke={2} /> : l.key === 'WALK' ? <IconWalk size={18} stroke={2} /> : <IconSearch size={17} stroke={2} />}
             </span>
@@ -171,7 +127,7 @@ function BigStat({ value, label, icon, accent }: { value: string; label: string;
       style={{
         background: accent ? 'var(--accent)' : 'var(--bg-1)',
         border: accent ? '1px solid var(--accent)' : '0.5px solid var(--line-strong)',
-        borderRadius: 16,
+        borderRadius: 'var(--card-radius, 16px)',
         padding: '18px 16px',
         boxShadow: accent ? 'var(--shadow-card)' : undefined,
       }}

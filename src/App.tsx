@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type JSX, type LazyExoticComponent } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import { Analytics } from '@vercel/analytics/react';
 import type {
@@ -7,10 +7,8 @@ import type {
   RecentDestination,
   SavedDestination,
   Screen,
-  ViewMode,
+  User,
 } from './lib/types';
-import { HomeScreen } from './screens/HomeScreen';
-import { ResultsScreen } from './screens/ResultsScreen';
 import { DetailScreen, type CompareTarget } from './screens/DetailScreen';
 import { AboutScreen } from './screens/AboutScreen';
 import { AccountScreen } from './screens/AccountScreen';
@@ -24,10 +22,11 @@ import {
 } from './components/icons';
 import { useCarparks, type Trigger } from './hooks/useCarparks';
 import { useMediaQuery } from './hooks/useMediaQuery';
-import { DesktopShell } from './desktop/DesktopShell';
-import type { FindParkingDesktopProps } from './desktop/FindParkingDesktop';
-import { estCostForStay, roundedSoon, type Stay } from './lib/stay';
-import type { VehicleFilter } from './lib/resultsView';
+import { AboutPage } from './pages/about/page';
+import { AddCarparkPage } from './pages/add-carpark/page';
+import { SavedPage } from './pages/saved/page';
+import { AccountPage } from './pages/account/page';
+import { clampHours, estCostForStay, roundedSoon, type Stay } from './lib/stay';
 import { findArea } from './lib/seoAreas';
 import { haversineMeters, inSingapore, walkMinutesFromMeters } from './lib/geo';
 import { loadRecents, pushRecent } from './lib/recents';
@@ -52,23 +51,29 @@ import { InstallPrompt } from './components/InstallPrompt';
 import { isNative } from './lib/platform';
 import type { SignInProvider } from './lib/nativeAuth';
 import { Spinner } from './components/atoms';
-import { persist } from './lib/storage';
+import { navigate, replaceUrl, useNavigation, type NavState } from './lib/router';
+import { parseSearchParams } from './lib/searchUrl';
+import { HomePage } from './pages/home/page';
+import { SearchPage } from './pages/search/page';
+import { AddCarparkDialog } from './components/AddCarparkDialog';
+import { SiteNav, SiteNavSpacer } from './components/sections/site-nav';
 
-const VIEW_MODE_KEY = 'psg.viewMode';
-const AVAILABLE_ONLY_KEY = 'psg.availableOnly';
-const EV_ONLY_KEY = 'psg.evOnly';
-const VEHICLES_KEY = 'psg.vehicleFilter';
-
-function readStored<T>(key: string, fallback: T, parse: (raw: string) => T | null): T {
-  try {
-    const raw = localStorage.getItem(key);
-    if (raw == null) return fallback;
-    const parsed = parse(raw);
-    return parsed == null ? fallback : parsed;
-  } catch {
-    return fallback;
-  }
-}
+/** The pages that only inform: no search state behind them. */
+type InfoPageProps = { user: User | null; onAddCarpark: () => void };
+// Loaded on demand: they bring the scroll-animation library with them.
+const INFO_PAGES: Record<string, LazyExoticComponent<(p: InfoPageProps) => JSX.Element> | undefined> = {
+  '/features': lazy(() => import('./pages/features/page').then((m) => ({ default: m.FeaturesPage }))),
+  '/faq': lazy(() => import('./pages/faq/page').then((m) => ({ default: m.FaqPage }))),
+  '/contact': lazy(() => import('./pages/contact/page').then((m) => ({ default: m.ContactPage }))),
+};
+const DEFAULT_TITLE = 'wheretopark.sg — Find parking before you leave';
+const INFO_TITLES: Record<string, string> = {
+  '/search': 'Find parking | wheretopark.sg',
+  '/features': 'Features | wheretopark.sg',
+  '/faq': 'FAQ | wheretopark.sg',
+  '/contact': 'Contact | wheretopark.sg',
+  '/add-carpark': 'Add a carpark | wheretopark.sg',
+};
 
 /** What the cold-load URL maps to. Parsed once, synchronously, so the app can
  * boot straight into the right screen (results / detail) with no home-screen
@@ -88,7 +93,25 @@ type InitialRoute =
   | { kind: 'saved' }
   | null;
 
+/** Where each app page sits in the phone flow. */
+const PATH_SCREEN: Record<string, Screen> = {
+  '/saved': 'saved',
+  '/about': 'about',
+  '/account': 'account',
+};
+
 function parseInitialRoute(): InitialRoute {
+  const route = readInitialRoute();
+  // `/` is the marketing homepage on the web. A deep link that lands there
+  // (`/?cp=`, `/?to=`, `/?q=`, an app shortcut) opens the app instead, so it
+  // moves to /search with its parameters before anything renders.
+  if (route && !isNative && window.location.pathname === '/') {
+    replaceUrl('/search' + window.location.search);
+  }
+  return route;
+}
+
+function readInitialRoute(): InitialRoute {
   if (typeof window === 'undefined') return null;
   const { pathname, search } = window.location;
   const params = new URLSearchParams(search);
@@ -108,8 +131,13 @@ function parseInitialRoute(): InitialRoute {
   const cpMatch = /^\/carpark\/([^/]+)\/?$/.exec(pathname);
   if (cpMatch) return { kind: 'carpark', slug: decodeURIComponent(cpMatch[1]) };
 
-  const q = params.get('q')?.trim();
-  if (q) return { kind: 'query', q };
+  // A results link: `?q=<place>&lat=&lng=` (+ optional `cp`). With coordinates
+  // it is the same thing as a shared link below; a bare `q` is looked up.
+  const place = parseSearchParams(search);
+  if (place.q && place.lat != null && place.lng != null) {
+    return { kind: 'share', cpId: place.cp, dest: place.q, lat: place.lat, lng: place.lng };
+  }
+  if (place.q) return { kind: 'query', q: place.q };
 
   // Shared link: `?to=lat,lng` (+ optional `cp`, `dest`) restores the carpark
   // and the walk distance to the shared destination.
@@ -150,8 +178,9 @@ function App() {
             : 'results'
           : initialRoute?.kind === 'saved'
             ? 'saved'
-            : 'home',
+            : (PATH_SCREEN[window.location.pathname] ?? 'home'),
   );
+  const nav = useNavigation();
   const [destinationInput, setDestinationInput] = useState<string>(() =>
     initialRoute?.kind === 'query'
       ? initialRoute.q
@@ -174,71 +203,15 @@ function App() {
   // events that used to fire here never reached any dashboard. <Analytics />
   // stays for page views, which Hobby does include.
 
-  const [viewMode, setViewModeState] = useState<ViewMode>(() =>
-    readStored<ViewMode>(VIEW_MODE_KEY, 'list', (raw) =>
-      raw === 'list' || raw === 'map' ? raw : null,
-    ),
-  );
-  const setViewMode = useCallback((v: ViewMode) => {
-    setViewModeState(v);
-    try {
-      persist(VIEW_MODE_KEY, v);
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const [availableOnly, setAvailableOnlyState] = useState<boolean>(() =>
-    readStored<boolean>(AVAILABLE_ONLY_KEY, false, (raw) =>
-      raw === 'true' ? true : raw === 'false' ? false : null,
-    ),
-  );
-  const setAvailableOnly = useCallback((v: boolean) => {
-    setAvailableOnlyState(v);
-    try {
-      persist(AVAILABLE_ONLY_KEY, String(v));
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  const [evOnly, setEvOnlyState] = useState<boolean>(() =>
-    readStored<boolean>(EV_ONLY_KEY, false, (raw) =>
-      raw === 'true' ? true : raw === 'false' ? false : null,
-    ),
-  );
-  const setEvOnly = useCallback((v: boolean) => {
-    setEvOnlyState(v);
-    try {
-      persist(EV_ONLY_KEY, String(v));
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
-  // Motorcycle / heavy-vehicle lot filter. Remembered like EV — a rider
-  // shouldn't have to re-pick it on every search.
-  const [vehicles, setVehiclesState] = useState<VehicleFilter[]>(() =>
-    readStored<VehicleFilter[]>(VEHICLES_KEY, [], (raw) =>
-      raw
-        .split(',')
-        .filter((t): t is VehicleFilter => t === 'M' || t === 'H'),
-    ),
-  );
-  const setVehicles = useCallback((v: VehicleFilter[]) => {
-    setVehiclesState(v);
-    try {
-      persist(VEHICLES_KEY, v.join(','));
-    } catch {
-      /* ignore */
-    }
-  }, []);
-
   const [recents, setRecents] = useState<RecentDestination[]>(() => loadRecents());
 
   // Desktop planned-stay (now/later + 0.5–24h). Drives arbitrary-duration cost
   // in the desktop Find view; the phone flow keeps the preset `duration`.
-  const [stay, setStay] = useState<Stay>(() => ({ startMode: 'now', startAt: roundedSoon(), hours: 2 }));
+  const [stay, setStay] = useState<Stay>(() => {
+    // A results link can carry the stay length: /search?...&hrs=2.
+    const hrs = Number.parseFloat(new URLSearchParams(window.location.search).get('hrs') ?? '');
+    return { startMode: 'now', startAt: roundedSoon(), hours: hrs > 0 ? clampHours(hrs) : 1 };
+  });
 
   // Fire the matching search on mount for area/query cold loads, so the results
   // screen starts in its loading state from the first render (no home flash).
@@ -256,17 +229,18 @@ function App() {
     search,
     searchAtCoords,
     retry,
-    expandRadius,
-    radiusM,
-    setRadius,
     loadCarparkById,
     loadCarparkBySlug,
   } = useCarparks(initialTrigger);
 
-  // Results scroll offset, preserved across Detail→back (the Results screen
-  // unmounts when Detail opens). Reset on a fresh search so a new destination
-  // starts at the top. See BUG-1.
-  const resultsScrollRef = useRef(0);
+  // The tab title follows the page. Results set their own ("Parking near …").
+  useEffect(() => {
+    if (/^\/(parking-near|carpark)\//.test(nav.path)) return;
+    // Results name their place once it is found; until then, the plain title.
+    if (nav.path === '/search' && result.destination) return;
+    document.title = INFO_TITLES[nav.path] ?? DEFAULT_TITLE;
+  }, [nav.path, result.destination]);
+
 
   // Deep-link cold loads open a carpark and resolve a search without anyone
   // touching anything. Crawlers hitting /carpark/:slug and /parking-near/:area
@@ -308,75 +282,35 @@ function App() {
     if (updated && updated !== selectedCarpark) setSelectedCarpark(updated);
   }, [result.carparks, selectedCarpark]);
 
-  const goSearch = (q?: string) => {
-    const query = (q ?? destinationInput).trim();
-    if (!query) return;
-    setDestinationInput(query);
-    resultsScrollRef.current = 0;
-    searchStartedByUser.current = true;
-    trackEvent('search_submitted', { via: 'typed' });
-    setScreen('results');
-    search(query);
-  };
-
-  const goPickPlace = (place: {
-    label: string;
-    address: string;
-    lat: number;
-    lng: number;
-  }) => {
-    // Intentionally don't setDestinationInput here — for autocomplete picks
-    // the picker already set the value, and for recents taps we don't want
-    // a programmatic value change to trigger another autocomplete fetch.
-    // The results screen header uses result.destination.label anyway.
-    resultsScrollRef.current = 0;
-    searchStartedByUser.current = true;
-    trackEvent('search_submitted', { via: 'place_pick' });
-    setScreen('results');
-    searchAtCoords(place.label, place.lat, place.lng, place.address);
-  };
-
   // From a carpark opened on its own (an SEO `/carpark/:slug` landing, a saved
   // carpark): run the search that page has no results for. Inside a curated
   // area the address bar becomes that area's page, so a refresh or a share
   // gives the same list; elsewhere it drops the carpark path it no longer shows.
   const goCompareNearby = (place: CompareTarget) => {
-    resultsScrollRef.current = 0;
     searchStartedByUser.current = true;
     trackEvent('search_submitted', { via: 'carpark_page' });
     if (!isNative) {
-      window.history.replaceState(null, '', place.areaSlug ? `/parking-near/${place.areaSlug}` : '/');
+      replaceUrl(place.areaSlug ? `/parking-near/${place.areaSlug}` : '/search');
     }
     setSelectedCarpark(null);
     setScreen('results');
     searchAtCoords(place.label, place.lat, place.lng);
   };
 
-  const goDetail = (cp: Carpark) => {
-    carparkOpenedByUser.current = true;
-    setSelectedCarpark(cp);
-    setScreen('detail');
-  };
-
-  const [nearMeBusy, setNearMeBusy] = useState(false);
   const onNearMe = useCallback(() => {
-    setNearMeBusy(true);
     getCurrentCoords().then(
       ({ latitude, longitude }) => {
-        setNearMeBusy(false);
         if (!inSingapore(latitude, longitude)) {
           alert('wheretopark.sg covers carparks in Singapore only. Search for a place in Singapore instead, for example Orchard Road.');
           return;
         }
         setDestinationInput(NEAR_ME_LABEL);
-        resultsScrollRef.current = 0;
         searchStartedByUser.current = true;
         trackEvent('search_submitted', { via: 'near_me' });
         setScreen('results');
         searchAtCoords(NEAR_ME_LABEL, latitude, longitude);
       },
       (err: Error) => {
-        setNearMeBusy(false);
         alert(err.message);
       },
     );
@@ -751,13 +685,61 @@ function App() {
 
       // `?q=<query>` powered the search via the initial trigger; just tidy the
       // URL so a refresh/share doesn't carry the param.
-      if (route.kind === 'query') stripParam('q');
+      // On /search the place stays in the URL, which is the link to share.
+      if (route.kind === 'query' && window.location.pathname !== '/search') stripParam('q');
 
       // `area`: the initial trigger already ran the search and the clean
       // `/parking-near/:slug` URL is already correct and shareable — nothing
       // more to do here.
     })();
   }, [initialRoute, loadCarparkById, loadCarparkBySlug, onNearMe]);
+
+  // In-app navigation. A link or the search box changes the URL; this puts the
+  // matching screen up. `/search?q=&lat=&lng=` starts that search; the other
+  // app pages map straight to a screen. Cold loads are handled above.
+  useEffect(() => {
+    if (nav.seq === 0) return;
+    const pageScreen = PATH_SCREEN[nav.path];
+    if (pageScreen) {
+      // The URL is the outside system here: the screen follows it.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setScreen(pageScreen);
+      return;
+    }
+    if (nav.path !== '/search') return;
+    const place = parseSearchParams(nav.search);
+    const state = window.history.state as NavState;
+    if (!place.q && state?.place) {
+      // "Use my location": the position travels with the navigation, not in the URL.
+      searchStartedByUser.current = true;
+      trackEvent('search_submitted', { via: state.via ?? 'near_me' });
+      setSelectedCarpark(null);
+      setDestinationInput(state.place.label);
+      setScreen('results');
+      searchAtCoords(state.place.label, state.place.lat, state.place.lng);
+      return;
+    }
+    if (!place.q) {
+      // Plain /search: the search home, unless a search is already up.
+      setSelectedCarpark(null);
+      setScreen((s) => (s === 'results' ? s : 'home'));
+      return;
+    }
+    const via = state?.via;
+    searchStartedByUser.current = !!via;
+    trackEvent('search_submitted', { via: via ?? 'link' });
+    setSelectedCarpark(null);
+    setDestinationInput(place.q);
+    setScreen('results');
+    if (place.lat != null && place.lng != null) searchAtCoords(place.q, place.lat, place.lng);
+    else search(place.q);
+    // Keyed on the navigation alone: `search` and `searchAtCoords` are stable.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nav.seq]);
+
+  const [addCarparkOpen, setAddCarparkOpen] = useState(false);
+  // The web has an Add carpark page; the apps open the form as a sheet.
+  const openAddCarpark = () => (isNative ? setAddCarparkOpen(true) : navigate('/add-carpark'));
 
   const openSaveDestSheet = useCallback(() => {
     if (!result.destination) return;
@@ -794,74 +776,179 @@ function App() {
     );
   }, [result.destination, saves]);
 
-  // ── Desktop/tablet shell (≥768px) ───────────────────────────────────
-  // Shares every data hook + handler with the phone flow; only the
-  // presentation layer forks. The desktop "Find parking" view manages its
-  // own detail panel via selectedCarpark (the phone `screen` state is unused
-  // here). Overlays (sheets, toast) still mount alongside.
-  if (isDesktop) {
-    const findProps: FindParkingDesktopProps = {
-      destinationInput,
-      setDestinationInput,
-      headerDestination,
-      onSearch: goSearch,
-      onPickPlace: goPickPlace,
-      onNearMe,
-      nearMeBusy,
-      carparks: result.carparks,
-      state: result.state,
-      destinationCoords: result.destination
-        ? [result.destination.lat, result.destination.lng]
-        : null,
-      refreshedSecondsAgo: result.refreshedSecondsAgo,
-      failure: result.failure,
-      onRetry: retry,
-      stay,
-      setStay,
-      availableOnly,
-      setAvailableOnly,
-      vehicles,
-      setVehicles,
-      detailCp: selectedCarpark,
-      detailLoading,
-      onOpenDetail: (cp) => {
-        carparkOpenedByUser.current = true;
-        setSelectedCarpark(cp);
-      },
-      onCloseDetail: () => setSelectedCarpark(null),
-      onCompareNearby: goCompareNearby,
-      isCarparkSaved: (id) => saves.isCarparkSaved(id),
-      onToggleSaveCarpark: toggleSaveCarpark,
-      user,
-      onRequireSignIn: handleSignIn,
-      onShareResults: () => void shareCurrentResults(),
-      radiusM,
-      onRadius: setRadius,
-      recents,
+  // ── Homepage ────────────────────────────────────────────────────────
+  // `/` on the web, at every width. The apps never show it: they open on
+  // search. Its search box and area chips go to /search.
+  if (!isNative && nav.path === '/') {
+    return (
+      <>
+        <Analytics />
+        <HomePage user={user} onAddCarpark={openAddCarpark} />
+        <AddCarparkDialog
+          key={addCarparkOpen ? 'add-open' : 'add-closed'}
+          open={addCarparkOpen}
+          onClose={() => setAddCarparkOpen(false)}
+          variant={isDesktop ? 'modal' : 'sheet'}
+          user={user}
+        />
+        <Toast toast={toast} bottomOffset={28} />
+      </>
+    );
+  }
+
+  // ── Add carpark (web) ───────────────────────────────────────────────
+  if (!isNative && nav.path === '/add-carpark') {
+    return (
+      <>
+        <Analytics />
+        <AddCarparkPage user={user} />
+      </>
+    );
+  }
+
+  // ── Features, FAQ, Contact ──────────────────────────────────────────
+  const InfoPage = INFO_PAGES[nav.path];
+  if (InfoPage) {
+    return (
+      <>
+        <Analytics />
+        <Suspense fallback={<div className="min-h-screen bg-ploy-background-primary" />}>
+          <InfoPage user={user} onAddCarpark={openAddCarpark} />
+        </Suspense>
+        <AddCarparkDialog
+          key={addCarparkOpen ? 'add-open' : 'add-closed'}
+          open={addCarparkOpen}
+          onClose={() => setAddCarparkOpen(false)}
+          variant={isDesktop ? 'modal' : 'sheet'}
+          user={user}
+        />
+        <Toast toast={toast} bottomOffset={28} />
+      </>
+    );
+  }
+
+  // ── Find parking ────────────────────────────────────────────────────
+  // The search and results page, at every width and in the apps. On wide
+  // screens an open carpark shows beside the map; on a phone it is its own
+  // screen below.
+  const onFindPage = isDesktop ? !PATH_SCREEN[nav.path] : screen === 'home' || screen === 'results';
+  if (onFindPage) {
+    return (
+      <>
+        <Analytics />
+        <SearchPage
+          result={result}
+          query={destinationInput}
+          onRetry={retry}
+          stay={stay}
+          setStay={setStay}
+          recents={recents}
+          saved={saves.merged}
+          onSavedDestination={(item) => handleSearchSavedDestination(item.destination)}
+          onSavedCarpark={(item) => void handleOpenSavedCarpark(item)}
+          onOpenDetail={(cp) => {
+            carparkOpenedByUser.current = true;
+            setSelectedCarpark(cp);
+            if (!isDesktop) setScreen('detail');
+          }}
+          detailCp={isDesktop ? selectedCarpark : null}
+          detailLoading={isDesktop && detailLoading}
+          onCloseDetail={() => setSelectedCarpark(null)}
+          onCompareNearby={goCompareNearby}
+          isCarparkSaved={(id) => saves.isCarparkSaved(id)}
+          onToggleSaveCarpark={toggleSaveCarpark}
+          user={user}
+          // Sign-in needs the privacy policy ticked, which lives on Account.
+          onRequireSignIn={isDesktop ? () => navigate('/account') : handleSignIn}
+          onShareResults={() => void shareCurrentResults()}
+          destinationSaved={destAlreadySaved}
+          onSaveDestination={openSaveDestSheet}
+          onAddCarpark={openAddCarpark}
+        />
+        <AddCarparkDialog
+          key={addCarparkOpen ? 'add-open' : 'add-closed'}
+          open={addCarparkOpen}
+          onClose={() => setAddCarparkOpen(false)}
+          variant={isDesktop ? 'modal' : 'sheet'}
+          user={user}
+        />
+        <AddDestSheet
+          open={addDestOpen}
+          onClose={() => {
+            setAddDestOpen(false);
+            setDestPrefill(null);
+          }}
+          onSave={handleAddDest}
+          prefill={destPrefill}
+        />
+        <Toast toast={toast} bottomOffset={28} />
+        {!isNative && !isDesktop && !result.destination && result.state !== 'loading' && <InstallPrompt />}
+      </>
+    );
+  }
+
+  // ── Saved, About and Account on the web ─────────────────────────────
+  // One page layout at every width (pages/saved, about, account), sharing
+  // every data hook and handler with the app flow. On wide screens the URL
+  // picks the page; on phones the `screen` state does. The apps keep the
+  // phone screens below.
+  const webPage: Screen | undefined = isNative
+    ? undefined
+    : isDesktop
+      ? PATH_SCREEN[nav.path]
+      : screen === 'saved' || screen === 'about' || screen === 'account'
+        ? screen
+        : undefined;
+  if (webPage) {
+    const go = (next: 'home' | 'saved' | 'about' | 'account') => {
+      if (isDesktop) navigate(next === 'home' ? '/search' : `/${next}`);
+      else setScreen(next);
     };
     return (
       <>
         <Analytics />
-        <DesktopShell
-          find={findProps}
-          saved={{
-            merged: saves.merged,
-            destinationCount: saves.destinations.length,
-            carparkCount: saves.savedCarparks.length,
-            onSearchDestination: (item) => handleSearchSavedDestination(item.destination),
-            onOpenCarpark: (item) => handleOpenSavedCarpark(item),
-            onRemoveDestination: handleRemoveDest,
-            onUnsaveCarpark: (id) => saves.toggleCarpark(id),
-            onAddDestination: () => {
+        {webPage === 'about' && <AboutPage user={user} onAddCarpark={openAddCarpark} />}
+        {webPage === 'saved' && (
+          <SavedPage
+            user={user}
+            onAddCarpark={openAddCarpark}
+            merged={saves.merged}
+            destinationCount={saves.destinations.length}
+            carparkCount={saves.savedCarparks.length}
+            onSearchDestination={(item) => {
+              handleSearchSavedDestination(item.destination);
+              if (isDesktop) navigate('/search');
+            }}
+            onOpenCarpark={(item) => {
+              handleOpenSavedCarpark(item);
+              if (isDesktop) navigate('/search');
+            }}
+            onRemoveDestination={handleRemoveDest}
+            onUnsaveCarpark={(id) => saves.toggleCarpark(id)}
+            onAddDestination={() => {
               setDestPrefill(null);
               setAddDestOpen(true);
-            },
-          }}
+            }}
+            onGoFindCarpark={() => go('home')}
+          />
+        )}
+        {webPage === 'account' && (
+          <AccountPage
+            user={user}
+            onAddCarpark={openAddCarpark}
+            savedItemCount={saves.merged.length}
+            onSignIn={handleSignIn}
+            onOpenSaved={() => go('saved')}
+            onRequestSignOut={() => setSignOutOpen(true)}
+            onDeleteAccount={handleDeleteAccount}
+          />
+        )}
+        <AddCarparkDialog
+          key={addCarparkOpen ? 'add-open' : 'add-closed'}
+          open={addCarparkOpen}
+          onClose={() => setAddCarparkOpen(false)}
+          variant={isDesktop ? 'modal' : 'sheet'}
           user={user}
-          savedItemCount={saves.merged.length}
-          onSignIn={handleSignIn}
-          onRequestSignOut={() => setSignOutOpen(true)}
-          onDeleteAccount={handleDeleteAccount}
         />
         <SignOutSheet
           open={signOutOpen}
@@ -883,69 +970,10 @@ function App() {
   }
 
   let body: React.ReactNode = null;
-  if (screen === 'home') {
-    body = (
-      <HomeScreen
-        destination={destinationInput}
-        setDestination={setDestinationInput}
-        onSearch={goSearch}
-        onPickPlace={goPickPlace}
-        onNearMe={onNearMe}
-        recents={recents}
-        nearMeBusy={nearMeBusy}
-        user={user}
-        onOpenAccount={() => setScreen('account')}
-        onOpenAbout={() => setScreen('about')}
-        merged={saves.merged}
-        onOpenSaved={() => setScreen('saved')}
-        onSearchSavedDestination={(item) =>
-          handleSearchSavedDestination(item.destination)
-        }
-        onOpenSavedCarpark={handleOpenSavedCarpark}
-      />
-    );
-  } else if (screen === 'about') {
+  if (screen === 'about') {
     body = (
       <AboutScreen
         onBack={() => setScreen('home')}
-      />
-    );
-  } else if (screen === 'results') {
-    body = (
-      <ResultsScreen
-        destination={headerDestination}
-        destinationCoords={
-          result.destination
-            ? [result.destination.lat, result.destination.lng]
-            : null
-        }
-        stay={stay}
-        setStay={setStay}
-        carparks={result.carparks}
-        state={result.state}
-        failure={result.failure}
-        availableOnly={availableOnly}
-        setAvailableOnly={setAvailableOnly}
-        evOnly={evOnly}
-        setEvOnly={setEvOnly}
-        vehicles={vehicles}
-        setVehicles={setVehicles}
-        viewMode={viewMode}
-        onViewMode={setViewMode}
-        onBack={() => setScreen('home')}
-        onSelect={goDetail}
-        onRetry={retry}
-        onExpandRadius={expandRadius}
-        radiusM={radiusM}
-        onRadius={setRadius}
-        destinationSaved={destAlreadySaved}
-        onSaveDestination={openSaveDestSheet}
-        onShare={() => void shareCurrentResults()}
-        initialScrollTop={resultsScrollRef.current}
-        onScrollChange={(y) => {
-          resultsScrollRef.current = y;
-        }}
-        user={user}
       />
     );
   } else if (screen === 'detail' && selectedCarpark) {
@@ -1022,11 +1050,34 @@ function App() {
     );
   }
 
+  // On the web the phone pages sit under the site header, like every other
+  // page. A carpark's page is full-screen with its own back button, and the
+  // apps keep their own chrome.
+  const phoneNav = !isNative && screen !== 'detail';
+
   return (
     <div className="psg-frame-wrap">
       <Analytics />
       <div className="psg-frame">
-        <div className="psg-app" data-screen={screen}>
+        <div
+          className="psg-app"
+          data-screen={screen}
+          // Under the site header the screens need only a small gap on top.
+          style={phoneNav ? ({ '--screen-top': '16px' } as React.CSSProperties) : undefined}
+        >
+          {phoneNav && (
+            <>
+              <SiteNav current={`/${screen}`} user={user} onAddCarpark={openAddCarpark} />
+              <SiteNavSpacer />
+              <AddCarparkDialog
+                key={addCarparkOpen ? 'add-open' : 'add-closed'}
+                open={addCarparkOpen}
+                onClose={() => setAddCarparkOpen(false)}
+                variant="sheet"
+                user={user}
+              />
+            </>
+          )}
           {body}
 
           <SignOutSheet
@@ -1044,9 +1095,6 @@ function App() {
             prefill={destPrefill}
           />
           <Toast toast={toast} bottomOffset={screen === 'detail' ? 90 : 28} />
-          {/* PWA install banner — only on the Home landing surface so it
-              never collides with the Detail sticky CTA or results flow. */}
-          {screen === 'home' && !isNative && <InstallPrompt />}
         </div>
       </div>
     </div>

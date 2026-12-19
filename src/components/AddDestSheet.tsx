@@ -136,8 +136,8 @@ export function AddDestSheet({
                 width: 26,
                 height: 26,
                 borderRadius: 7,
-                background: 'var(--accent)',
-                color: 'var(--accent-on)',
+                background: 'var(--btn-bg)',
+                color: 'var(--btn-text)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -169,7 +169,7 @@ export function AddDestSheet({
                   marginTop: 1,
                 }}
               >
-                FROM YOUR SEARCH
+                From your search
               </div>
             </div>
           </div>
@@ -261,7 +261,6 @@ function MonoLabel({
         fontSize: 10.5,
         color: 'var(--text-3)',
         letterSpacing: 1,
-        textTransform: 'uppercase',
         ...style,
       }}
     >

@@ -32,3 +32,6 @@ scripts/out/
 *.njsproj
 *.sln
 *.sw?
+
+# New-design reference bundle (not shipped)
+design-reference/

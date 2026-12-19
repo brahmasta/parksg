@@ -19,6 +19,7 @@
  */
 
 import type { RateRow } from '../../src/lib/types';
+import { FAQ_ITEMS } from '../../src/lib/faq';
 import { estimateCostCentsAt } from '../../src/lib/rateMath';
 import {
   synthesizeWindow,
@@ -71,22 +72,25 @@ export function cheapestWeekdayEstimate(
 const SEO_STYLE = `<style id="seo-style">
 :root{color-scheme:light dark}
 #root>main *{box-sizing:border-box}
-#root>main{max-width:720px;margin:0 auto;padding:24px 18px 64px;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-#root>main header a{font-weight:700;text-decoration:none;font-size:18px}
-#root>main h1{font-size:26px;line-height:1.2;margin:18px 0 6px}
-#root>main h2{font-size:18px;margin:28px 0 8px}
-#root>main h3{font-size:15px;margin:16px 0 4px}
-#root>main .muted{opacity:.7}
-#root>main .cta{display:inline-block;margin:18px 0;padding:11px 18px;border-radius:10px;background:#0a84ff;color:#fff;text-decoration:none;font-weight:600}
+#root>main{max-width:720px;margin:0 auto;padding:24px 20px 64px;font:16px/1.6 'Plus Jakarta Sans Variable','Helvetica Neue',system-ui,sans-serif}
+#root>main header a{font:700 19px/1 'Space Grotesk Variable','Helvetica Neue',system-ui,sans-serif;letter-spacing:-.4px;text-decoration:none;color:inherit}
+#root>main h1,#root>main h2,#root>main h3{font-family:'Space Grotesk Variable','Helvetica Neue',system-ui,sans-serif;letter-spacing:-.02em}
+#root>main h1{font-size:34px;line-height:1.1;margin:22px 0 8px}
+#root>main h2{font-size:20px;margin:30px 0 8px}
+#root>main h3{font-size:16px;margin:18px 0 4px}
+#root>main a{color:oklch(0.44 0.075 185);text-underline-offset:3px}
+#root>main .muted{opacity:.72}
+#root>main .cta{display:inline-block;margin:18px 0;padding:13px 22px;border-radius:14px;background:oklch(0.822 0.145 176.4);color:oklch(0.22 0.035 186);text-decoration:none;font-weight:600}
 #root>main table{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
-#root>main th,#root>main td{text-align:left;padding:7px 10px;border-bottom:1px solid #8883}
+#root>main th,#root>main td{text-align:left;padding:8px 10px;border-bottom:1px solid #8883}
 #root>main ul.cards{list-style:none;padding:0;margin:8px 0}
 #root>main ul.cards li{padding:12px 0;border-bottom:1px solid #8883}
 #root>main ul.cards a{font-weight:600;text-decoration:none}
 #root>main ul.areas{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px}
-#root>main ul.areas a{display:inline-block;padding:6px 12px;border:1px solid #8884;border-radius:999px;text-decoration:none;font-size:14px}
+#root>main ul.areas a{display:inline-block;padding:8px 14px;border:1px solid #8884;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;color:inherit}
 #root>main .est{font-variant-numeric:tabular-nums}
 #root>main footer{margin-top:40px;font-size:14px}
+@media (prefers-color-scheme:dark){#root>main a{color:oklch(0.75 0.12 183)}}
 </style>`;
 
 type HeadOpts = {
@@ -125,7 +129,7 @@ function pageBody(inner: string): string {
   return `<main>
 <header><a href="/">${SITE_NAME}</a> <span class="muted">· Singapore parking rates</span></header>
 ${inner}
-<footer class="muted">Live availability and turn-by-turn search are in the app. Rates shown are estimates — confirm at the gantry.</footer>
+<footer class="muted">Live availability and turn-by-turn search are in the app. Rates shown are estimates. Check the signs at the carpark.</footer>
 </main>`;
 }
 
@@ -270,7 +274,7 @@ export function renderCarparkPage(
   const firstRow = cp.rates.weekday[0] ?? cp.rates.saturday[0] ?? cp.rates.sundayPH[0];
   const staleNote =
     firstRow?.source === 'LTA_DATAGOV'
-      ? '<p class="muted">Rates are from LTA’s November 2018 snapshot and may have changed — check at the gantry.</p>'
+      ? '<p class="muted">Rates are from LTA’s November 2018 snapshot and may have changed. Check the signs at the carpark.</p>'
       : '';
 
   const nearbyHtml =
@@ -373,7 +377,7 @@ function areaFaq(
       q: `How much is parking near ${area.name}?`,
       a:
         cheapPrice && cheapName
-          ? `The cheapest carpark we track near ${area.name} is ${cheapName}, from about ${cheapPrice}/hr on a weekday (estimate — confirm at the gantry). wheretopark.sg compares ${count} carparks in the area so you can pick the cheapest.`
+          ? `The cheapest carpark we track near ${area.name} is ${cheapName}, from about ${cheapPrice}/hr on a weekday (an estimate, so check the signs at the carpark). wheretopark.sg compares ${count} carparks in the area so you can pick the cheapest.`
           : `wheretopark.sg compares ${count} carparks near ${area.name} with weekday, Saturday and Sunday/PH rates so you can find the cheapest before you drive.`,
     },
     {
@@ -524,11 +528,10 @@ export function renderHomePage(): RenderedPage {
   ).join('')}</ul>`;
 
   const inner = `
-<h1>Find cheap parking in Singapore before you leave</h1>
-<p>Compare carpark rates and live availability across Singapore. ${escapeHtml(
-    'wheretopark.sg',
-  )} ranks the cheapest carparks near any destination using live HDB, URA and LTA data — so you know where to park before you drive.</p>
-<h2>Browse parking by area</h2>
+<h1>Circle less. Pay less.</h1>
+<p>See what parking will cost for your stay, and which carparks have free lots, before you leave.</p>
+<p>Free on iPhone and Android, with live lots on CarPlay. Prices are estimates. Check the signs at the carpark.</p>
+<h2>Popular areas</h2>
 ${areaLinks}
 ${faqHtml(HOME_FAQ)}
 `;
@@ -539,6 +542,75 @@ ${faqHtml(HOME_FAQ)}
     canonical,
     inner,
     jsonLd: [...homeJsonLd(), faqLd(HOME_FAQ)],
+  });
+}
+
+// ─── features, faq, contact ──────────────────────────────────────────────
+
+export type InfoPageKind = 'features' | 'faq' | 'contact' | 'search';
+
+const INFO_PAGES: Record<InfoPageKind, { title: string; description: string; h1: string; intro: string }> = {
+  features: {
+    title: 'Features | wheretopark.sg',
+    description:
+      'Search any Singapore destination, see the estimated price for your stay, live free lots, EV and motorcycle filters, walking routes, CarPlay and saved places.',
+    h1: 'Everything the app does, in plain words.',
+    intro:
+      "Real rates for thousands of carparks across Singapore, live free lots where they're published, and directions to the door.",
+  },
+  faq: {
+    title: 'FAQ | wheretopark.sg',
+    description:
+      'Answers about wheretopark.sg: is it free, where prices and live free lots come from, how the price for your stay is worked out, accounts and privacy.',
+    h1: 'Questions drivers ask.',
+    intro: 'Prices, free lots, accounts and privacy, answered.',
+  },
+  search: {
+    title: 'Find parking | wheretopark.sg',
+    description:
+      'Search any place in Singapore to see nearby carparks, the estimated price for your stay, live free lots and walking time.',
+    h1: 'Where are you parking?',
+    intro: 'Search any place in Singapore to see nearby carparks, the estimated price for your stay, live free lots and walking time.',
+  },
+  contact: {
+    title: 'Contact | wheretopark.sg',
+    description:
+      'Contact wheretopark.sg about a wrong carpark rate, a missing carpark, an app problem or an idea. Email contact@wheretopark.sg or use the form.',
+    h1: 'Say hello.',
+    intro: 'Found a wrong rate, hit a bug or have an idea? Send it over.',
+  },
+};
+
+export function isInfoPage(kind: string | null): kind is InfoPageKind {
+  return kind === 'features' || kind === 'faq' || kind === 'contact' || kind === 'search';
+}
+
+/** /features, /faq and /contact: the page's own title and description, its
+ * heading for crawlers, and on /faq every question with FAQPage JSON-LD. */
+export function renderInfoPage(kind: InfoPageKind): RenderedPage {
+  const page = INFO_PAGES[kind];
+  const faq = FAQ_ITEMS.map(({ q, a }) => ({ q, a }));
+  const extra =
+    kind === 'faq'
+      ? faq.map(({ q, a }) => `<h2>${escapeHtml(q)}</h2><p class="muted">${escapeHtml(a)}</p>`).join('')
+      : kind === 'contact'
+        ? '<p><a href="mailto:contact@wheretopark.sg">contact@wheretopark.sg</a></p>'
+        : kind === 'search'
+          ? `<h2>Popular areas</h2><ul class="areas">${SEO_AREAS.map(
+              (ar) => `<li><a href="/parking-near/${ar.slug}">${escapeHtml(ar.name)}</a></li>`,
+            ).join('')}</ul>`
+          : '';
+  const inner = `<h1>${escapeHtml(page.h1)}</h1>
+<p class="muted">${escapeHtml(page.intro)}</p>
+${extra}
+<p><a href="/">Find parking</a></p>
+`;
+  return buildPage({
+    title: page.title,
+    description: page.description,
+    canonical: `${ORIGIN}/${kind}`,
+    inner,
+    jsonLd: kind === 'faq' ? [{ ...faqLd(faq), name: 'wheretopark.sg FAQ' }] : [],
   });
 }
 
@@ -553,6 +625,9 @@ export function renderSitemap(
 ): string {
   const entries: SitemapEntry[] = [
     { loc: `${ORIGIN}/`, changefreq: 'daily', priority: '1.0' },
+    { loc: `${ORIGIN}/features`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${ORIGIN}/faq`, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${ORIGIN}/contact`, changefreq: 'monthly', priority: '0.4' },
   ];
   for (const slug of areaSlugs) {
     entries.push({

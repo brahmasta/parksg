@@ -46,6 +46,8 @@ export function RealWalkMap({
     return () => {
       map.remove();
       mapRef.current = null;
+      // A new map has no view yet, so the next draw must fit it again.
+      fittedKey.current = null;
     };
   }, []);
 

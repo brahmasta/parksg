@@ -1,65 +1,51 @@
-// Theme system — a preference the visitor picks, resolved to one of three
-import { persist } from './storage';
+// Theme system — a preference the visitor picks, resolved to one of two
 // palettes and applied as `data-theme` on <html>, which selects the matching
 // token block in index.css:
 //
-//   sunlight — the max-legibility light theme. Every text tier and status
-//              colour clears WCAG AA (4.5:1) on its own surface, the page
-//              ground is grey so white cards read as objects instead of
-//              white-on-white, and shadows are heavy enough to mean something
-//              outdoors. Built for a phone held at arm's length in Singapore
-//              daylight.
-//   light    — the original soft theme. Lower contrast, calmer indoors.
-//   dark     — near-black, easier at night.
+//   light — the default: near-white canvas, white cards, mint and ink.
+//   dark  — near-black, easier at night.
 //
-// The PREFERENCE adds a fourth value, 'auto', which follows the device:
-// `prefers-color-scheme: dark` gives dark, anything else gives light (the
-// standard palette — sunlight is hidden from the picker for now). Auto is
+// The PREFERENCE adds a third value, 'auto', which follows the device:
+// `prefers-color-scheme: dark` gives dark, anything else gives light. Auto is
 // the default, because most people express "I want dark mode" through their
 // OS setting and never open an app's settings screen. It stays live — flipping
 // the device theme repaints immediately, no reload.
 //
 // The default preference is a DEPLOY-TIME choice: set `VITE_DEFAULT_THEME`
 // (Vercel → Project → Settings → Environment Variables, or .env.local) to
-// auto | sunlight | light | dark and redeploy. Vite inlines VITE_* vars at
-// build time; an unset or unrecognised value falls back to 'auto'.
+// auto | light | dark and redeploy. Vite inlines VITE_* vars at build time; an
+// unset or unrecognised value falls back to 'auto'.
 //
 // A visitor's own pick is stored in localStorage and always beats the default.
+// The retired high-contrast 'sunlight' palette reads as 'light' wherever it is
+// still stored or configured.
 //
 // A tiny inline script in index.html runs this same resolution before first
 // paint, so the correct palette is on the document immediately (no flash).
 // initTheme() re-applies it after boot — covering any document served without
 // that script, e.g. an SSR-injected shell — and starts the OS-change listener.
+import { persist } from './storage';
 
 /** A palette that can actually be painted. */
-export type Theme = 'sunlight' | 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
 /** What the visitor chose. 'auto' resolves against the device setting. */
 export type ThemePref = Theme | 'auto';
 
-/**
- * Which palette 'auto' uses when the device is NOT in dark mode. Sunlight is
- * retired from the picker for now (see THEME_OPTIONS below), so auto falls
- * back to the standard light palette rather than sunlight.
- */
+/** The palette 'auto' uses when the device is not in dark mode. */
 const AUTO_LIGHT: Theme = 'light';
 
-/**
- * Order here is the order shown in the picker. Sunlight is hidden for now —
- * only Auto, Standard and Dark are offered — but the palette itself stays in
- * the `Theme` type and index.css so it can come back without a rewrite, and
- * so a visitor who already picked it (stored pre-change) doesn't break.
- */
+/** Order here is the order shown in the picker. */
 export const THEME_OPTIONS: { id: ThemePref; label: string; blurb: string }[] = [
   {
     id: 'auto',
     label: 'Auto',
-    blurb: 'Follows your device — dark at night if your phone is set that way.',
+    blurb: 'Follows your device: dark at night if your phone is set that way.',
   },
   {
     id: 'light',
-    label: 'Standard',
-    blurb: 'The softer light theme. Easier on the eyes indoors.',
+    label: 'Light',
+    blurb: 'The standard look. Clear in daylight.',
   },
   {
     id: 'dark',
@@ -73,20 +59,20 @@ export const STORAGE_KEY = 'psg:theme';
 
 /** Kept in sync with the `<meta name="theme-color">` the browser chrome uses. */
 const META_THEME_COLOR: Record<Theme, string> = {
-  sunlight: '#eef1f5',
-  light: '#fafafa',
+  light: '#f9fafb',
   dark: '#12151a',
 };
 
 const DARK_QUERY = '(prefers-color-scheme: dark)';
 
 export function isThemePref(value: unknown): value is ThemePref {
-  return (
-    value === 'auto' ||
-    value === 'sunlight' ||
-    value === 'light' ||
-    value === 'dark'
-  );
+  return value === 'auto' || value === 'light' || value === 'dark';
+}
+
+/** Read a stored or configured value, taking the retired 'sunlight' as light. */
+function parsePref(value: unknown): ThemePref | null {
+  if (value === 'sunlight') return 'light';
+  return isThemePref(value) ? value : null;
 }
 
 /**
@@ -98,7 +84,7 @@ export const DEFAULT_PREF: ThemePref = resolveDefaultPref();
 
 function resolveDefaultPref(): ThemePref {
   const configured = import.meta.env.VITE_DEFAULT_THEME;
-  return isThemePref(configured) ? configured : 'auto';
+  return parsePref(configured) ?? 'auto';
 }
 
 /** True when the device asks for a dark UI. */
@@ -120,7 +106,7 @@ export function resolveTheme(pref: ThemePref): Theme {
 function readStored(): ThemePref | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return isThemePref(raw) ? raw : null;
+    return parsePref(raw);
   } catch {
     // Private mode, disabled storage, or a sandboxed iframe — not fatal.
     return null;

@@ -45,7 +45,7 @@ export function SavedFeedRow({
         gap: 0,
         background: 'var(--bg-1)',
         border: '0.5px solid var(--line)',
-        borderRadius: 14,
+        borderRadius: 'var(--card-radius, 14px)',
         overflow: 'hidden',
       }}
     >
@@ -100,7 +100,6 @@ export function SavedFeedRow({
               fontFamily: 'var(--font-mono)',
               fontSize: 10,
               letterSpacing: 0.4,
-              textTransform: 'uppercase',
             }}
           >
             <span>{isDestination ? 'Destination' : 'Carpark'}</span>

@@ -94,7 +94,7 @@ export function CheckinCard({
         <div style={{ fontFamily: 'var(--font-display)', fontSize: 15, fontWeight: 600, color: 'var(--text-1)', letterSpacing: -0.2 }}>
           {hasSensor ? 'Is it full right now?' : 'How full is it now?'}
         </div>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-3)', letterSpacing: 0.5, textTransform: 'uppercase' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-3)', letterSpacing: 0.5 }}>
           Community
         </span>
       </div>
@@ -115,7 +115,7 @@ export function CheckinCard({
         <div style={{ fontSize: 12.5, color: 'var(--text-3)', marginTop: 9, lineHeight: 1.45 }}>
           {hasSensor
             ? 'No recent community reports. Seen the lots? Add yours.'
-            : 'No live sensor here — community reports are the only live signal. Be the first.'}
+            : 'No live sensor here. Community reports are the only live signal. Be the first.'}
         </div>
       )}
 
@@ -135,6 +135,7 @@ export function CheckinCard({
                 appearance: 'none',
                 flex: 1,
                 padding: '9px 6px',
+                minHeight: 40,
                 borderRadius: 10,
                 border: `0.5px solid color-mix(in srgb, var(${m.colorVar}) 45%, transparent)`,
                 background: `color-mix(in srgb, var(${m.colorVar}) 10%, transparent)`,
@@ -162,12 +163,12 @@ export function CheckinCard({
             <span style={{ color: 'var(--ok)', display: 'inline-flex' }}>
               <IconCheck size={12} stroke={2.5} />
             </span>
-            Thanks — your report helps other drivers.
+            Thanks. Your report helps other drivers.
           </>
         ) : user ? (
           'Tap to report what you see. One report per carpark every 10 min.'
         ) : (
-          'Sign in to report — tap a status to continue.'
+          'Sign in to report. Tap a status to continue.'
         )}
       </div>
     </div>

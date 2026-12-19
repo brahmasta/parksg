@@ -104,3 +104,16 @@ export async function placeDetails(
   if (!body.ok || !body.place) return null;
   return body.place;
 }
+
+/** Resolve free text ("Orchard Road") to its first suggested place, in one
+ * billed session. Null when nothing matches; throws when the lookup fails. */
+export async function resolveText(
+  query: string,
+  signal?: AbortSignal,
+): Promise<ResolvedPlace | null> {
+  const token = newSessionToken();
+  const list = await autocomplete(query, token, signal);
+  if (list.length === 0) return null;
+  const place = await placeDetails(list[0].placeId, token, signal);
+  return place ? { ...place, label: list[0].primary } : null;
+}

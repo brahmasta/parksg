@@ -205,7 +205,7 @@ export function DetailScreen({
 
     const walkBit =
       destinationCoords && cp.walkMin != null
-        ? ` — ${cp.walkMin} min (${formatDistance(cp.walkMeters)}) walk to ${destination}`
+        ? `, ${cp.walkMin} min (${formatDistance(cp.walkMeters)}) walk to ${destination}`
         : '';
     const costBit =
       !costUnknown && cost != null ? ` · ~${formatCost(cost)} for ${effectiveDurationText}` : '';
@@ -261,8 +261,8 @@ export function DetailScreen({
           aria-label="Back"
           style={{
             appearance: 'none',
-            width: 36,
-            height: 36,
+            width: 40,
+            height: 40,
             borderRadius: 999,
             background: 'var(--bg-1)',
             border: '0.5px solid var(--line-strong)',
@@ -283,8 +283,8 @@ export function DetailScreen({
           aria-label="Share carpark"
           style={{
             appearance: 'none',
-            width: 36,
-            height: 36,
+            width: 40,
+            height: 40,
             borderRadius: 999,
             background: 'var(--bg-1)',
             border: '0.5px solid var(--line-strong)',
@@ -323,7 +323,7 @@ export function DetailScreen({
               fontSize: 12.5,
               fontWeight: 600,
               letterSpacing: -0.1,
-              minHeight: 32,
+              minHeight: 40,
               transition: 'all 140ms ease',
             }}
           >
@@ -395,7 +395,6 @@ export function DetailScreen({
                   fontSize: 10,
                   color: 'var(--text-3)',
                   letterSpacing: 0.6,
-                  textTransform: 'uppercase',
                 }}
               >
                 Lots for
@@ -413,7 +412,6 @@ export function DetailScreen({
                   fontSize: 10,
                   color: 'var(--text-3)',
                   letterSpacing: 0.6,
-                  textTransform: 'uppercase',
                 }}
               >
                 Height limit
@@ -453,7 +451,7 @@ export function DetailScreen({
               </span>
               <span>
                 Found via Google Maps to fill a coverage gap. Rates, capacity and
-                live availability aren't provided — verify at the carpark.
+                live availability aren't provided. Check at the carpark.
               </span>
             </div>
             <PoweredByGoogle />
@@ -483,7 +481,6 @@ export function DetailScreen({
                 fontSize: 10,
                 color: 'var(--text-3)',
                 letterSpacing: 1,
-                textTransform: 'uppercase',
                 marginBottom: 6,
               }}
             >
@@ -519,7 +516,6 @@ export function DetailScreen({
                 fontSize: 10,
                 color: 'var(--text-3)',
                 letterSpacing: 1,
-                textTransform: 'uppercase',
                 marginBottom: 6,
                 display: 'flex',
                 alignItems: 'center',
@@ -594,7 +590,6 @@ export function DetailScreen({
                   fontSize: 10.5,
                   color: 'var(--text-3)',
                   letterSpacing: 1,
-                  textTransform: 'uppercase',
                   marginBottom: 10,
                 }}
               >
@@ -660,7 +655,6 @@ export function DetailScreen({
                 fontSize: 10.5,
                 color: 'var(--text-3)',
                 letterSpacing: 1,
-                textTransform: 'uppercase',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -710,7 +704,6 @@ export function DetailScreen({
               fontSize: 10.5,
               color: 'var(--text-3)',
               letterSpacing: 1,
-              textTransform: 'uppercase',
               marginBottom: 10,
             }}
           >
@@ -742,7 +735,6 @@ export function DetailScreen({
                   fontSize: 10.5,
                   color: 'var(--text-3)',
                   letterSpacing: 1,
-                  textTransform: 'uppercase',
                   margin: '16px 0 10px',
                 }}
               >
@@ -780,7 +772,7 @@ export function DetailScreen({
                 <IconWarning size={16} stroke={2} />
               </span>
               <span>
-                Rates may be outdated — sourced from a 2018 LTA snapshot.
+                Rates may be outdated. They come from a 2018 LTA snapshot.
                 Check at the gantry before parking.
               </span>
             </div>
@@ -831,7 +823,7 @@ export function DetailScreen({
                 <strong style={{ color: 'var(--text-1)', fontWeight: 600 }}>
                   Save
                 </strong>{' '}
-                to keep this carpark on your account — it'll show up here on
+                to keep this carpark on your account. It'll show up here on
                 every device.
               </>
             )}
@@ -969,8 +961,8 @@ export function DetailScreen({
               border: 0,
               flex: 1,
               padding: '15px 18px',
-              background: 'var(--accent)',
-              color: 'var(--accent-on)',
+              background: 'var(--btn-bg)',
+              color: 'var(--btn-text)',
               borderRadius: 14,
               display: 'flex',
               alignItems: 'center',

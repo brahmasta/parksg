@@ -85,7 +85,7 @@ export function InstallPrompt() {
               lineHeight: 1.45,
             }}
           >
-            Open it like an app — full screen and one tap from your home screen.
+            Open it like an app: full screen and one tap from your home screen.
           </div>
         </div>
         <button
@@ -119,8 +119,8 @@ export function InstallPrompt() {
           width: '100%',
           marginTop: 12,
           padding: '11px 14px',
-          background: 'var(--accent)',
-          color: 'var(--accent-on)',
+          background: 'var(--btn-bg)',
+          color: 'var(--btn-text)',
           borderRadius: 10,
           fontSize: 13.5,
           fontWeight: 600,
