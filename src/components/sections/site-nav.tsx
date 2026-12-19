@@ -5,6 +5,9 @@ import { Logo } from "@/components/ui/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { LINKS } from "@/lib/links";
 import { isNative } from "@/lib/platform";
+
+/** The Add carpark page on the web; the apps open the same form as a sheet. */
+const ADD_CARPARK_PATH = "/add-carpark";
 import { toggleDark } from "@/lib/theme";
 import { useTheme } from "@/hooks/useTheme";
 import type { User } from "@/lib/types";
@@ -176,15 +179,27 @@ export function SiteNav({
               </a>
             );
           })}
-          {onAddCarpark && (
-            <button
-              type="button"
-              onClick={onAddCarpark}
+          {!isNative ? (
+            <a
+              href={ADD_CARPARK_PATH}
+              onClick={go(ADD_CARPARK_PATH)}
+              aria-current={current === ADD_CARPARK_PATH ? "page" : undefined}
               data-track="nav_add_carpark"
-              className={cn(linkClass(false), "cursor-pointer")}
+              className={linkClass(current === ADD_CARPARK_PATH)}
             >
               Add carpark
-            </button>
+            </a>
+          ) : (
+            onAddCarpark && (
+              <button
+                type="button"
+                onClick={onAddCarpark}
+                data-track="nav_add_carpark"
+                className={cn(linkClass(false), "cursor-pointer")}
+              >
+                Add carpark
+              </button>
+            )
           )}
           {aboutItems.length === 1 ? (
             <a
@@ -292,18 +307,30 @@ export function SiteNav({
                 {item.label}
               </a>
             ))}
-            {onAddCarpark && (
-              <button
-                type="button"
-                onClick={() => {
-                  setOpen(false);
-                  onAddCarpark();
-                }}
+            {!isNative ? (
+              <a
+                href={ADD_CARPARK_PATH}
+                onClick={go(ADD_CARPARK_PATH)}
+                aria-current={current === ADD_CARPARK_PATH ? "page" : undefined}
                 data-track="nav_add_carpark"
-                className="font-heading cursor-pointer border-b border-ploy-border-primary py-4 text-left text-2xl font-semibold tracking-tight text-ploy-text-primary"
+                className="font-heading border-b border-ploy-border-primary py-4 text-2xl font-semibold tracking-tight text-ploy-text-primary"
               >
                 Add carpark
-              </button>
+              </a>
+            ) : (
+              onAddCarpark && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    onAddCarpark();
+                  }}
+                  data-track="nav_add_carpark"
+                  className="font-heading cursor-pointer border-b border-ploy-border-primary py-4 text-left text-2xl font-semibold tracking-tight text-ploy-text-primary"
+                >
+                  Add carpark
+                </button>
+              )
             )}
             {aboutItems.map((item) => (
               <a

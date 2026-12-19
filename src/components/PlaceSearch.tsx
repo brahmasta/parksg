@@ -86,7 +86,7 @@ export function PlaceSearch({
         style={{
           width: '100%', padding: '11px 13px', borderRadius: 12,
           border: '0.5px solid var(--line-strong)', background: 'var(--bg-1)',
-          color: 'var(--text-1)', fontSize: 14, outline: 'none',
+          color: 'var(--text-1)', fontSize: 16, outline: 'none',
         }}
       />
       {open && q.trim().length >= 2 && (

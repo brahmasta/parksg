@@ -23,6 +23,7 @@ import {
 import { useCarparks, type Trigger } from './hooks/useCarparks';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { AboutPage } from './pages/about/page';
+import { AddCarparkPage } from './pages/add-carpark/page';
 import { SavedPage } from './pages/saved/page';
 import { AccountPage } from './pages/account/page';
 import { clampHours, estCostForStay, roundedSoon, type Stay } from './lib/stay';
@@ -71,6 +72,7 @@ const INFO_TITLES: Record<string, string> = {
   '/features': 'Features | wheretopark.sg',
   '/faq': 'FAQ | wheretopark.sg',
   '/contact': 'Contact | wheretopark.sg',
+  '/add-carpark': 'Add a carpark | wheretopark.sg',
 };
 
 /** What the cold-load URL maps to. Parsed once, synchronously, so the app can
@@ -736,6 +738,8 @@ function App() {
   }, [nav.seq]);
 
   const [addCarparkOpen, setAddCarparkOpen] = useState(false);
+  // The web has an Add carpark page; the apps open the form as a sheet.
+  const openAddCarpark = () => (isNative ? setAddCarparkOpen(true) : navigate('/add-carpark'));
 
   const openSaveDestSheet = useCallback(() => {
     if (!result.destination) return;
@@ -779,7 +783,7 @@ function App() {
     return (
       <>
         <Analytics />
-        <HomePage user={user} onAddCarpark={() => setAddCarparkOpen(true)} />
+        <HomePage user={user} onAddCarpark={openAddCarpark} />
         <AddCarparkDialog
           key={addCarparkOpen ? 'add-open' : 'add-closed'}
           open={addCarparkOpen}
@@ -792,6 +796,16 @@ function App() {
     );
   }
 
+  // ── Add carpark (web) ───────────────────────────────────────────────
+  if (!isNative && nav.path === '/add-carpark') {
+    return (
+      <>
+        <Analytics />
+        <AddCarparkPage user={user} />
+      </>
+    );
+  }
+
   // ── Features, FAQ, Contact ──────────────────────────────────────────
   const InfoPage = INFO_PAGES[nav.path];
   if (InfoPage) {
@@ -799,7 +813,7 @@ function App() {
       <>
         <Analytics />
         <Suspense fallback={<div className="min-h-screen bg-ploy-background-primary" />}>
-          <InfoPage user={user} onAddCarpark={() => setAddCarparkOpen(true)} />
+          <InfoPage user={user} onAddCarpark={openAddCarpark} />
         </Suspense>
         <AddCarparkDialog
           key={addCarparkOpen ? 'add-open' : 'add-closed'}
@@ -849,7 +863,7 @@ function App() {
           onShareResults={() => void shareCurrentResults()}
           destinationSaved={destAlreadySaved}
           onSaveDestination={openSaveDestSheet}
-          onAddCarpark={() => setAddCarparkOpen(true)}
+          onAddCarpark={openAddCarpark}
         />
         <AddCarparkDialog
           key={addCarparkOpen ? 'add-open' : 'add-closed'}
@@ -890,7 +904,6 @@ function App() {
       if (isDesktop) navigate(next === 'home' ? '/search' : `/${next}`);
       else setScreen(next);
     };
-    const openAddCarpark = () => setAddCarparkOpen(true);
     return (
       <>
         <Analytics />
@@ -1054,7 +1067,7 @@ function App() {
         >
           {phoneNav && (
             <>
-              <SiteNav current={`/${screen}`} user={user} onAddCarpark={() => setAddCarparkOpen(true)} />
+              <SiteNav current={`/${screen}`} user={user} onAddCarpark={openAddCarpark} />
               <SiteNavSpacer />
               <AddCarparkDialog
                 key={addCarparkOpen ? 'add-open' : 'add-closed'}
