@@ -98,5 +98,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     plugins: [react(), tailwindcss(), localVercelApi(env)],
+    // `@/` is src/, as in the new-design reference the components were ported from.
+    resolve: { alias: { '@': resolve(__dirname, 'src') } },
   }
 })

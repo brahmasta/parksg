@@ -1,6 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+// Fonts ship with the bundle (no Google Fonts request): Space Grotesk for
+// headings and the wordmark, Plus Jakarta Sans for everything else.
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/plus-jakarta-sans';
 import './index.css';
 import { initTheme } from './lib/theme.ts';
 import { applyPlatformClasses, isNative } from './lib/platform.ts';

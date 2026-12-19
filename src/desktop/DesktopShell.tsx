@@ -1,16 +1,31 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import type { User } from '../lib/types';
-import { Wordmark } from '../components/atoms';
-import { IconUser } from '../components/icons';
 import { FindParkingDesktop, type FindParkingDesktopProps, type DesktopSavedProps } from './FindParkingDesktop';
 import { SavedScreen } from '../screens/SavedScreen';
 import { AboutDesktop } from './AboutDesktop';
 import { AccountDesktop } from './AccountDesktop';
 import { AddCarparkDialog } from '../components/AddCarparkDialog';
-import { ThemeToggleButton } from '../components/ThemeToggleButton';
+import { SiteNav, SiteNavSpacer } from '../components/sections/site-nav';
+import { ABOUT_NAV_ITEMS } from '../components/sections/nav-items';
+import { LINKS } from '../lib/links';
 import type { SignInProvider } from '../lib/nativeAuth';
 
 type DesktopRoute = 'find' | 'saved' | 'about' | 'account';
+
+// The shell's routes as the header's link paths. The header's links are real
+// anchors; the shell handles the ones it owns and lets the rest load.
+const ROUTE_PATH: Record<DesktopRoute, string> = {
+  find: LINKS.findParking,
+  saved: LINKS.saved,
+  about: LINKS.about,
+  account: LINKS.account,
+};
+const PATH_ROUTE: Record<string, DesktopRoute> = {
+  '/': 'find',
+  ...Object.fromEntries(Object.entries(ROUTE_PATH).map(([route, path]) => [path, route as DesktopRoute])),
+};
+// Features, FAQ and Contact join the About menu when those pages exist.
+const ABOUT_ITEMS = ABOUT_NAV_ITEMS.filter((item) => item.href === LINKS.about);
 
 export type DesktopShellProps = {
   find: FindParkingDesktopProps;
@@ -33,7 +48,19 @@ export function DesktopShell({ find, saved, user, savedItemCount, onSignIn, onRe
 
   return (
     <div className="psg" style={{ height: '100dvh', display: 'flex', flexDirection: 'column', overflow: 'hidden', background: 'var(--bg-0)', color: 'var(--text-1)' }}>
-      <TopNav route={route} setRoute={setRoute} user={user} onAddCarpark={() => setAddOpen(true)} />
+      <SiteNav
+        current={ROUTE_PATH[route]}
+        user={user}
+        aboutItems={ABOUT_ITEMS}
+        onAddCarpark={() => setAddOpen(true)}
+        onNavigate={(href, event) => {
+          const next = PATH_ROUTE[href];
+          if (!next) return;
+          event.preventDefault();
+          setRoute(next);
+        }}
+      />
+      <SiteNavSpacer />
 
       <AddCarparkDialog
         key={addOpen ? 'add-open' : 'add-closed'}
@@ -98,104 +125,5 @@ export function DesktopShell({ find, saved, user, savedItemCount, onSignIn, onRe
         </div>
       )}
     </div>
-  );
-}
-
-const circleBtn: CSSProperties = {
-  appearance: 'none',
-  width: 34,
-  height: 34,
-  borderRadius: 999,
-  background: 'transparent',
-  border: '0.5px solid var(--line-strong)',
-  color: 'var(--text-2)',
-  cursor: 'pointer',
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  flexShrink: 0,
-};
-
-function TopNav({ route, setRoute, user, onAddCarpark }: { route: DesktopRoute; setRoute: (r: DesktopRoute) => void; user: User | null; onAddCarpark: () => void }) {
-  // 'add' is an action (opens the submit dialog), not a route — placed after Saved.
-  const items: { key: DesktopRoute | 'add'; label: string; track: string }[] = [
-    { key: 'find', label: 'Find parking', track: 'nav_find_parking' },
-    { key: 'saved', label: 'Saved', track: 'nav_saved' },
-    { key: 'add', label: 'Add carpark', track: 'nav_add_carpark' },
-    { key: 'about', label: 'About', track: 'nav_about' },
-  ];
-  return (
-    <header
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-        flexShrink: 0,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '0 24px',
-        height: 64,
-        background: 'color-mix(in srgb, var(--bg-0) 88%, transparent)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: '0.5px solid var(--line-strong)',
-      }}
-    >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 28 }}>
-        <button onClick={() => setRoute('find')} data-track="nav_home_wordmark" aria-label="wheretopark.sg home" style={{ appearance: 'none', border: 0, background: 'transparent', cursor: 'pointer', padding: 0 }}>
-          <Wordmark size={19} />
-        </button>
-        <nav style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-          {items.map(({ key, label, track }) => {
-            const active = key !== 'add' && route === key;
-            return (
-              <button
-                key={key}
-                data-track={track}
-                onClick={() => (key === 'add' ? onAddCarpark() : setRoute(key))}
-                aria-current={active ? 'page' : undefined}
-                style={{
-                  appearance: 'none',
-                  border: 0,
-                  background: active ? 'var(--bg-1)' : 'transparent',
-                  color: active ? 'var(--text-1)' : 'var(--text-2)',
-                  fontSize: 14,
-                  fontWeight: active ? 600 : 500,
-                  padding: '8px 14px',
-                  borderRadius: 9,
-                  cursor: 'pointer',
-                  boxShadow: active ? 'inset 0 0 0 0.5px var(--line-strong)' : 'none',
-                }}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </nav>
-      </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <ThemeToggleButton />
-        <button
-          aria-label="Account"
-          data-track="nav_account"
-          onClick={() => setRoute('account')}
-          style={{
-            ...circleBtn,
-            width: 36,
-            height: 36,
-            background: route === 'account' ? 'var(--accent-tint)' : 'var(--bg-1)',
-            border: route === 'account' ? '1px solid var(--accent)' : '0.5px solid var(--line-strong)',
-            color: 'var(--text-1)',
-          }}
-        >
-          {user ? (
-            <span style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 13, letterSpacing: -0.2 }}>{user.initials}</span>
-          ) : (
-            <IconUser size={17} stroke={1.75} style={{ color: 'var(--text-2)' }} />
-          )}
-        </button>
-      </div>
-    </header>
   );
 }
