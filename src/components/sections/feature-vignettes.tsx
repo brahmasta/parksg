@@ -197,6 +197,39 @@ export function ReportVignette({
 }
 
 /**
+ * A short chat with an AI assistant: the driver's question, then a reply that lists what comes back (estimated price, free lots, walking time) without showing any numbers, so nothing is claimed for a real carpark.
+ */
+export function AssistantChatVignette({
+  question = "Where can I park near ION Orchard for 3 hours?",
+}: {
+  question?: string;
+}) {
+  return (
+    <div className="space-y-3 rounded-[1.25rem] border border-ploy-border-primary bg-ploy-neutral-primary-s0 p-4 sm:p-5">
+      <p className="ml-auto w-fit max-w-[85%] rounded-[1rem] rounded-br-sm bg-ploy-background-inverse px-4 py-3 text-sm font-semibold text-ploy-text-inverse">
+        {question}
+      </p>
+      <div className="w-fit max-w-[90%] rounded-[1rem] rounded-bl-sm bg-ploy-neutral-primary-s2 px-4 py-3">
+        <p className="text-sm text-ploy-text-primary">
+          Here are the carparks nearby, with the estimated price for 3 hours. Prices are estimates, so check the signs
+          at the carpark.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {["Estimated price", "Free lots now", "Walking time"].map((chip) => (
+            <span
+              key={chip}
+              className="rounded-full bg-ploy-accent-primary px-3 py-1 text-xs font-semibold text-ploy-text-on-accent-primary"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Carpark rows with a pulsing "Live lots" marker on carparks that publish availability and "Rate only" on those that don't, matching how the app treats live data. Rows are carpark types, not named carparks, so no live status is claimed for a specific place.
  */
 export function LiveLotsVignette() {

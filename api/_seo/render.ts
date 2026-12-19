@@ -547,7 +547,7 @@ ${faqHtml(HOME_FAQ)}
 
 // ─── features, faq, contact ──────────────────────────────────────────────
 
-export type InfoPageKind = 'features' | 'faq' | 'contact' | 'search';
+export type InfoPageKind = 'features' | 'faq' | 'contact' | 'assistants' | 'search';
 
 const INFO_PAGES: Record<InfoPageKind, { title: string; description: string; h1: string; intro: string }> = {
   features: {
@@ -579,10 +579,18 @@ const INFO_PAGES: Record<InfoPageKind, { title: string; description: string; h1:
     h1: 'Say hello.',
     intro: 'Found a wrong rate, hit a bug or have an idea? Send it over.',
   },
+  assistants: {
+    title: 'Use it in your AI assistant | wheretopark.sg',
+    description:
+      'wheretopark.sg has a free MCP server. Add https://wheretopark.sg/mcp to an AI assistant like Claude to ask for Singapore carparks, estimated prices and live free lots.',
+    h1: 'Ask your AI assistant where to park.',
+    intro:
+      'wheretopark.sg has an MCP server. Add it to an assistant like Claude and it can look up carparks, estimated prices and live free lots for you.',
+  },
 };
 
 export function isInfoPage(kind: string | null): kind is InfoPageKind {
-  return kind === 'features' || kind === 'faq' || kind === 'contact' || kind === 'search';
+  return kind === 'features' || kind === 'faq' || kind === 'contact' || kind === 'assistants' || kind === 'search';
 }
 
 /** /features, /faq and /contact: the page's own title and description, its
@@ -595,6 +603,8 @@ export function renderInfoPage(kind: InfoPageKind): RenderedPage {
       ? faq.map(({ q, a }) => `<h2>${escapeHtml(q)}</h2><p class="muted">${escapeHtml(a)}</p>`).join('')
       : kind === 'contact'
         ? '<p><a href="mailto:contact@wheretopark.sg">contact@wheretopark.sg</a></p>'
+        : kind === 'assistants'
+          ? `<h2>The address to give your assistant</h2><p><code>${ORIGIN}/mcp</code></p><p class="muted">It is free, with no account or key. It answers with carparks near a place in Singapore, the estimated price for your stay, live free lots where the carpark publishes them, walking time and EV chargers. Prices are estimates. Check the signs at the carpark.</p>`
         : kind === 'search'
           ? `<h2>Popular areas</h2><ul class="areas">${SEO_AREAS.map(
               (ar) => `<li><a href="/parking-near/${ar.slug}">${escapeHtml(ar.name)}</a></li>`,
@@ -628,6 +638,7 @@ export function renderSitemap(
     { loc: `${ORIGIN}/features`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${ORIGIN}/faq`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${ORIGIN}/contact`, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${ORIGIN}/assistants`, changefreq: 'monthly', priority: '0.5' },
   ];
   for (const slug of areaSlugs) {
     entries.push({

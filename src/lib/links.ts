@@ -19,6 +19,10 @@ export const LINKS = {
   features: '/features',
   faq: '/faq',
   contact: '/contact',
+  /** How to use the site from an AI assistant. */
+  assistants: '/assistants',
+  /** The public MCP server (docs/public-mcp.md). */
+  mcpUrl: 'https://wheretopark.sg/mcp',
   map3d: '/beta',
   privacy: '/privacy',
   email: 'contact@wheretopark.sg',

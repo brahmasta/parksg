@@ -11,6 +11,7 @@ const ALL_FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "Features", href: LINKS.features },
       { label: "FAQ", href: LINKS.faq },
+      { label: "AI assistants", href: LINKS.assistants },
       { label: "Contact", href: LINKS.contact },
     ],
   },

@@ -11,7 +11,7 @@ import { useSyncExternalStore } from 'react';
  */
 
 /** Paths the app renders itself. Kept exact: anything else is a real page load. */
-const APP_PATHS = new Set(['/', '/search', '/saved', '/about', '/account', '/features', '/faq', '/contact', '/add-carpark']);
+const APP_PATHS = new Set(['/', '/search', '/saved', '/about', '/account', '/features', '/faq', '/contact', '/assistants', '/add-carpark']);
 
 export type Navigation = {
   path: string;
