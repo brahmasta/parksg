@@ -8,7 +8,7 @@ import { CarparkResultsCard } from "@/components/sections/carpark-results-card";
 import {
   FilterChipsVignette,
   SavedPlacesVignette,
-  CheckInVignette,
+  ReportVignette,
   LiveLotsVignette,
   SortToggleVignette,
 } from "@/components/sections/feature-vignettes";
@@ -156,9 +156,9 @@ const DEFAULT_ROWS: Row[] = [
   {
     title: "Drivers help keep it accurate",
     body: [
-      "Spotted a wrong rate or a missing carpark? Report it in the app. You can also check in to tell other drivers whether a carpark is full.",
+      "Spotted a wrong rate or a missing carpark? Report it in the app.",
     ],
-    visual: <CheckInVignette />,
+    visual: <ReportVignette />,
   },
   {
     title: "A 3D map of Singapore, in beta",
@@ -169,7 +169,7 @@ const DEFAULT_ROWS: Row[] = [
   },
 ];
 
-/** Features page body: alternating rows of heading, copy and a working piece of the app's UI (search results, sort toggles, live lots, filters with EV photo, directions, saves, check-in, 3D map). Copy follows the App Store and Google Play listings. Each row reveals as it scrolls in. */
+/** Features page body: alternating rows of heading, copy and a working piece of the app's UI (search results, sort toggles, live lots, filters with EV photo, directions, saves, reporting, 3D map). Copy follows the App Store and Google Play listings. Each row reveals as it scrolls in. */
 export function FeatureRows({ rows = DEFAULT_ROWS }: { rows?: Row[] }) {
   const ref = React.useRef<HTMLElement>(null);
   useGSAP(
