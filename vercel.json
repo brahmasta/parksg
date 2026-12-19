@@ -11,6 +11,7 @@
     { "source": "/parking-near/:area", "destination": "/api/parking-near?area=:area" },
     { "source": "/:page(features|faq|contact|search)", "destination": "/api/page?page=:page" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/mcp", "destination": "/api/parking-mcp" },
     { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/delete-account", "destination": "/delete-account.html" },
     { "source": "/beta", "destination": "/beta/index.html" },
