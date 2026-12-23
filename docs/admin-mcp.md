@@ -12,8 +12,8 @@ status or writes a carpark; those stay in the dashboard.
 | Tool | What it returns | Arguments |
 | --- | --- | --- |
 | `get_usage_overview` | Daily active devices and searches, device split, referrers, registered accounts, top searches | `days` (1–90, default 30), `exclude_admin` (default true) |
-| `get_traffic_audit` | Human vs automated visitors, traffic sources, daily series, 7-day return rate | same |
-| `get_event_funnel` | App-event funnel and feature usage, including the `/beta` 3D map | same |
+| `get_traffic_audit` | Human vs automated visitors, traffic sources, daily series, 7-day return rate, and `navigation`: every device that opened directions, split by how it arrived | same |
+| `get_event_funnel` | App-event funnel and feature usage, including the `/beta` 3D map, and `search_failures`: failed searches by reason and query | same |
 | `get_data_health` | Rate freshness per source, latest ingest runs, and an `ok` / `review` / `stale` verdict each | none |
 | `get_review_queue` | Counts of new inaccuracy reports, new app feedback and pending community edits | none |
 | `list_feedback` | Recent feedback or inaccuracy reports, newest first | `kind` (`app` / `reports`), `status`, `limit` (max 100) |

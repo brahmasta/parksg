@@ -10,6 +10,7 @@
  * search, or page load. The anon key is the same one used for carpark reads.
  */
 
+import { platform } from '../platform';
 import { persist } from '../storage';
 
 const URL_BASE = import.meta.env.VITE_SUPABASE_URL as string | undefined;
@@ -130,5 +131,6 @@ export function recordVisit(userId?: string | null): void {
     p_referrer: getReferrer(),
     p_user_id: userId ?? null,
     p_path: typeof window !== 'undefined' ? window.location.pathname : null,
+    p_platform: platform,
   });
 }

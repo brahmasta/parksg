@@ -14,6 +14,23 @@ Each view has the same columns as its table, minus rows from internal accounts
 and their devices. Everything else (`carparks`, `rate_rows`, `ingest_runs`,
 user reports) is read from `public` as before.
 
+## Counting carpark opens and navigation
+
+Between 19 December 2026 and the fix in migration 021, opening a result card and
+tapping its directions were stored only as `ui_click`. Apps on 1.2.0 keep doing
+so until they update. Do not filter on `name` for those two steps; use the
+function that reads the old clicks as the steps they were:
+
+```sql
+select count(distinct client_id)
+from reporting.app_events
+where public.funnel_event_name(name, props) = 'navigate_clicked'
+  and created_at > now() - interval '7 days';
+```
+
+It works for counting devices. For counting taps on `carpark_viewed` it is only
+approximate, because the old clicks did not tell opening a card from closing it.
+
 ## Who is internal
 
 Two tables, filled by hand in the Supabase SQL editor. They are deliberately

@@ -79,6 +79,8 @@ export type Traffic = {
     people_visits: DayPoint[];
     people_searches: DayPoint[];
     bot_visits: DayPoint[];
+    /** Devices that opened directions that day (migration 021). */
+    navigating_devices?: DayPoint[];
   };
 
   sources: {
@@ -100,6 +102,13 @@ export type Traffic = {
     since: string | null;
     direct_to_carpark: number;
     direct_to_navigate: number;
+  };
+
+  /** Every device that opened directions, once each, by how its visit arrived.
+   *  The paths add up to `total` (migration 021). */
+  navigation?: {
+    total: number;
+    by_path: { path: 'search' | 'carpark_page' | 'results_page' | 'other'; clients: number }[];
   };
 
   return_7d: { eligible: number; returned: number; pct: number };
@@ -127,6 +136,13 @@ export type Traffic = {
     };
     top_events: { name: string; count: number; clients: number }[];
     navigate_providers: { provider: string; count: number }[];
+    /** Searches that ended without a list, and why (migration 021). */
+    search_failures?: {
+      count: number;
+      clients: number;
+      by_reason: { reason: string; count: number; clients: number }[];
+      queries: { query: string; reason: string; count: number; clients: number; last_seen: string }[];
+    };
   } | null;
 };
 
