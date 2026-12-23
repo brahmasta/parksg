@@ -15,15 +15,15 @@
 //   500 { ok: false, error }   login not configured
 //   502 { ok: false, error }   sign-in or search failed
 
-import { forgetOneMapToken, getOneMapToken } from './_onemap/token';
+import { forgetOneMapToken, getOneMapToken } from './_onemap/token.js';
 
-export const config = { runtime: 'edge', regions: ['sin1'] };
+export const config = { runtime: 'nodejs', regions: ['sin1'] };
 
 const SEARCH_URL = 'https://www.onemap.gov.sg/api/common/elastic/search';
 const MAX_QUERY = 200;
 const TIMEOUT_MS = 8_000;
 
-export default async function handler(req: Request): Promise<Response> {
+export async function GET(req: Request): Promise<Response> {
   const q = (new URL(req.url).searchParams.get('q') ?? '').trim();
   if (!q || q.length > MAX_QUERY) {
     return json({ ok: false, error: `q is required, up to ${MAX_QUERY} characters` }, 400);

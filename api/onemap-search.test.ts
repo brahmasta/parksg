@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
-import handler from './onemap-search';
+import { GET as handler } from './onemap-search';
 import { forgetOneMapToken } from './_onemap/token';
 
 const realFetch = globalThis.fetch;
