@@ -125,7 +125,7 @@ export function ResultCard({
         </span>
         <span className="flex shrink-0 flex-col items-end text-right">
           {r.cost == null ? (
-            <span className="text-sm font-semibold text-ploy-text-secondary">No rate listed</span>
+            <span className="text-sm font-semibold text-ploy-text-secondary">Rate unknown</span>
           ) : (
             <>
               <span className="font-heading text-2xl leading-none font-semibold tracking-tight text-ploy-text-primary">
@@ -155,7 +155,11 @@ export function ResultCard({
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-sm text-ploy-text-secondary">No rates listed for this day.</p>
+              <p className="mt-2 text-sm text-ploy-text-secondary">
+                {cp.rateMissing
+                  ? "We don't have this carpark's rates yet. Check the signage at the gantry."
+                  : "No rates listed for this day."}
+              </p>
             )}
           </div>
           <dl className="flex flex-wrap gap-2 text-sm">

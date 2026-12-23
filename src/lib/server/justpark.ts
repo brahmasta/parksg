@@ -100,7 +100,7 @@ export const SITE_TO_CARPARK_ID: Record<string, string | readonly string[]> = {
   '3C': ['OPERATOR:the_chadwick', 'OPERATOR:the_curie', 'OPERATOR:the_cavendish'],
   GALN: 'OPERATOR:the_galen_singapore_science_park_ii', // The Galen
   UBIX: 'OPERATOR:ubix', // UBIX
-  // Coordinates-only rows (justpark-sites.json) — live lots, no rates yet.
+  // Coordinates-only rows (justpark-sites.json); rates come from curated-malls.json, where the operator publishes a card.
   '21CQ': 'OPERATOR:capitaland_21_collyer_quay', // 21 Collyer Quay
   AST2: 'OPERATOR:capitaland_asia_square_tower_2', // Asia Square Tower 2
   '79RR': 'OPERATOR:capitaland_capitasky', // CapitaSky
