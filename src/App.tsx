@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type JSX, type LazyExoticComponent } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import type {
   Carpark,
   MergedSaveItem,
@@ -790,6 +791,7 @@ function App() {
     return (
       <>
         <Analytics />
+        <SpeedInsights />
         <HomePage user={user} onAddCarpark={openAddCarpark} />
         <AddCarparkDialog
           key={addCarparkOpen ? 'add-open' : 'add-closed'}
@@ -808,6 +810,7 @@ function App() {
     return (
       <>
         <Analytics />
+        <SpeedInsights />
         <AddCarparkPage user={user} />
       </>
     );
@@ -819,6 +822,7 @@ function App() {
     return (
       <>
         <Analytics />
+        <SpeedInsights />
         <Suspense fallback={<div className="min-h-screen bg-ploy-background-primary" />}>
           <InfoPage user={user} onAddCarpark={openAddCarpark} />
         </Suspense>
@@ -843,6 +847,7 @@ function App() {
     return (
       <>
         <Analytics />
+        <SpeedInsights />
         <SearchPage
           result={result}
           query={destinationInput}
@@ -912,6 +917,7 @@ function App() {
     return (
       <>
         <Analytics />
+        <SpeedInsights />
         {webPage === 'about' && <AboutPage user={user} onAddCarpark={openAddCarpark} />}
         {webPage === 'saved' && (
           <SavedPage
@@ -1063,6 +1069,7 @@ function App() {
   return (
     <div className="psg-frame-wrap">
       <Analytics />
+      <SpeedInsights />
       <div className="psg-frame">
         <div
           className="psg-app"
