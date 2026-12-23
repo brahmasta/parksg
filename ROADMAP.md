@@ -309,8 +309,8 @@ Private mall / office sources surveyed (Frasers, Lendlease, Keppel, Wilson, aggr
 | Var | Used by | Notes |
 |---|---|---|
 | `LTA_ACCOUNT_KEY` | `api/lta-availability.ts`, `api/lta-ev-availability.ts` | From `datamall.lta.gov.sg` |
-| `ONEMAP_EMAIL` | `api/onemap-route.ts` | Register at `onemap.gov.sg/apidocs/register` |
-| `ONEMAP_PASSWORD` | `api/onemap-route.ts` | Bearer token cached in-memory ~3 days |
+| `ONEMAP_EMAIL` | `api/onemap-route.ts`, `api/onemap-search.ts` | Register at `onemap.gov.sg/apidocs/register` |
+| `ONEMAP_PASSWORD` | `api/onemap-route.ts`, `api/onemap-search.ts` | Bearer token cached in-memory ~3 days |
 | `GOOGLE_PLACES_API_KEY` | `api/google-places-*.ts` | Enable Places API (New) in Google Cloud |
 | `VITE_SUPABASE_URL` | `src/lib/api/dbCarparks.ts`, `analytics.ts` | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | `src/lib/api/dbCarparks.ts`, `analytics.ts` | Anon key (safe to ship to client; RLS enforces access) |

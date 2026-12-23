@@ -1,10 +1,7 @@
-// Vercel Edge function — OneMap walking-route proxy.
+// Vercel function — OneMap walking-route proxy.
 //
 // OneMap's routing endpoint now requires an Authorization: Bearer <token>
-// header. The token is obtained by POSTing email+password to their auth
-// endpoint and lasts ~3 days. We hold the email+password as server-side env
-// vars and cache the resulting token in this module's scope so warm
-// instances re-use it; a cold start re-auths once.
+// header, minted from our server-side login (_onemap/token.ts).
 //
 // Env vars (set in Vercel → Settings → Environment Variables):
 //   ONEMAP_EMAIL     required
@@ -22,15 +19,14 @@
 // The frontend treats any non-200 as "fall back to haversine" rather than
 // surfacing a hard error — walking-route is a polish layer.
 
-export const config = { runtime: 'edge' };
+import { forgetOneMapToken, getOneMapToken } from './_onemap/token.js';
 
-const AUTH_URL = 'https://www.onemap.gov.sg/api/auth/post/getToken';
+// Node, not Edge: see _onemap/token.ts.
+export const config = { runtime: 'nodejs', regions: ['sin1'] };
+
 const ROUTE_URL = 'https://www.onemap.gov.sg/api/public/routingsvc/route';
 
-type TokenCache = { token: string; expiresAt: number };
-let cachedToken: TokenCache | null = null;
-
-export default async function handler(req: Request): Promise<Response> {
+export async function GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const start = url.searchParams.get('start');
   const end = url.searchParams.get('end');
@@ -68,7 +64,7 @@ export default async function handler(req: Request): Promise<Response> {
     });
     if (res.status === 401 || res.status === 403) {
       // Token went stale — drop it so the next call re-auths.
-      cachedToken = null;
+      forgetOneMapToken();
       return json({ ok: false, error: `OneMap returned ${res.status}` }, 502);
     }
     if (!res.ok) {
@@ -108,35 +104,6 @@ export default async function handler(req: Request): Promise<Response> {
       502,
     );
   }
-}
-
-async function getOneMapToken(email: string, password: string): Promise<string> {
-  // Refresh ~5 minutes before actual expiry to avoid mid-request invalidation.
-  if (cachedToken && Date.now() < cachedToken.expiresAt - 5 * 60 * 1000) {
-    return cachedToken.token;
-  }
-  const res = await fetch(AUTH_URL, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(`auth ${res.status}: ${body.slice(0, 200)}`);
-  }
-  const body = (await res.json()) as {
-    access_token?: string;
-    expiry_timestamp?: string | number;
-  };
-  if (!body.access_token) throw new Error('auth response missing access_token');
-  const expiryMs = Number(body.expiry_timestamp) * 1000;
-  cachedToken = {
-    token: body.access_token,
-    expiresAt: Number.isFinite(expiryMs) && expiryMs > Date.now()
-      ? expiryMs
-      : Date.now() + 60 * 60 * 1000, // safety: 1 hour
-  };
-  return cachedToken.token;
 }
 
 function isLatLng(s: string): boolean {

@@ -15,14 +15,15 @@ Singapore parking finder — ranks nearby HDB / URA / LTA carparks by distance, 
 | Name | Where set | Notes |
 |---|---|---|
 | `LTA_ACCOUNT_KEY` | Vercel → Settings → Environment Variables | From [datamall.lta.gov.sg](https://datamall.lta.gov.sg). Used server-side only by `api/lta-availability` for URA + LTA carparks. |
-| `ONEMAP_EMAIL` | Vercel → Settings → Environment Variables | Register at [onemap.gov.sg/apidocs/register](https://www.onemap.gov.sg/apidocs/register). Used by `api/onemap-route` for real walking routes. |
+| `ONEMAP_EMAIL` | Vercel → Settings → Environment Variables | Register at [onemap.gov.sg/apidocs/register](https://www.onemap.gov.sg/apidocs/register). Used by `api/onemap-route` for walking routes and `api/onemap-search` for the fallback address search. |
 | `ONEMAP_PASSWORD` | Vercel → Settings → Environment Variables | Paired with `ONEMAP_EMAIL`. Bearer token is cached in-memory for ~3 days. |
 | `GOOGLE_PLACES_API_KEY` | Vercel → Settings → Environment Variables | Google Cloud → Maps Platform → enable **Places API (New)**. Used server-side by `api/google-places-autocomplete` and `api/google-places-details`. |
 
 Local dev works without any of them — every feature degrades gracefully.
 Without LTA: HDB-only results. Without OneMap: straight-line walk
-distance (haversine) on the detail screen. Without Google Places: the search
-box loses typeahead but still resolves raw submits via OneMap's geocoder.
+distance (haversine) on the detail screen, and no fallback address search. Without Google Places: the search
+box loses typeahead but still resolves raw submits via OneMap's geocoder
+(which needs the OneMap login above).
 
 ## Run
 

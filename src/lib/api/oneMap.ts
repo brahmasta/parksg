@@ -1,10 +1,7 @@
-// OneMap geocoder.
-//
-// The /common/elastic/search endpoint currently returns full results without
-// authentication, though responses include a deprecation warning about
-// auth tokens. If OneMap starts enforcing auth in the future, swap this for
-// a Vercel serverless function that mints a token from email+password creds
-// stored as project env vars (OneMap auth is free).
+// OneMap geocoder, through our own proxy (api/onemap-search.ts): OneMap's
+// search API needs an access token, which has to stay on the server.
+
+import { apiUrl } from '../apiBase';
 
 export type GeocodedPlace = {
   label: string;
@@ -13,8 +10,6 @@ export type GeocodedPlace = {
   lat: number;
   lng: number;
 };
-
-const BASE = 'https://www.onemap.gov.sg/api/common/elastic/search';
 
 type RawResult = {
   SEARCHVAL: string;
@@ -26,15 +21,10 @@ type RawResult = {
 };
 
 export async function geocode(query: string): Promise<GeocodedPlace | null> {
-  const url = new URL(BASE);
-  url.searchParams.set('searchVal', query.trim());
-  url.searchParams.set('returnGeom', 'Y');
-  url.searchParams.set('getAddrDetails', 'Y');
-  url.searchParams.set('pageNum', '1');
-
-  const res = await fetch(url.toString());
+  const res = await fetch(apiUrl(`/api/onemap-search?q=${encodeURIComponent(query.trim())}`));
   if (!res.ok) throw new Error(`OneMap search failed: ${res.status}`);
-  const body = (await res.json()) as { results?: RawResult[] };
+  const body = (await res.json()) as { ok: boolean; results?: RawResult[]; error?: string };
+  if (!body.ok) throw new Error(body.error ?? 'OneMap search returned ok=false');
   const first = body.results?.[0];
   if (!first) return null;
 
