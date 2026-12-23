@@ -15,19 +15,26 @@ import { NavigateModal } from '../components/NavigateModal';
 import { NavigateSheet } from '../components/NavigateSheet';
 
 /**
+ * Funnel step 5, and the last thing before the user leaves for an external maps
+ * app: flushed immediately, because the page unload would cut a debounce short.
+ * Every control that opens directions must call this, including plain links.
+ * `from` tells the funnel where the tap came from (detail page or result card).
+ */
+export function trackNavigation(cp: Carpark, provider: MapsProvider, from: 'detail' | 'card'): void {
+  trackEvent('navigate_clicked', { provider, carpark: cp.id, source: cp.source, from }, { immediate: true });
+}
+
+/**
  * Open driving directions to a carpark's entrance in a maps app, and remember
  * the app for next time. openExternal hands the link to the OS on native and
  * uses an anchor click on the web, which is never blocked as a popup.
- * `from` tells the funnel where the tap came from (detail page or result card).
  */
 export function openDirections(cp: Carpark, provider: MapsProvider, from: 'detail' | 'card'): void {
   const [lat, lng] = cp.coords.entrance;
   hapticTap();
   openExternal(mapsDirectionsUrl(provider, lat, lng));
   setLastProvider(provider);
-  // Funnel step 5, and the last thing before the user leaves for an external
-  // maps app — flush immediately; the page unload would cut a debounce short.
-  trackEvent('navigate_clicked', { provider, carpark: cp.id, source: cp.source, from }, { immediate: true });
+  trackNavigation(cp, provider, from);
 }
 
 /**

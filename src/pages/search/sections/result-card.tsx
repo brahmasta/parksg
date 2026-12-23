@@ -2,6 +2,7 @@ import * as React from "react";
 import { Footprints, ChevronDown, Ruler, Bike, Truck, Navigation, Zap, Bookmark, Share2 } from "lucide-react";
 import { CheckinCard } from "@/components/CheckinCard";
 import { CHECKINS_ENABLED } from "@/lib/api/checkins";
+import { trackNavigation } from "@/hooks/useCarparkNavigation";
 import { formatCost, formatDistance, googleRateHint } from "@/lib/availability";
 import { MAPS_PROVIDER_LABELS, mapsDirectionsUrl, type MapsProvider } from "@/lib/maps";
 import { synthesizeCap, synthesizeRate, synthesizeWindow } from "@/lib/rateDisplay";
@@ -98,7 +99,7 @@ export function ResultCard({
         onClick={onToggle}
         onFocus={() => onHover?.(r.id)}
         onBlur={() => onHover?.(null)}
-        data-track="result_card"
+        data-track={expanded ? "result_card_close" : "result_card_open"}
         className="flex w-full cursor-pointer items-start gap-4 rounded-[1.25rem] p-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ploy-accent-secondary sm:p-5"
       >
         <span className="min-w-0 flex-1">
@@ -204,7 +205,8 @@ export function ResultCard({
                   href={mapsDirectionsUrl(provider, r.lat, r.lng)}
                   target="_blank"
                   rel="noopener"
-                  data-track={`navigate_${provider}`}
+                  onClick={() => trackNavigation(cp, provider, "card")}
+                  data-track="card_navigate"
                   className="flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-button bg-ploy-background-inverse px-2 text-[0.8125rem] font-semibold text-ploy-text-inverse transition-colors hover:bg-ploy-neutral-inverse-s3 focus-visible:bg-ploy-neutral-inverse-s3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ploy-accent-secondary"
                 >
                   <Navigation className="size-3.5 text-ploy-accent-primary max-[420px]:hidden" aria-hidden="true" />
