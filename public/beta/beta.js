@@ -229,7 +229,7 @@ function suggest() {
 // with OneMap, the government address finder, as the fallback if Google does not answer.
 const titleCase = t => t.toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\bHdb\b/g, 'HDB').replace(/\bMrt\b/g, 'MRT');
 async function findOneMap(term) {
-  const res = await fetch('https://www.onemap.gov.sg/api/common/elastic/search?returnGeom=Y&getAddrDetails=Y&pageNum=1&searchVal=' + encodeURIComponent(term));
+  const res = await fetch(SITE + '/api/onemap-search?q=' + encodeURIComponent(term));
   if (!res.ok) throw new Error(res.status);
   const seen = new Set(), places = [];
   for (const r of (await res.json()).results || []) {

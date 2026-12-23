@@ -18,6 +18,7 @@ import { evSnapshotAgeMinutes, fetchEvAvailability } from '../lib/api/ltaEv';
 import { attachEvData } from '../lib/ev';
 import { applyUraRates, currentDayType } from '../lib/uraJoin';
 import { buildLiveLotsIndex, buildUraRatesIndex, dbRowToCarpark } from '../lib/carparkMapping';
+import { extractSgPostal, lookUpPlace } from '../lib/placeLookup';
 import { retryOnce, type SearchFailure } from '../lib/searchFailure';
 
 const REFRESH_MS = 60_000;
@@ -77,22 +78,6 @@ const LOADING: SearchResult = {
  * very first render — so the app boots straight into the results screen with no
  * home-screen flash before an effect redirects.
  */
-/** A typed place name to coordinates: the place search the search box uses,
- *  then OneMap's address search if that finds nothing or fails. */
-async function lookUpPlace(query: string): Promise<GeocodedPlace | null> {
-  const place = await resolveText(query).catch(() => null);
-  if (place) {
-    return {
-      label: place.label,
-      address: place.address,
-      postal: extractSgPostal(place.address) ?? '',
-      lat: place.lat,
-      lng: place.lng,
-    };
-  }
-  return geocode(query);
-}
-
 export function useCarparks(initialTrigger: Trigger | null = null) {
   const [trigger, setTrigger] = useState<Trigger | null>(initialTrigger);
   const [radiusM, setRadiusM] = useState<number>(SEARCH_RADIUS_M);
@@ -226,7 +211,7 @@ export function useCarparks(initialTrigger: Trigger | null = null) {
                 lng: t.lng,
               }
             : // One dropped request should not dead-end the search.
-              await retryOnce(() => lookUpPlace(t.query)).catch(() => {
+              await retryOnce(() => lookUpPlace(t.query, { places: resolveText, addresses: geocode })).catch(() => {
                 geocodeFailed = true;
                 return null;
               });
@@ -489,12 +474,6 @@ export function useCarparks(initialTrigger: Trigger | null = null) {
 // ──────────────────────────────────────────────────────────────────────
 // Misc
 // ──────────────────────────────────────────────────────────────────────
-
-function extractSgPostal(address: string | undefined): string | null {
-  if (!address) return null;
-  const m = /\b(\d{6})\b/.exec(address);
-  return m ? m[1] : null;
-}
 
 async function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   return await Promise.race([
