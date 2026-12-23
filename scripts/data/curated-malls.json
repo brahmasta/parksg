@@ -2594,8 +2594,9 @@
     "ratesOnly": true,
     "operator": "CapitaLand",
     "provenance": {
-      "url": "https://www.motorist.sg/parking/the-atrium-orchard-parking-rates",
-      "verified": "2026-05"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site TAO), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
@@ -2614,9 +2615,17 @@
       },
       {
         "dayType": "SAT",
+        "start": "00:00",
+        "end": "03:00",
+        "perBlockCents": 55,
+        "blockMinutes": 15
+      },
+      {
+        "dayType": "SAT",
         "start": "03:00",
         "end": "18:00",
         "firstHourCents": 325,
+        "firstBlockMinutes": 120,
         "perBlockCents": 55,
         "blockMinutes": 15
       },
@@ -2628,9 +2637,17 @@
       },
       {
         "dayType": "SUN_PH",
+        "start": "00:00",
+        "end": "03:00",
+        "perBlockCents": 55,
+        "blockMinutes": 15
+      },
+      {
+        "dayType": "SUN_PH",
         "start": "03:00",
         "end": "18:00",
         "firstHourCents": 325,
+        "firstBlockMinutes": 120,
         "perBlockCents": 55,
         "blockMinutes": 15
       },
@@ -3825,40 +3842,40 @@
     "lng": 103.847523,
     "operator": "CapitaLand",
     "provenance": {
-      "url": "https://www.motorist.sg/parking/capital-tower-parking-rates",
-      "verified": "2026-09",
-      "note": "Motorist + carnina.app agree (both undated). Live lots via CapitaLand JustPark (site CT)."
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site CT), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "07:00",
         "end": "18:00",
-        "perBlockCents": 280,
+        "perBlockCents": 290,
         "blockMinutes": 30
       },
       {
         "dayType": "WEEKDAY",
         "start": "18:00",
         "end": "07:00",
-        "perEntryCents": 370
+        "perEntryCents": 380
       },
       {
         "dayType": "SAT",
         "start": "07:00",
         "end": "13:00",
-        "perBlockCents": 280,
+        "perBlockCents": 290,
         "blockMinutes": 30
       },
       {
         "dayType": "SAT",
         "start": "13:00",
         "end": "07:00",
-        "perEntryCents": 370
+        "perEntryCents": 380
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 370
+        "perEntryCents": 380
       }
     ]
   },
@@ -15081,33 +15098,64 @@
     "lat": 1.389257,
     "lng": 103.849258,
     "provenance": {
-      "url": "https://www.motorist.sg/parking/techpoint-parking-rates",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site TECP), read 2026-12-23, GST inclusive. Card announces new daytime car rates \"effective from 2027\": $1.80 first hour, $1.00 per half hour."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "firstHourCents": 214,
-        "perBlockCents": 160,
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
-        "graceMinutes": 15,
-        "capCents": 1200
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 20,
+        "capCents": 2000
       },
       {
         "dayType": "SAT",
-        "firstHourCents": 214,
-        "perBlockCents": 160,
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
-        "graceMinutes": 15,
-        "capCents": 1200
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 20,
+        "capCents": 2000
       },
       {
         "dayType": "SUN_PH",
-        "firstHourCents": 214,
-        "perBlockCents": 160,
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
-        "graceMinutes": 15,
-        "capCents": 1200
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 20,
+        "capCents": 2000
       }
     ]
   },
@@ -18925,28 +18973,29 @@
     "lat": 1.330574,
     "lng": 103.8992,
     "provenance": {
-      "url": "https://www.sgcarmart.com/carpark",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site UBIX), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "firstHourCents": 267,
-        "perBlockCents": 160,
+        "firstHourCents": 273,
+        "perBlockCents": 164,
         "blockMinutes": 30,
         "graceMinutes": 10
       },
       {
         "dayType": "SAT",
-        "firstHourCents": 160,
-        "perBlockCents": 107,
+        "firstHourCents": 164,
+        "perBlockCents": 109,
         "blockMinutes": 30,
         "graceMinutes": 10
       },
       {
         "dayType": "SUN_PH",
-        "firstHourCents": 160,
-        "perBlockCents": 107,
+        "firstHourCents": 164,
+        "perBlockCents": 109,
         "blockMinutes": 30,
         "graceMinutes": 10
       }
@@ -24455,31 +24504,36 @@
     "lat": 1.299705,
     "lng": 103.788307,
     "provenance": {
-      "url": "https://www.sgcarmart.com/carpark",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site GALB), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "00:00",
         "end": "18:00",
-        "firstHourCents": 216,
-        "perBlockCents": 162,
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
         "graceMinutes": 20
       },
       {
         "dayType": "WEEKDAY",
         "start": "18:00",
-        "perEntryCents": 108
+        "end": "24:00",
+        "perEntryCents": 109,
+        "graceMinutes": 20
       },
       {
         "dayType": "SAT",
-        "perEntryCents": 108
+        "perEntryCents": 109,
+        "graceMinutes": 20
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 108
+        "perEntryCents": 109,
+        "graceMinutes": 20
       }
     ]
   },
@@ -25664,39 +25718,40 @@
     "lng": 103.850082,
     "operator": "CapitaLand",
     "provenance": {
-      "url": "https://www.sgcarmart.com/carpark",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site CS), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "07:00",
         "end": "18:00",
-        "perBlockCents": 315,
+        "perBlockCents": 320,
         "blockMinutes": 30
       },
       {
         "dayType": "WEEKDAY",
         "start": "18:00",
         "end": "07:00",
-        "perEntryCents": 375
+        "perEntryCents": 380
       },
       {
         "dayType": "SAT",
         "start": "07:00",
         "end": "13:00",
-        "perBlockCents": 315,
+        "perBlockCents": 320,
         "blockMinutes": 30
       },
       {
         "dayType": "SAT",
         "start": "13:00",
         "end": "07:00",
-        "perEntryCents": 375
+        "perEntryCents": 380
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 375
+        "perEntryCents": 380
       }
     ]
   },
@@ -30544,39 +30599,40 @@
     "lng": 103.850052,
     "operator": "CapitaLand Integrated Commercial Trust",
     "provenance": {
-      "url": "https://www.sgcarmart.com/carpark",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site CG), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "07:00",
         "end": "18:00",
-        "perBlockCents": 315,
+        "perBlockCents": 320,
         "blockMinutes": 30
       },
       {
         "dayType": "WEEKDAY",
         "start": "18:00",
         "end": "07:00",
-        "perEntryCents": 375
+        "perEntryCents": 380
       },
       {
         "dayType": "SAT",
         "start": "07:00",
         "end": "13:00",
-        "perBlockCents": 315,
+        "perBlockCents": 320,
         "blockMinutes": 30
       },
       {
         "dayType": "SAT",
         "start": "13:00",
         "end": "07:00",
-        "perEntryCents": 375
+        "perEntryCents": 380
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 375
+        "perEntryCents": 380
       }
     ]
   },
@@ -36196,24 +36252,40 @@
     "lng": 103.746071,
     "operator": "CapitaLand Ascendas REIT (owner)",
     "provenance": {
-      "url": "https://www.motorist.sg/parking/creative-technologies-parking-rates",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site CRE), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "firstHourCents": 214,
-        "perBlockCents": 160,
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
-        "capCents": 2500
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
       },
       {
         "dayType": "SAT",
-        "perEntryCents": 0
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 0
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
       }
     ]
   },
