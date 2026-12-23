@@ -1,4 +1,4 @@
-// Vercel Edge function: OneMap address-search proxy.
+// Vercel function: OneMap address-search proxy.
 //
 // OneMap's search API has required an access token since late November 2026,
 // so the browser can no longer call it directly. This signs in with the same
@@ -17,6 +17,7 @@
 
 import { forgetOneMapToken, getOneMapToken } from './_onemap/token.js';
 
+// Node, not Edge: see _onemap/token.ts.
 export const config = { runtime: 'nodejs', regions: ['sin1'] };
 
 const SEARCH_URL = 'https://www.onemap.gov.sg/api/common/elastic/search';

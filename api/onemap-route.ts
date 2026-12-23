@@ -1,4 +1,4 @@
-// Vercel Edge function — OneMap walking-route proxy.
+// Vercel function — OneMap walking-route proxy.
 //
 // OneMap's routing endpoint now requires an Authorization: Bearer <token>
 // header, minted from our server-side login (_onemap/token.ts).
@@ -19,14 +19,14 @@
 // The frontend treats any non-200 as "fall back to haversine" rather than
 // surfacing a hard error — walking-route is a polish layer.
 
-import { forgetOneMapToken, getOneMapToken } from './_onemap/token';
+import { forgetOneMapToken, getOneMapToken } from './_onemap/token.js';
 
-// Pinned to Singapore: see _onemap/token.ts.
-export const config = { runtime: 'edge', regions: ['sin1'] };
+// Node, not Edge: see _onemap/token.ts.
+export const config = { runtime: 'nodejs', regions: ['sin1'] };
 
 const ROUTE_URL = 'https://www.onemap.gov.sg/api/public/routingsvc/route';
 
-export default async function handler(req: Request): Promise<Response> {
+export async function GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
   const start = url.searchParams.get('start');
   const end = url.searchParams.get('end');

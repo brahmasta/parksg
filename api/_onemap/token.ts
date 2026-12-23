@@ -6,8 +6,9 @@
  * about 3 days. It is cached in module scope: warm instances reuse it, a cold
  * start signs in once.
  *
- * Callers are pinned to Vercel's Singapore region. OneMap answered a sign-in
- * from a US region with a 403 page (seen 2026-12-23).
+ * Callers must run on the Node runtime. OneMap's firewall answers sign-ins
+ * from Vercel's Edge runtime with a 403 page, from any region, and accepts
+ * the same request from Node (checked 2026-12-23).
  */
 const AUTH_URL = 'https://www.onemap.gov.sg/api/auth/post/getToken';
 
