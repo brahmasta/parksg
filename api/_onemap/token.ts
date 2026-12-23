@@ -36,7 +36,9 @@ export async function getOneMapToken(
   });
   if (!res.ok) {
     const body = await res.text().catch(() => '');
-    throw new Error(`auth ${res.status}: ${body.slice(0, 200)}`);
+    // A block page is HTML: keep its words, which say why, not its markup.
+    const text = body.replace(/<(style|script)[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    throw new Error(`auth ${res.status}: ${text.slice(0, 400)}`);
   }
   const body = (await res.json()) as {
     access_token?: string;
