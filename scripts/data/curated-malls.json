@@ -1580,77 +1580,34 @@
     ]
   },
   {
-    "id": "LTA:19",
-    "name": "HarbourFront Centre",
-    "ratesOnly": true,
-    "operator": "Mapletree",
+    "name": "Singapore Cruise Centre (HarbourFront)",
+    "address": "5 HarbourFront Avenue",
+    "lat": 1.264351,
+    "lng": 103.819128,
+    "operator": "Singapore Cruise Centre",
     "provenance": {
-      "url": "https://www.motorist.sg/parking/harbourfront-centre-singapore-cruise-center-parking-rates",
-      "verified": "2026-05"
+      "url": "https://singaporecruise.com.sg/parking/",
+      "verified": "2026-12",
+      "note": "Opened July 2026 when HarbourFront Centre (LTA:19) closed for redevelopment. Location is the Google Maps point for 5 HarbourFront Avenue."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "start": "07:00",
-        "end": "18:00",
-        "firstHourCents": 160,
-        "perBlockCents": 80,
-        "blockMinutes": 30
-      },
-      {
-        "dayType": "WEEKDAY",
-        "start": "18:00",
-        "end": "04:00",
-        "perEntryCents": 320
-      },
-      {
-        "dayType": "WEEKDAY",
-        "start": "04:00",
-        "end": "07:00",
-        "perBlockCents": 250,
-        "blockMinutes": 60
+        "perBlockCents": 280,
+        "blockMinutes": 60,
+        "graceMinutes": 15
       },
       {
         "dayType": "SAT",
-        "start": "07:00",
-        "end": "18:00",
-        "firstHourCents": 180,
-        "perBlockCents": 80,
-        "blockMinutes": 30
-      },
-      {
-        "dayType": "SAT",
-        "start": "18:00",
-        "end": "04:00",
-        "perEntryCents": 350
-      },
-      {
-        "dayType": "SAT",
-        "start": "04:00",
-        "end": "07:00",
-        "perBlockCents": 250,
-        "blockMinutes": 60
+        "perBlockCents": 280,
+        "blockMinutes": 60,
+        "graceMinutes": 15
       },
       {
         "dayType": "SUN_PH",
-        "start": "07:00",
-        "end": "18:00",
-        "firstHourCents": 180,
-        "perBlockCents": 80,
-        "blockMinutes": 30
-      },
-      {
-        "dayType": "SUN_PH",
-        "start": "18:00",
-        "end": "04:00",
-        "perEntryCents": 350
-      },
-      {
-        "dayType": "SUN_PH",
-        "start": "04:00",
-        "end": "07:00",
-        "perBlockCents": 250,
-        "blockMinutes": 60
+        "perBlockCents": 280,
+        "blockMinutes": 60,
+        "graceMinutes": 15
       }
     ]
   },
@@ -35331,66 +35288,48 @@
     "lat": 1.270107,
     "lng": 103.795937,
     "provenance": {
-      "url": "https://www.motorist.sg/parking/pasir-panjang-ferry-terminal-parking-rates",
-      "verified": "2026-09"
+      "url": "https://singaporecruise.com.sg/parking/",
+      "verified": "2026-12"
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "06:00",
         "end": "17:00",
-        "firstHourCents": 107,
-        "perBlockCents": 107,
+        "perBlockCents": 180,
         "blockMinutes": 60
       },
       {
         "dayType": "WEEKDAY",
         "start": "17:00",
-        "perEntryCents": 214
-      },
-      {
-        "dayType": "WEEKDAY",
-        "start": "00:00",
         "end": "06:00",
-        "perEntryCents": 214
+        "perEntryCents": 362
       },
       {
         "dayType": "SAT",
         "start": "06:00",
         "end": "17:00",
-        "firstHourCents": 107,
-        "perBlockCents": 107,
+        "perBlockCents": 180,
         "blockMinutes": 60
       },
       {
         "dayType": "SAT",
         "start": "17:00",
-        "perEntryCents": 214
-      },
-      {
-        "dayType": "SAT",
-        "start": "00:00",
         "end": "06:00",
-        "perEntryCents": 214
+        "perEntryCents": 362
       },
       {
         "dayType": "SUN_PH",
         "start": "06:00",
         "end": "17:00",
-        "firstHourCents": 107,
-        "perBlockCents": 107,
+        "perBlockCents": 180,
         "blockMinutes": 60
       },
       {
         "dayType": "SUN_PH",
         "start": "17:00",
-        "perEntryCents": 214
-      },
-      {
-        "dayType": "SUN_PH",
-        "start": "00:00",
         "end": "06:00",
-        "perEntryCents": 214
+        "perEntryCents": 362
       }
     ]
   },
@@ -35400,27 +35339,30 @@
     "lat": 1.313985,
     "lng": 103.988594,
     "provenance": {
-      "url": "https://www.sgcarmart.com/",
-      "verified": "2026-09"
+      "url": "https://singaporecruise.com.sg/parking/",
+      "verified": "2026-12"
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "perBlockCents": 152,
+        "perBlockCents": 180,
         "blockMinutes": 60,
-        "capCents": 2851
+        "capCents": 3376,
+        "graceMinutes": 15
       },
       {
         "dayType": "SAT",
-        "perBlockCents": 152,
+        "perBlockCents": 180,
         "blockMinutes": 60,
-        "capCents": 2851
+        "capCents": 3376,
+        "graceMinutes": 15
       },
       {
         "dayType": "SUN_PH",
-        "perBlockCents": 152,
+        "perBlockCents": 180,
         "blockMinutes": 60,
-        "capCents": 2851
+        "capCents": 3376,
+        "graceMinutes": 15
       }
     ]
   },
