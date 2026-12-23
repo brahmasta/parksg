@@ -1580,77 +1580,34 @@
     ]
   },
   {
-    "id": "LTA:19",
-    "name": "HarbourFront Centre",
-    "ratesOnly": true,
-    "operator": "Mapletree",
+    "name": "Singapore Cruise Centre (HarbourFront)",
+    "address": "5 HarbourFront Avenue",
+    "lat": 1.264351,
+    "lng": 103.819128,
+    "operator": "Singapore Cruise Centre",
     "provenance": {
-      "url": "https://www.motorist.sg/parking/harbourfront-centre-singapore-cruise-center-parking-rates",
-      "verified": "2026-05"
+      "url": "https://singaporecruise.com.sg/parking/",
+      "verified": "2026-12",
+      "note": "Opened July 2026 when HarbourFront Centre (LTA:19) closed for redevelopment. Location is the Google Maps point for 5 HarbourFront Avenue."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "start": "07:00",
-        "end": "18:00",
-        "firstHourCents": 160,
-        "perBlockCents": 80,
-        "blockMinutes": 30
-      },
-      {
-        "dayType": "WEEKDAY",
-        "start": "18:00",
-        "end": "04:00",
-        "perEntryCents": 320
-      },
-      {
-        "dayType": "WEEKDAY",
-        "start": "04:00",
-        "end": "07:00",
-        "perBlockCents": 250,
-        "blockMinutes": 60
+        "perBlockCents": 280,
+        "blockMinutes": 60,
+        "graceMinutes": 15
       },
       {
         "dayType": "SAT",
-        "start": "07:00",
-        "end": "18:00",
-        "firstHourCents": 180,
-        "perBlockCents": 80,
-        "blockMinutes": 30
-      },
-      {
-        "dayType": "SAT",
-        "start": "18:00",
-        "end": "04:00",
-        "perEntryCents": 350
-      },
-      {
-        "dayType": "SAT",
-        "start": "04:00",
-        "end": "07:00",
-        "perBlockCents": 250,
-        "blockMinutes": 60
+        "perBlockCents": 280,
+        "blockMinutes": 60,
+        "graceMinutes": 15
       },
       {
         "dayType": "SUN_PH",
-        "start": "07:00",
-        "end": "18:00",
-        "firstHourCents": 180,
-        "perBlockCents": 80,
-        "blockMinutes": 30
-      },
-      {
-        "dayType": "SUN_PH",
-        "start": "18:00",
-        "end": "04:00",
-        "perEntryCents": 350
-      },
-      {
-        "dayType": "SUN_PH",
-        "start": "04:00",
-        "end": "07:00",
-        "perBlockCents": 250,
-        "blockMinutes": 60
+        "perBlockCents": 280,
+        "blockMinutes": 60,
+        "graceMinutes": 15
       }
     ]
   },
@@ -2594,8 +2551,9 @@
     "ratesOnly": true,
     "operator": "CapitaLand",
     "provenance": {
-      "url": "https://www.motorist.sg/parking/the-atrium-orchard-parking-rates",
-      "verified": "2026-05"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site TAO), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
@@ -2614,9 +2572,17 @@
       },
       {
         "dayType": "SAT",
+        "start": "00:00",
+        "end": "03:00",
+        "perBlockCents": 55,
+        "blockMinutes": 15
+      },
+      {
+        "dayType": "SAT",
         "start": "03:00",
         "end": "18:00",
         "firstHourCents": 325,
+        "firstBlockMinutes": 120,
         "perBlockCents": 55,
         "blockMinutes": 15
       },
@@ -2628,9 +2594,17 @@
       },
       {
         "dayType": "SUN_PH",
+        "start": "00:00",
+        "end": "03:00",
+        "perBlockCents": 55,
+        "blockMinutes": 15
+      },
+      {
+        "dayType": "SUN_PH",
         "start": "03:00",
         "end": "18:00",
         "firstHourCents": 325,
+        "firstBlockMinutes": 120,
         "perBlockCents": 55,
         "blockMinutes": 15
       },
@@ -3825,40 +3799,40 @@
     "lng": 103.847523,
     "operator": "CapitaLand",
     "provenance": {
-      "url": "https://www.motorist.sg/parking/capital-tower-parking-rates",
-      "verified": "2026-09",
-      "note": "Motorist + carnina.app agree (both undated). Live lots via CapitaLand JustPark (site CT)."
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site CT), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "07:00",
         "end": "18:00",
-        "perBlockCents": 280,
+        "perBlockCents": 290,
         "blockMinutes": 30
       },
       {
         "dayType": "WEEKDAY",
         "start": "18:00",
         "end": "07:00",
-        "perEntryCents": 370
+        "perEntryCents": 380
       },
       {
         "dayType": "SAT",
         "start": "07:00",
         "end": "13:00",
-        "perBlockCents": 280,
+        "perBlockCents": 290,
         "blockMinutes": 30
       },
       {
         "dayType": "SAT",
         "start": "13:00",
         "end": "07:00",
-        "perEntryCents": 370
+        "perEntryCents": 380
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 370
+        "perEntryCents": 380
       }
     ]
   },
@@ -15081,33 +15055,64 @@
     "lat": 1.389257,
     "lng": 103.849258,
     "provenance": {
-      "url": "https://www.motorist.sg/parking/techpoint-parking-rates",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site TECP), read 2026-12-23, GST inclusive. Card announces new daytime car rates \"effective from 2027\": $1.80 first hour, $1.00 per half hour."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "firstHourCents": 214,
-        "perBlockCents": 160,
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
-        "graceMinutes": 15,
-        "capCents": 1200
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 20,
+        "capCents": 2000
       },
       {
         "dayType": "SAT",
-        "firstHourCents": 214,
-        "perBlockCents": 160,
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
-        "graceMinutes": 15,
-        "capCents": 1200
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 20,
+        "capCents": 2000
       },
       {
         "dayType": "SUN_PH",
-        "firstHourCents": 214,
-        "perBlockCents": 160,
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
-        "graceMinutes": 15,
-        "capCents": 1200
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 20,
+        "capCents": 2000
       }
     ]
   },
@@ -18925,28 +18930,29 @@
     "lat": 1.330574,
     "lng": 103.8992,
     "provenance": {
-      "url": "https://www.sgcarmart.com/carpark",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site UBIX), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "firstHourCents": 267,
-        "perBlockCents": 160,
+        "firstHourCents": 273,
+        "perBlockCents": 164,
         "blockMinutes": 30,
         "graceMinutes": 10
       },
       {
         "dayType": "SAT",
-        "firstHourCents": 160,
-        "perBlockCents": 107,
+        "firstHourCents": 164,
+        "perBlockCents": 109,
         "blockMinutes": 30,
         "graceMinutes": 10
       },
       {
         "dayType": "SUN_PH",
-        "firstHourCents": 160,
-        "perBlockCents": 107,
+        "firstHourCents": 164,
+        "perBlockCents": 109,
         "blockMinutes": 30,
         "graceMinutes": 10
       }
@@ -24455,31 +24461,36 @@
     "lat": 1.299705,
     "lng": 103.788307,
     "provenance": {
-      "url": "https://www.sgcarmart.com/carpark",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site GALB), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "00:00",
         "end": "18:00",
-        "firstHourCents": 216,
-        "perBlockCents": 162,
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
         "graceMinutes": 20
       },
       {
         "dayType": "WEEKDAY",
         "start": "18:00",
-        "perEntryCents": 108
+        "end": "24:00",
+        "perEntryCents": 109,
+        "graceMinutes": 20
       },
       {
         "dayType": "SAT",
-        "perEntryCents": 108
+        "perEntryCents": 109,
+        "graceMinutes": 20
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 108
+        "perEntryCents": 109,
+        "graceMinutes": 20
       }
     ]
   },
@@ -25664,39 +25675,40 @@
     "lng": 103.850082,
     "operator": "CapitaLand",
     "provenance": {
-      "url": "https://www.sgcarmart.com/carpark",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site CS), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "07:00",
         "end": "18:00",
-        "perBlockCents": 315,
+        "perBlockCents": 320,
         "blockMinutes": 30
       },
       {
         "dayType": "WEEKDAY",
         "start": "18:00",
         "end": "07:00",
-        "perEntryCents": 375
+        "perEntryCents": 380
       },
       {
         "dayType": "SAT",
         "start": "07:00",
         "end": "13:00",
-        "perBlockCents": 315,
+        "perBlockCents": 320,
         "blockMinutes": 30
       },
       {
         "dayType": "SAT",
         "start": "13:00",
         "end": "07:00",
-        "perEntryCents": 375
+        "perEntryCents": 380
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 375
+        "perEntryCents": 380
       }
     ]
   },
@@ -30544,39 +30556,40 @@
     "lng": 103.850052,
     "operator": "CapitaLand Integrated Commercial Trust",
     "provenance": {
-      "url": "https://www.sgcarmart.com/carpark",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site CG), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "07:00",
         "end": "18:00",
-        "perBlockCents": 315,
+        "perBlockCents": 320,
         "blockMinutes": 30
       },
       {
         "dayType": "WEEKDAY",
         "start": "18:00",
         "end": "07:00",
-        "perEntryCents": 375
+        "perEntryCents": 380
       },
       {
         "dayType": "SAT",
         "start": "07:00",
         "end": "13:00",
-        "perBlockCents": 315,
+        "perBlockCents": 320,
         "blockMinutes": 30
       },
       {
         "dayType": "SAT",
         "start": "13:00",
         "end": "07:00",
-        "perEntryCents": 375
+        "perEntryCents": 380
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 375
+        "perEntryCents": 380
       }
     ]
   },
@@ -35275,66 +35288,48 @@
     "lat": 1.270107,
     "lng": 103.795937,
     "provenance": {
-      "url": "https://www.motorist.sg/parking/pasir-panjang-ferry-terminal-parking-rates",
-      "verified": "2026-09"
+      "url": "https://singaporecruise.com.sg/parking/",
+      "verified": "2026-12"
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
         "start": "06:00",
         "end": "17:00",
-        "firstHourCents": 107,
-        "perBlockCents": 107,
+        "perBlockCents": 180,
         "blockMinutes": 60
       },
       {
         "dayType": "WEEKDAY",
         "start": "17:00",
-        "perEntryCents": 214
-      },
-      {
-        "dayType": "WEEKDAY",
-        "start": "00:00",
         "end": "06:00",
-        "perEntryCents": 214
+        "perEntryCents": 362
       },
       {
         "dayType": "SAT",
         "start": "06:00",
         "end": "17:00",
-        "firstHourCents": 107,
-        "perBlockCents": 107,
+        "perBlockCents": 180,
         "blockMinutes": 60
       },
       {
         "dayType": "SAT",
         "start": "17:00",
-        "perEntryCents": 214
-      },
-      {
-        "dayType": "SAT",
-        "start": "00:00",
         "end": "06:00",
-        "perEntryCents": 214
+        "perEntryCents": 362
       },
       {
         "dayType": "SUN_PH",
         "start": "06:00",
         "end": "17:00",
-        "firstHourCents": 107,
-        "perBlockCents": 107,
+        "perBlockCents": 180,
         "blockMinutes": 60
       },
       {
         "dayType": "SUN_PH",
         "start": "17:00",
-        "perEntryCents": 214
-      },
-      {
-        "dayType": "SUN_PH",
-        "start": "00:00",
         "end": "06:00",
-        "perEntryCents": 214
+        "perEntryCents": 362
       }
     ]
   },
@@ -35344,27 +35339,30 @@
     "lat": 1.313985,
     "lng": 103.988594,
     "provenance": {
-      "url": "https://www.sgcarmart.com/",
-      "verified": "2026-09"
+      "url": "https://singaporecruise.com.sg/parking/",
+      "verified": "2026-12"
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "perBlockCents": 152,
+        "perBlockCents": 180,
         "blockMinutes": 60,
-        "capCents": 2851
+        "capCents": 3376,
+        "graceMinutes": 15
       },
       {
         "dayType": "SAT",
-        "perBlockCents": 152,
+        "perBlockCents": 180,
         "blockMinutes": 60,
-        "capCents": 2851
+        "capCents": 3376,
+        "graceMinutes": 15
       },
       {
         "dayType": "SUN_PH",
-        "perBlockCents": 152,
+        "perBlockCents": 180,
         "blockMinutes": 60,
-        "capCents": 2851
+        "capCents": 3376,
+        "graceMinutes": 15
       }
     ]
   },
@@ -36196,24 +36194,40 @@
     "lng": 103.746071,
     "operator": "CapitaLand Ascendas REIT (owner)",
     "provenance": {
-      "url": "https://www.motorist.sg/parking/creative-technologies-parking-rates",
-      "verified": "2026-09"
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Hourly Parking Rate, site CRE), read 2026-12-23, GST inclusive."
     },
     "rates": [
       {
         "dayType": "WEEKDAY",
-        "firstHourCents": 214,
-        "perBlockCents": 160,
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
         "blockMinutes": 30,
-        "capCents": 2500
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
       },
       {
         "dayType": "SAT",
-        "perEntryCents": 0
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
       },
       {
         "dayType": "SUN_PH",
-        "perEntryCents": 0
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
       }
     ]
   },
@@ -38752,6 +38766,2717 @@
         "perBlockCents": 65,
         "blockMinutes": 15,
         "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_21_collyer_quay",
+    "name": "21 Collyer Quay",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-10",
+      "note": "Operator rate card (JustPark > Commercial > 21 Collyer Quay > Hourly Parking Rate), read 2026-10-10, GST inclusive. ParkingGoWhere's May 2026 card ($2.60/30 min, $3.30/entry) is out of date. Motorcycle $5.45/entry all days, not ingested (car-only file)."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "18:00",
+        "perBlockCents": 320,
+        "blockMinutes": 30
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "07:00",
+        "perEntryCents": 420
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "13:00",
+        "perBlockCents": 320,
+        "blockMinutes": 30
+      },
+      {
+        "dayType": "SAT",
+        "start": "13:00",
+        "end": "07:00",
+        "perEntryCents": 420
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 420
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_asia_square_tower_2",
+    "name": "Asia Square Tower 2",
+    "ratesOnly": true,
+    "operator": "Asia Square Management Office",
+    "provenance": {
+      "url": "https://www.parking-go-where.com/carpark/asia-square-tower-2",
+      "verified": "2026-05",
+      "note": "No official online rate card; the operator only answers by email or phone (concierge@asia-square.com). ParkingGoWhere was verified 2026-05-27 and is the newest dated source. GetGo (2026-01) and Motorist list $1.07/10 min and $5.35/entry, so re-check with management."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "18:00",
+        "perBlockCents": 110,
+        "blockMinutes": 10,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "07:00",
+        "perEntryCents": 550,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SAT",
+        "perEntryCents": 550,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 550,
+        "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_capitasky",
+    "name": "CapitaSky",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > CapitaSky > Hourly Parking Rate, site 79RR), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "18:00",
+        "perBlockCents": 290,
+        "blockMinutes": 30
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "07:00",
+        "perEntryCents": 380
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "13:00",
+        "perBlockCents": 290,
+        "blockMinutes": 30
+      },
+      {
+        "dayType": "SAT",
+        "start": "13:00",
+        "end": "07:00",
+        "perEntryCents": 380
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 380
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_1_changi_business_park_avenue_1",
+    "name": "1 Changi Business Park Avenue 1",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 1 Changi Business Park Avenue 1 > Hourly Parking Rate, site 1CBP), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_plaza_8_cbp",
+    "name": "Plaza 8 @ CBP",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Plaza 8 @ CBP > Hourly Parking Rate, site PLZ8), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "07:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SAT",
+        "perEntryCents": 218,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 218,
+        "graceMinutes": 20
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_1_jalan_kilang",
+    "name": "1 Jalan Kilang",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 1 Jalan Kilang > Hourly Parking Rate, site 1JKG), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 273,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 273,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 273,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_1_5_7_science_park_drive",
+    "name": "1, 5, 7 Science Park Drive",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 1, 5, 7 Science Park Drive > Hourly Parking Rate, site 5SPD), read 2026-12-23, GST inclusive. Card announces new weekday car rates \"effective from 2027\": $1.80 first hour, $1.20 per half hour."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 0,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SAT",
+        "perEntryCents": 0,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 0,
+        "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_138_depot_road",
+    "name": "138 Depot Road",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 138 Depot Road > Hourly Parking Rate, site 138D), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_3_and_5_changi_business_park_crescent",
+    "name": "3 & 5 Changi Business Park Crescent",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 3 & 5 Changi Business Park Crescent > Hourly Parking Rate, site 3CBC), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_3_changi_business_park_vista",
+    "name": "3 Changi Business Park Vista",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 3 Changi Business Park Vista > Hourly Parking Rate, site 3CBV), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_3_tai_seng_drive",
+    "name": "3 Tai Seng Drive",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 3 Tai Seng Drive > Hourly Parking Rate, site 3TSD), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_steel_industries_building_5_tai_seng_drive",
+    "name": "Steel Industries Building (5 Tai Seng Drive)",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Steel Industries Building (5 Tai Seng Drive) > Hourly Parking Rate, site 5TSD), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_53_serangoon_north_avenue_4",
+    "name": "53 Serangoon North Avenue 4",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 53 Serangoon North Avenue 4 > Hourly Parking Rate, site 53SN), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_622_lorong_1_toa_payoh",
+    "name": "622 Lorong 1 Toa Payoh",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 622 Lorong 1 Toa Payoh > Hourly Parking Rate, site 622T), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 255,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "perEntryCents": 255,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 255,
+        "graceMinutes": 20,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_80_bendemeer_road",
+    "name": "80 Bendemeer Road",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > 80 Bendemeer Road > Hourly Parking Rate, site 80BD), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_changi_logistics_centre",
+    "name": "Changi Logistics Centre",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Changi Logistics Centre > Hourly Parking Rate, site CLOG), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "perBlockCents": 65,
+        "blockMinutes": 60,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "perBlockCents": 65,
+        "blockMinutes": 60,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "perBlockCents": 65,
+        "blockMinutes": 60,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_corporation_place",
+    "name": "Corporation Place",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Corporation Place > Hourly Parking Rate, site CORP), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "firstBlockMinutes": 180,
+        "perBlockCents": 55,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "firstBlockMinutes": 180,
+        "perBlockCents": 55,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_foodaxis_senoko",
+    "name": "FoodAxis @ Senoko",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > FoodAxis @ Senoko > Hourly Parking Rate, site FDAX), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "firstBlockMinutes": 180,
+        "perBlockCents": 55,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "firstBlockMinutes": 180,
+        "perBlockCents": 55,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_hansapoint_cbp",
+    "name": "HansaPoint @ CBP",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > HansaPoint @ CBP > Hourly Parking Rate, site HANS), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_honeywell_building",
+    "name": "Honeywell Building",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Honeywell Building > Hourly Parking Rate, site 17CB), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_icon_ibp",
+    "name": "Icon @ IBP",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Icon @ IBP > Hourly Parking Rate, site ICON), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "perEntryCents": 0,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 0,
+        "graceMinutes": 20
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_infinite_studios",
+    "name": "Infinite Studios",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Infinite Studios > Hourly Parking Rate, site INF), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "perBlockCents": 164,
+        "blockMinutes": 60,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SAT",
+        "perBlockCents": 164,
+        "blockMinutes": 60,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SUN_PH",
+        "perBlockCents": 164,
+        "blockMinutes": 60,
+        "graceMinutes": 20
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_ka_centre",
+    "name": "KA Centre",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > KA Centre > Hourly Parking Rate, site KAC), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_neuros_and_immunos",
+    "name": "Neuros & Immunos",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Neuros & Immunos > Hourly Parking Rate, site NEUR), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "06:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "06:00",
+        "perEntryCents": 255,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "06:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "18:00",
+        "end": "06:00",
+        "perEntryCents": 255,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "06:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "18:00",
+        "end": "06:00",
+        "perEntryCents": 255,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_nexus_one_north",
+    "name": "Nexus @ one-north",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Nexus @ one-north > Hourly Parking Rate, site NEXU), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_nordic_european_centre",
+    "name": "Nordic European Centre",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Nordic European Centre > Hourly Parking Rate, site NORD), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_nucleos",
+    "name": "Nucleos",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Nucleos > Hourly Parking Rate, site NUC), read 2026-12-23, GST inclusive. Card prints the weekday hourly band as 0000-2359 but also $2.18 per entry from 1800; read as hourly until 1800, matching its lorry rates."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SAT",
+        "perEntryCents": 218,
+        "graceMinutes": 10
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 218,
+        "graceMinutes": 10
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_oasis_and_rutherford",
+    "name": "Oasis & Rutherford",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Oasis & Rutherford > Hourly Parking Rate, site RUTH), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 0,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SAT",
+        "perEntryCents": 0,
+        "graceMinutes": 20
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 0,
+        "graceMinutes": 20
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_tampines_biz_hub",
+    "name": "Tampines Biz-Hub",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Tampines Biz-Hub > Hourly Parking Rate, site BIZH), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_techlink",
+    "name": "Techlink",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Techlink > Hourly Parking Rate, site TECL), read 2026-12-23, GST inclusive. Card announces new daytime car rates \"effective from 2027\": $1.80 first hour, $1.00 per half hour."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_techplace_i",
+    "name": "Techplace I",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Techplace I > Hourly Parking Rate, site TPL1), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_techplace_ii",
+    "name": "Techplace II",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Techplace II > Hourly Parking Rate, site TPL2), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_techquest",
+    "name": "Techquest",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Techquest > Hourly Parking Rate, site TECQ), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 20,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 218,
+        "graceMinutes": 20,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_techview",
+    "name": "Techview",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > Techview > Hourly Parking Rate, site TECV), read 2026-12-23, GST inclusive. Card announces new daytime car rates \"effective from 2027\": $1.80 first hour, $1.00 per half hour."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "00:00",
+        "end": "18:00",
+        "firstHourCents": 218,
+        "perBlockCents": 164,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "18:00",
+        "end": "24:00",
+        "perEntryCents": 327,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "OPERATOR:capitaland_the_siemens_centre",
+    "name": "The Siemens Centre",
+    "ratesOnly": true,
+    "operator": "CapitaLand",
+    "provenance": {
+      "url": "https://justpark.capitaland.com/Lot-Availability",
+      "verified": "2026-12",
+      "note": "Operator rate card (JustPark > The Siemens Centre > Hourly Parking Rate, site SC), read 2026-12-23, GST inclusive."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "19:00",
+        "firstHourCents": 164,
+        "perBlockCents": 109,
+        "blockMinutes": 30,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "19:00",
+        "end": "07:00",
+        "perEntryCents": 255,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SAT",
+        "perEntryCents": 255,
+        "graceMinutes": 10,
+        "capCents": 2000
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 255,
+        "graceMinutes": 10,
+        "capCents": 2000
+      }
+    ]
+  },
+  {
+    "id": "JTC:A1000",
+    "name": "BLK 1001/1010 Bukit Merah Lane 1/3",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Alexandra Village Industrial Park\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:A1001",
+    "name": "BLK 1005-1012 Aljunied Crescent",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Aljunied Ave Industrial Park\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:A1002",
+    "name": "BLK 4001-4003/4026-4028/4033-4035 Ang Mo Kio Industrial Park 1",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Ang Mo Kio Industrial Park 1\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:A1003",
+    "name": "BLK 5022 To 5095 Ang Mo Kio Industrial Park 2",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Ang Mo Kio Industrial Park 2\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:A1004",
+    "name": "BLK 5022 To 5095 Ang Mo Kio Industrial Park 2",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Ang Mo Kio Industrial Park 2\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1000",
+    "name": "BLK 4001-4008 Depot Lane",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Depot Lane Industrial Park\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1001",
+    "name": "Defu Lane 1",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 1)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1002",
+    "name": "Defu Lane 2",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 2)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1003",
+    "name": "Defu Lane 3",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 3)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1005",
+    "name": "Defu Lane 5",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 5)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1006",
+    "name": "Defu Lane 6",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 6)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1007",
+    "name": "Defu Lane 7",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 7)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1008",
+    "name": "Defu Lane 8",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 8)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1009",
+    "name": "Defu Lane 9",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 9)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1010",
+    "name": "BLK 1 To 32, 37 To 38 Defu Lane 10",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 10)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1011",
+    "name": "Defu Lane 11",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 11)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:D1012",
+    "name": "Defu Lane 12",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Defu Industrial Estate (Defu Lane 12)\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:E1000",
+    "name": "BLK 1001-1085 Eunos Industrial Estate",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Eunos Industrial Estate\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:G1000",
+    "name": "BLK 74/92 Geylang Bahru",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"74 - 92 Geylang Bahru\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "perBlockCents": 60,
+        "blockMinutes": 30
+      },
+      {
+        "dayType": "SAT",
+        "perBlockCents": 60,
+        "blockMinutes": 30
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 0
+      }
+    ]
+  },
+  {
+    "id": "JTC:J1000",
+    "name": "Ubi Avenue 4",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Ubi Avenue 4\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      }
+    ]
+  },
+  {
+    "id": "JTC:M1000",
+    "name": "Marsiling Industrial Estate",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Marsiling Industrial Estate\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      }
+    ]
+  },
+  {
+    "id": "JTC:S1000",
+    "name": "BLK 1-21, 27-36 Sin Ming Industrial Estate",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Sin Ming Industrial Estate\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      }
+    ]
+  },
+  {
+    "id": "JTC:T1000",
+    "name": "BLK 1 To 21 Lorong 8 Industrial Park",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Toa Payoh Industrial Park\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:T1001",
+    "name": "BLK 1002 To 1004 Lorong 8 Toa Payoh",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Toa Payoh Industrial Park\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:T1002",
+    "name": "BLK 1003/1004 Toa Payoh Industrial Park",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Toa Payoh Industrial Park\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      }
+    ]
+  },
+  {
+    "id": "JTC:U1001",
+    "name": "BLK 3004-3007,3014,3015 Ubi Road 1",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Blk 3004-3007, 3014 & 3015 Ubi Road 1\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30
+      },
+      {
+        "dayType": "WEEKDAY",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30
+      },
+      {
+        "dayType": "SAT",
+        "start": "22:30",
+        "end": "07:00",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 500
+      },
+      {
+        "dayType": "SUN_PH",
+        "perEntryCents": 0
+      }
+    ]
+  },
+  {
+    "id": "JTC:W1000",
+    "name": "Woodlands Industrial Park E",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Woodlands Industrial Park E\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      }
+    ]
+  },
+  {
+    "id": "JTC:Y1000",
+    "name": "BLK 1001/1019,1023/1024 Yishun Industrial Park A",
+    "ratesOnly": true,
+    "operator": "JTC / Wilson Parking",
+    "provenance": {
+      "url": "https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf",
+      "verified": "2025-11",
+      "note": "JTC carpark list, entry \"Yishun Industrial Park A\" (operator Wilson Parking). File named Jan 2025, produced 2025-11-12, read 2026-12-23. 22:30-07:00 is reserved parking only on at least some days, so no night rate is listed for those."
+    },
+    "rates": [
+      {
+        "dayType": "WEEKDAY",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SAT",
+        "start": "07:00",
+        "end": "22:30",
+        "perBlockCents": 60,
+        "blockMinutes": 30,
+        "capCents": 1200
+      },
+      {
+        "dayType": "SUN_PH",
+        "start": "07:00",
+        "end": "22:30",
+        "perEntryCents": 0
       }
     ]
   }

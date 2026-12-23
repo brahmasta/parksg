@@ -128,7 +128,10 @@ export const TOOLS: Tool[] = [
     title: 'Traffic audit',
     description:
       'Visitor populations (human vs automated/crawler), traffic sources, daily series and the ' +
-      '7-day return rate. Use this to judge what the raw visit counts actually mean.',
+      '7-day return rate. Use this to judge what the raw visit counts actually mean. `navigation` counts ' +
+      'every device that opened directions once, split by how its visit arrived (search, carpark_page, ' +
+      'results_page, other; the paths add up to `total`). Use it for "how many navigated": the last funnel ' +
+      'step only counts devices that searched first and took every step in order.',
     inputSchema: windowSchema,
     run: (args, deps) => windowReport(deps, 'admin_traffic_analytics', args),
   },
@@ -137,7 +140,8 @@ export const TOOLS: Tool[] = [
     title: 'Event funnel',
     description:
       'The in-app conversion funnel and feature usage from app events (app open, search, results ' +
-      'viewed, carpark viewed, navigate clicked), including the /beta 3D map surface.',
+      'viewed, carpark viewed, navigate clicked), including the /beta 3D map surface. `search_failures` lists ' +
+      'searches that ended without results, by reason (place_lookup, place_not_found, carparks, unknown) and query.',
     inputSchema: windowSchema,
     run: (args, deps) => windowReport(deps, 'admin_event_analytics', args),
   },

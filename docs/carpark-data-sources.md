@@ -42,13 +42,14 @@ geocode. That review is now done — see [Long tail](#long-tail-added-2026-09-27
 | Source | Covers | Freshness | Access | Use |
 |---|---|---|---|---|
 | **Operator / landlord websites** (CapitaLand, Frasers mall "Visit" pages, Singapore Land Group, Keppel REIT, CDL) | Their own buildings | Current | Public HTML | Primary source for curated rate cards |
+| **CapitaLand JustPark rate cards** (same page as the live lots; `X-APIAction: SelectSiteNoAuth/OnGetHourlyRateInfo`, `JData` = the site code in quotes) | Every CapitaLand site in the feed | Current; also announces upcoming changes ("Effective from 2027") | Same antiforgery handshake as live lots | **Use first for CapitaLand.** Read for all sites 2026-12-23; aggregator cards had drifted on 8 |
 | **motorist.sg** per-building pages (`/parking/<slug>-parking-rates`) | Most malls & CBD towers | Mostly 2025–26 | Public HTML | Existing curated-malls provenance; good cross-check |
 | **ParkingGoWhere** (`parking-go-where.com/carpark/<slug>`) | 4,000+ carparks | Per-carpark "verified on" dates, many 2026 | Public HTML, no API | Cross-check only — don't scrape |
 | **GetGo CBD parking guide** (<https://www.getgo.sg/blog/guide-to-parking-and-parking-rates-in-cbd>) | CBD towers | "Correct as of 14 Jan 2026" | Blog | Cross-check for CBD |
 | **officespaces.com.sg Raffles Place guide** (<https://officespaces.com.sg/where-to-park-in-raffles-place/>) | 20+ Raffles Place carparks | Undated | Blog | Discovery list for CBD curation |
 | **LTA OneMotoring "Parking Rates"** (`onemotoring.lta.gov.sg/.../parking_rates.1.html` … `.8.html`) | "Selected commercial buildings" | Unverified — likely upstream of the 2018 CSV | Public HTML | Diff a few rows vs the CSV before investing |
 | data.gov.sg **Carpark Rates** `d_9f6056bdb6b1dfba57f063593e4f34ae` | 357 malls/hotels/offices | **Nov 2018**, no coordinates | Open API | Cold-start only; already ingested as `LTA_DATAGOV` |
-| JTC carpark details PDF (<https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf>) | JTC public carparks, hourly + season | Jan 2025 | PDF | Could replace the rate-less JTC rows |
+| JTC carpark details PDF (<https://www.jtc.gov.sg/-/media/project/jtc-cx/corpweb/assets/get-help/season-parking/jtc_carpark-details_jan-2025.pdf>) | JTC public carparks, hourly + season | Named Jan 2025, produced Nov 2025 | PDF (`pdftotext -layout` reads it cleanly; OCR does not) | ✅ Rates for all 28 JTC carparks (2026-12-23) |
 | URA Data Service | ~2,000 URA carparks | Daily | API key | Already ingested (daily cron) |
 | HDB rules (`scripts/lib/hdb-rates.ts`) | All HDB | Rule-based | — | Already ingested |
 

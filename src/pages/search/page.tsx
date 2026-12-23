@@ -8,6 +8,7 @@ import { DegradedBanner } from "@/components/DegradedBanner";
 import { PoweredByGoogle } from "@/components/PoweredByGoogle";
 import { Spinner } from "@/components/atoms";
 import type { SearchResult } from "@/hooks/useCarparks";
+import { trackEvent } from "@/lib/api/events";
 import { siteOrigin } from "@/lib/apiBase";
 import { formatCost, formatDistance } from "@/lib/availability";
 import { findDestinationCarparkId } from "@/lib/destinationMatch";
@@ -168,6 +169,18 @@ export function SearchPage(props: SearchPageProps) {
   const detailResult = React.useMemo(() => (detailCp ? toResult(detailCp, stay, null) : null), [detailCp, stay]);
   const mapResults = shown.length || !detailResult ? shown : [detailResult];
 
+  // Funnel step 4 for a card opened in the list, whether from its header, the
+  // best pick or a map pin. The full carpark page logs its own in App.tsx. A
+  // card already open because the link named it (`cp=`) was not a gesture, so
+  // it is not logged.
+  const trackCardOpened = React.useCallback(
+    (id: string) => {
+      const cp = result.carparks.find((c) => c.id === id);
+      if (cp) trackEvent("carpark_viewed", { carpark: cp.id, source: cp.source, from: "card" });
+    },
+    [result.carparks],
+  );
+
   const select = React.useCallback(
     (id: string) => {
       if (showingDetail) {
@@ -175,11 +188,12 @@ export function SearchPage(props: SearchPageProps) {
         if (cp) onOpenDetail(cp);
         return;
       }
+      if (id !== expandedId) trackCardOpened(id);
       setSelectedId(id);
       setExpandedId(id);
       setView("list");
     },
-    [showingDetail, result.carparks, onOpenDetail],
+    [showingDetail, result.carparks, onOpenDetail, expandedId, trackCardOpened],
   );
 
   const toggleFilter = (f: FilterKey) => setFilters((cur) => (cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f]));
@@ -391,6 +405,7 @@ export function SearchPage(props: SearchPageProps) {
                               shareNote={shareNote?.id === r.id ? shareNote.text : null}
                               user={user}
                               onToggle={() => {
+                                if (expandedId !== r.id) trackCardOpened(r.id);
                                 setSelectedId(r.id);
                                 setExpandedId((cur) => (cur === r.id ? null : r.id));
                               }}

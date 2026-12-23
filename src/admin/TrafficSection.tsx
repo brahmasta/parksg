@@ -25,6 +25,21 @@ const SOURCE_LABEL: Record<string, string> = {
   other: 'Other sites',
 };
 
+const PATH_LABEL: Record<string, string> = {
+  search: 'Searched',
+  carpark_page: 'Carpark page',
+  results_page: 'Results link',
+  other: 'Other',
+};
+
+/** The reasons in lib/searchFailure.ts. */
+const FAILURE_LABEL: Record<string, string> = {
+  place_lookup: 'Lookup failed',
+  place_not_found: 'Not found',
+  carparks: 'List failed',
+  unknown: 'Unknown',
+};
+
 export function TrafficSection({
   t,
   onOpenFeatures,
@@ -38,6 +53,8 @@ export function TrafficSection({
     .sort((a, b) => (b.person ?? 0) - (a.person ?? 0));
   const events = t.events;
   const basis = t.funnel_basis;
+  const navigation = t.navigation;
+  const failures = events?.search_failures;
 
   return (
     <>
@@ -107,6 +124,51 @@ export function TrafficSection({
           </div>
         </div>
       </section>
+
+      {(navigation || failures) && (
+        <section style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <GroupHeading>Navigation and failed searches</GroupHeading>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14 }}>
+            {navigation && (
+              <div style={cardSoft}>
+                <div style={eyebrow}>Devices that navigated, by how they arrived: {navigation.total.toLocaleString()}</div>
+                {navigation.total === 0 ? (
+                  <Empty>Nobody opened directions in this window.</Empty>
+                ) : (
+                  <Bars
+                    rows={navigation.by_path.map((p) => ({ label: PATH_LABEL[p.path] ?? p.path, value: p.clients }))}
+                    color="var(--accent)"
+                  />
+                )}
+              </div>
+            )}
+            {failures && (
+              <div style={cardSoft}>
+                <div style={eyebrow}>
+                  Failed searches: {failures.count.toLocaleString()} from {failures.clients.toLocaleString()} devices
+                </div>
+                {failures.count === 0 ? (
+                  <Empty>No failed searches in this window.</Empty>
+                ) : (
+                  <>
+                    <Bars
+                      rows={failures.by_reason.map((r) => ({ label: FAILURE_LABEL[r.reason] ?? r.reason, value: r.count }))}
+                      color="var(--src-lta)"
+                    />
+                    <div style={{ marginTop: 16 }}>
+                      <div style={{ ...eyebrow, marginBottom: 8 }}>What was searched</div>
+                      <Bars
+                        rows={failures.queries.slice(0, 10).map((q) => ({ label: q.query, value: q.count }))}
+                        color="var(--accent)"
+                      />
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <FeatureSummary events={events} onOpenFeatures={onOpenFeatures} />
     </>
