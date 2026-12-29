@@ -26,7 +26,7 @@ import {
   synthesizeRate,
   synthesizeCap,
 } from '../../src/lib/rateDisplay';
-import type { SeoCarpark } from './db';
+import type { CarparkLink, SeoCarpark } from './db';
 import { type SeoArea, SEO_AREAS, nearestAreas, areaContaining } from './areas';
 
 export const ORIGIN = 'https://wheretopark.sg';
@@ -253,7 +253,7 @@ function carparkJsonLd(cp: SeoCarpark, oneHour: number | null): object {
 
 export function renderCarparkPage(
   cp: SeoCarpark,
-  nearby: SeoCarpark[] = [],
+  nearby: CarparkLink[] = [],
 ): RenderedPage {
   const oneHour = cheapestWeekdayEstimate(cp.rates.weekday, 1);
   // No rate rows (e.g. JTC metadata-only sites): say so rather than promising

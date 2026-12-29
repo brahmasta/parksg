@@ -138,7 +138,22 @@ export function hasDbConfig(): boolean {
   return Boolean(URL_BASE && ANON_KEY);
 }
 
-/** One carpark (with rate rows) by its URL slug. */
+/** The database could not answer, as opposed to "it has no such row". Pages
+ *  turn this into a 503, so an outage never reads as a missing page. */
+export class DbUnavailableError extends Error {}
+
+async function readCarparks<T>(params: URLSearchParams): Promise<T[]> {
+  let res: Response;
+  try {
+    res = await fetch(`${URL_BASE}/rest/v1/carparks?${params}`, { headers: authHeaders() });
+  } catch (err) {
+    throw new DbUnavailableError(`carparks: ${String(err)}`);
+  }
+  if (!res.ok) throw new DbUnavailableError(`carparks ${res.status}`);
+  return (await res.json()) as T[];
+}
+
+/** One carpark (with rate rows) by its URL slug; null when there is none. */
 export async function fetchCarparkBySlug(
   slug: string,
 ): Promise<SeoCarpark | null> {
@@ -148,35 +163,56 @@ export async function fetchCarparkBySlug(
     slug: `eq.${slug.toLowerCase()}`,
     limit: '1',
   });
-  const res = await fetch(`${URL_BASE}/rest/v1/carparks?${params}`, {
-    headers: authHeaders(),
-  });
-  if (!res.ok) return null;
-  const rows = (await res.json()) as DbCarparkRaw[];
-  const row = rows[0];
+  const row = (await readCarparks<DbCarparkRaw>(params))[0];
   return row ? toSeoCarpark(row) : null;
 }
 
-/** Carparks within `radiusM` of a centre (bounding box + haversine refine). */
-export async function fetchCarparksInBox(
+function boxParams(
+  select: string,
   centre: { lat: number; lng: number },
   radiusM: number,
-): Promise<SeoCarpark[]> {
-  if (!hasDbConfig()) return [];
+): URLSearchParams {
   const latDelta = radiusM * DEG_LAT_PER_M;
   const lngDelta =
     (radiusM * DEG_LAT_PER_M) / Math.cos((centre.lat * Math.PI) / 180);
-  const params = new URLSearchParams({ select: CARPARK_SELECT });
+  const params = new URLSearchParams({ select });
   params.append('lat', `gte.${centre.lat - latDelta}`);
   params.append('lat', `lte.${centre.lat + latDelta}`);
   params.append('lng', `gte.${centre.lng - lngDelta}`);
   params.append('lng', `lte.${centre.lng + lngDelta}`);
   params.append('limit', '200');
-  const res = await fetch(`${URL_BASE}/rest/v1/carparks?${params}`, {
-    headers: authHeaders(),
-  });
-  if (!res.ok) return [];
-  const rows = (await res.json()) as DbCarparkRaw[];
+  return params;
+}
+
+/** Name, address and link of a carpark, for the "Nearby carparks" list. */
+export type CarparkLink = Pick<SeoCarpark, 'slug' | 'name' | 'address'>;
+
+/**
+ * Links to the carparks around a point. Reads no rate rows on purpose: this
+ * runs on every carpark page render (thousands a day, mostly crawlers), and
+ * pulling full rates here is what used up the Supabase egress quota in
+ * December 2026.
+ */
+export async function fetchCarparkLinksInBox(
+  centre: { lat: number; lng: number },
+  radiusM: number,
+): Promise<CarparkLink[]> {
+  if (!hasDbConfig()) return [];
+  const rows = await readCarparks<CarparkLink & { lat: number; lng: number }>(
+    boxParams('slug,name,address,lat,lng', centre, radiusM),
+  );
+  return rows
+    .filter((c) => haversineMeters(centre, c) <= radiusM)
+    .map(({ slug, name, address }) => ({ slug, name, address }));
+}
+
+/** Carparks with their rates within `radiusM` of a centre (bounding box + haversine refine). */
+export async function fetchCarparksInBox(
+  centre: { lat: number; lng: number },
+  radiusM: number,
+): Promise<SeoCarpark[]> {
+  if (!hasDbConfig()) return [];
+  const rows = await readCarparks<DbCarparkRaw>(boxParams(CARPARK_SELECT, centre, radiusM));
   return rows
     .map(toSeoCarpark)
     .filter((c): c is SeoCarpark => c != null)
@@ -198,11 +234,7 @@ export async function fetchAllCarparkSlugs(): Promise<string[]> {
       limit: String(PAGE),
       offset: String(offset),
     });
-    const res = await fetch(`${URL_BASE}/rest/v1/carparks?${params}`, {
-      headers: authHeaders(),
-    });
-    if (!res.ok) break;
-    const rows = (await res.json()) as { slug: string }[];
+    const rows = await readCarparks<{ slug: string }>(params);
     for (const r of rows) if (r.slug) out.push(r.slug);
     if (rows.length < PAGE) break;
     if (offset > 20_000) break; // safety cap
