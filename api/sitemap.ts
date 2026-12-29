@@ -8,15 +8,17 @@
 import { fetchAllCarparkSlugs } from './_seo/db';
 import { SEO_AREAS } from './_seo/areas';
 import { renderSitemap } from './_seo/render';
+import { unavailable } from './_seo/unavailable';
 
 export const config = { runtime: 'edge' };
 
 export default async function handler(_req: Request): Promise<Response> {
-  let carparkSlugs: string[] = [];
+  let carparkSlugs: string[];
   try {
     carparkSlugs = await fetchAllCarparkSlugs();
   } catch {
-    /* still emit a valid sitemap with the home + area pages */
+    // A sitemap without the carparks would be cached for a day as the full list.
+    return unavailable();
   }
   const areaSlugs = SEO_AREAS.map((a) => a.slug);
   // Stamp lastmod at request time (Edge handler, so Date is allowed here).

@@ -11,6 +11,7 @@ import { fetchCarparksInBox } from './_seo/db';
 import { findArea } from './_seo/areas';
 import { renderAreaPage } from './_seo/render';
 import { injectShell } from './_seo/shell';
+import { unavailable } from './_seo/unavailable';
 
 export const config = { runtime: 'edge' };
 
@@ -21,14 +22,14 @@ export default async function handler(req: Request): Promise<Response> {
   const area = findArea(slug);
   if (!area) return notFound('Unknown area.');
 
-  let carparks: Awaited<ReturnType<typeof fetchCarparksInBox>> = [];
+  let carparks: Awaited<ReturnType<typeof fetchCarparksInBox>>;
   try {
     carparks = await fetchCarparksInBox(
       { lat: area.lat, lng: area.lng },
       area.radiusM,
     );
   } catch {
-    /* render an empty-state page rather than 500 */
+    return unavailable();
   }
 
   const page = renderAreaPage(area, carparks);

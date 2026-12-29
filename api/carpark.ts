@@ -6,9 +6,10 @@
  * "Open in app" CTA. Crawlable without JavaScript.
  */
 
-import { fetchCarparkBySlug, fetchCarparksInBox } from './_seo/db';
+import { fetchCarparkBySlug, fetchCarparkLinksInBox } from './_seo/db';
 import { renderCarparkPage } from './_seo/render';
 import { injectShell } from './_seo/shell';
+import { unavailable } from './_seo/unavailable';
 
 export const config = { runtime: 'edge' };
 
@@ -19,13 +20,18 @@ export default async function handler(req: Request): Promise<Response> {
   const slug = new URL(req.url).searchParams.get('slug')?.trim();
   if (!slug) return notFound('Missing carpark slug.');
 
-  const cp = await fetchCarparkBySlug(slug);
+  let cp: Awaited<ReturnType<typeof fetchCarparkBySlug>>;
+  try {
+    cp = await fetchCarparkBySlug(slug);
+  } catch {
+    return unavailable();
+  }
   if (!cp) return notFound('Carpark not found.');
 
   // Best-effort nearby list for internal linking. Never block the page on it.
-  let nearby: Awaited<ReturnType<typeof fetchCarparksInBox>> = [];
+  let nearby: Awaited<ReturnType<typeof fetchCarparkLinksInBox>> = [];
   try {
-    nearby = (await fetchCarparksInBox({ lat: cp.lat, lng: cp.lng }, NEARBY_RADIUS_M))
+    nearby = (await fetchCarparkLinksInBox({ lat: cp.lat, lng: cp.lng }, NEARBY_RADIUS_M))
       .filter((c) => c.slug !== cp.slug)
       .slice(0, NEARBY_LIMIT);
   } catch {
