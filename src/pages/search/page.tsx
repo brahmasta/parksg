@@ -7,7 +7,9 @@ import { Button } from "@/components/ui/button";
 import { DegradedBanner } from "@/components/DegradedBanner";
 import { PoweredByGoogle } from "@/components/PoweredByGoogle";
 import { Spinner } from "@/components/atoms";
+import { useCarparkNavigation } from "@/hooks/useCarparkNavigation";
 import type { SearchResult } from "@/hooks/useCarparks";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { trackEvent } from "@/lib/api/events";
 import { siteOrigin } from "@/lib/apiBase";
 import { formatCost, formatDistance } from "@/lib/availability";
@@ -20,9 +22,8 @@ import { estCostForStay, type Stay } from "@/lib/stay";
 import type { Carpark, MergedSaveItem, RecentDestination, User } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { DetailScreen, type CompareTarget } from "@/screens/DetailScreen";
-import { applySortAndFilters, bestPick, formatDuration, type FilterKey, type Result, type SortKey } from "./lib";
+import { applySortAndFilters, formatDuration, SORTS, topResult, type FilterKey, type Result, type SortKey } from "./lib";
 import { SearchToolbar } from "./sections/search-toolbar";
-import { BestPick } from "./sections/best-pick";
 import { ResultCard } from "./sections/result-card";
 import { ResultsMap } from "./sections/results-map";
 import { SearchEmpty } from "./sections/search-empty";
@@ -78,7 +79,7 @@ function toResult(cp: Carpark, stay: Stay, ownId: string | null): Result {
 }
 
 /**
- * Carpark search results (/search?q&lat&lng&hrs&cp). Shows the app's own search: carparks within 800 m (1.5 km when few), each priced for the chosen arrival and stay by the app's price function, with live lots refreshed each minute. A best pick, a sortable, filterable list and a map. Desktop: list beside a sticky map. Mobile: list or full-screen map toggle. With no place it shows the search empty state.
+ * Carpark search results (/search?q&lat&lng&hrs&cp). Shows the app's own search: carparks within 800 m (1.5 km when few), each priced for the chosen arrival and stay by the app's price function, with live lots refreshed each minute. A sortable, filterable list that highlights the carpark winning the sort, with Navigate on every card, and a map. Desktop: list beside a sticky map. Mobile: list or full-screen map toggle. With no place it shows the search empty state.
  */
 export function SearchPage(props: SearchPageProps) {
   const {
@@ -165,12 +166,15 @@ export function SearchPage(props: SearchPageProps) {
   }, [result.carparks, dest?.label, stay]);
 
   const shown = React.useMemo(() => applySortAndFilters(results, sort, filters), [results, sort, filters]);
-  const best = React.useMemo(() => bestPick(results), [results]);
+  const top = React.useMemo(() => topResult(shown, sort), [shown, sort]);
+  // Asks for a maps app the first time, then repeats the last one used.
+  const nav = useCarparkNavigation(useMediaQuery("(min-width: 768px)") ? "modal" : "sheet");
+  const sortLabel = SORTS.find((s) => s.key === sort)!.label;
   const detailResult = React.useMemo(() => (detailCp ? toResult(detailCp, stay, null) : null), [detailCp, stay]);
   const mapResults = shown.length || !detailResult ? shown : [detailResult];
 
-  // Funnel step 4 for a card opened in the list, whether from its header, the
-  // best pick or a map pin. The full carpark page logs its own in App.tsx. A
+  // Funnel step 4 for a card opened in the list, whether from its header
+  // or a map pin. The full carpark page logs its own in App.tsx. A
   // card already open because the link named it (`cp=`) was not a gesture, so
   // it is not logged.
   const trackCardOpened = React.useCallback(
@@ -376,12 +380,6 @@ export function SearchPage(props: SearchPageProps) {
                         </div>
                       )}
 
-                      {best && filters.length === 0 && (
-                        <div className="mt-5">
-                          <BestPick result={best} duration={duration} onSelect={() => select(best.id)} />
-                        </div>
-                      )}
-
                       {shown.length === 0 ? (
                         <div className="mt-5 rounded-card bg-ploy-background-secondary p-8 text-center">
                           <p className="font-heading text-xl font-semibold">No carparks match these filters.</p>
@@ -399,6 +397,7 @@ export function SearchPage(props: SearchPageProps) {
                               result={r}
                               stay={stay}
                               duration={duration}
+                              highlight={top?.id === r.id ? sortLabel : undefined}
                               selected={selectedId === r.id}
                               expanded={expandedId === r.id}
                               saved={isCarparkSaved(r.id)}
@@ -409,6 +408,7 @@ export function SearchPage(props: SearchPageProps) {
                                 setSelectedId(r.id);
                                 setExpandedId((cur) => (cur === r.id ? null : r.id));
                               }}
+                              onNavigate={() => nav.navigate(r.cp)}
                               onHover={setHoverId}
                               onToggleSave={() => onToggleSaveCarpark(r.cp)}
                               onShare={() => void shareCarpark(r)}
@@ -455,6 +455,8 @@ export function SearchPage(props: SearchPageProps) {
           </>
         )}
       </main>
+      {/* The phone's sheet fills its container, and this page scrolls the window, so it needs a screen-sized one. */}
+      <div className="fixed inset-0 z-[90] empty:hidden">{nav.picker}</div>
       {!isNative && !showingDetail && view === "list" && <SiteFooter />}
     </div>
   );
