@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applySortAndFilters, bestPick, formatDuration, lotText, type Result } from './lib';
+import { applySortAndFilters, formatDuration, lotText, topResult, type Result } from './lib';
 import type { Carpark } from '../../lib/types';
 
 function result(id: string, over: Partial<Result> & { lotTypes?: Carpark['lotTypes']; ev?: boolean } = {}): Result {
@@ -57,9 +57,21 @@ test("the searched place's own carpark leads the list", () => {
   assert.deepEqual(out.map((r) => r.id), ['own', 'cheap']);
 });
 
-test('best pick is the cheapest within a 10 minute walk that is not full, preferring live free lots', () => {
-  assert.equal(bestPick([result('full', { cost: 1, lots: 0 }), result('far', { cost: 1, walk: 12 }), result('ok', { cost: 3 })])?.id, 'ok');
-  assert.equal(bestPick([result('nocount', { cost: 1, lots: null }), result('live', { cost: 2, lots: 30 })])?.id, 'live');
-  assert.equal(bestPick([result('nocount', { cost: 1, lots: null })])?.id, 'nocount');
-  assert.equal(bestPick([result('unpriced', { cost: null })]), null);
+test('the highlight follows the chosen sort, even under a pinned destination carpark', () => {
+  const list = [
+    result('own', { cost: 9, meters: 40, lots: 5, atDestination: true }),
+    result('cheap', { cost: 1, meters: 300, lots: 0 }),
+    result('close', { cost: 4, meters: 10, lots: 20 }),
+    result('roomy', { cost: 5, meters: 200, lots: 900 }),
+  ];
+  const top = (sort: 'cheapest' | 'nearest' | 'lots') => topResult(applySortAndFilters(list, sort, []), sort)?.id;
+  assert.equal(top('cheapest'), 'cheap');
+  assert.equal(top('nearest'), 'close');
+  assert.equal(top('lots'), 'roomy');
+});
+
+test('nothing is highlighted when no carpark can win the sort', () => {
+  assert.equal(topResult([], 'nearest'), null);
+  assert.equal(topResult([result('a', { cost: null }), result('b', { cost: null })], 'cheapest'), null);
+  assert.equal(topResult([result('a', { lots: null }), result('b', { lots: 0 })], 'lots'), null);
 });

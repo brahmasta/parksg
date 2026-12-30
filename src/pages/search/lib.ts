@@ -51,6 +51,16 @@ export const lotText = (lots: number | null): string => {
   return state === 'unknown' ? 'No live count' : state === 'full' ? 'Full' : state === 'few' ? `${lots} left` : `${lots} free`;
 };
 
+const priced = (r: Result) => (r.cost == null ? Number.POSITIVE_INFINITY : r.cost);
+
+const compareBy = (sort: SortKey) => (a: Result, b: Result) => {
+  if (sort === 'nearest') return a.meters - b.meters;
+  if (sort === 'lots') return (b.lots ?? -1) - (a.lots ?? -1) || a.meters - b.meters;
+  // Not a plain subtraction: two unpriced carparks would give Infinity - Infinity = NaN.
+  const [pa, pb] = [priced(a), priced(b)];
+  return pa === pb ? a.meters - b.meters : pa - pb;
+};
+
 export function applySortAndFilters(results: Result[], sort: SortKey, filters: FilterKey[]): Result[] {
   const vehicle = filters.includes('motorcycle') || filters.includes('heavy');
   const filtered = results
@@ -65,27 +75,23 @@ export function applySortAndFilters(results: Result[], sort: SortKey, filters: F
     // Live counts are car lots. Under a motorcycle or heavy-vehicle filter they
     // would read as lots for that vehicle, so they are left out.
     .map((r) => (vehicle && r.lots != null ? { ...r, lots: null } : r));
-  const priced = (r: Result) => (r.cost == null ? Number.POSITIVE_INFINITY : r.cost);
-  const sorted = filtered.sort((a, b) => {
-    if (sort === 'nearest') return a.meters - b.meters;
-    if (sort === 'lots') return (b.lots ?? -1) - (a.lots ?? -1) || a.meters - b.meters;
-    return priced(a) - priced(b) || a.meters - b.meters;
-  });
+  const sorted = filtered.sort(compareBy(sort));
   // The searched place's own carpark leads the list, whatever the sort.
   const own = sorted.find((r) => r.atDestination);
   return own ? [own, ...sorted.filter((r) => r !== own)] : sorted;
 }
 
 /**
- * Best pick: the cheapest priced carpark within a 10 minute walk that is not
- * known to be full, preferring ones with a live count showing free lots.
+ * The carpark that wins the chosen sort, highlighted in the list. Usually the
+ * first one, but the searched place's own carpark can sit above it. Null when
+ * nothing can win: no known price for cheapest, no free lots for most lots.
  */
-export function bestPick(results: Result[]): Result | null {
-  const near = results.filter((r) => r.cost != null && r.walk <= 10 && r.lots !== 0);
-  if (near.length === 0) return null;
-  const withLots = near.filter((r) => r.lots != null && r.lots > 0);
-  const pool = withLots.length ? withLots : near;
-  return pool.slice().sort((a, b) => a.cost! - b.cost! || a.meters - b.meters)[0];
+export function topResult(shown: Result[], sort: SortKey): Result | null {
+  const top = shown.slice().sort(compareBy(sort))[0];
+  if (!top) return null;
+  if (sort === 'cheapest' && top.cost == null) return null;
+  if (sort === 'lots' && !top.lots) return null;
+  return top;
 }
 
 /** Value for <input type="datetime-local"> in local time. */
