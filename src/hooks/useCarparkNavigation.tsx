@@ -37,20 +37,24 @@ export function openDirections(cp: Carpark, provider: MapsProvider, from: 'detai
   trackNavigation(cp, provider, from);
 }
 
+/** The last-used maps app, if this platform still offers it. */
+function usableLastProvider(): MapsProvider | null {
+  const last = getLastProvider();
+  return last && availableProviders(isApplePlatform()).includes(last) ? last : null;
+}
+
 /**
  * Navigate straight from a result card: repeats the last-used maps app, or
- * asks which app the first time. Render `picker` once alongside the list.
+ * asks which app the first time. `lastProvider` is that app, null until one is
+ * picked; `choose` always asks. Render `picker` once alongside the list.
  */
 export function useCarparkNavigation(variant: 'sheet' | 'modal') {
   const [pending, setPending] = useState<Carpark | null>(null);
 
   const navigate = useCallback((cp: Carpark) => {
-    const last = getLastProvider();
-    if (last && availableProviders(isApplePlatform()).includes(last)) {
-      openDirections(cp, last, 'card');
-    } else {
-      setPending(cp);
-    }
+    const last = usableLastProvider();
+    if (last) openDirections(cp, last, 'card');
+    else setPending(cp);
   }, []);
 
   const close = useCallback(() => setPending(null), []);
@@ -67,5 +71,5 @@ export function useCarparkNavigation(variant: 'sheet' | 'modal') {
     <Picker open={pending != null} onClose={close} carparkName={pending?.name ?? ''} onPick={pick} />
   );
 
-  return { navigate, picker };
+  return { navigate, choose: setPending as (cp: Carpark) => void, lastProvider: usableLastProvider(), picker };
 }

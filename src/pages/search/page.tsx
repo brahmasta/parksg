@@ -409,6 +409,8 @@ export function SearchPage(props: SearchPageProps) {
                                 setExpandedId((cur) => (cur === r.id ? null : r.id));
                               }}
                               onNavigate={() => nav.navigate(r.cp)}
+                              navApp={nav.lastProvider}
+                              onChangeNavApp={() => nav.choose(r.cp)}
                               onHover={setHoverId}
                               onToggleSave={() => onToggleSaveCarpark(r.cp)}
                               onShare={() => void shareCarpark(r)}
