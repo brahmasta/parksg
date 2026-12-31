@@ -19,7 +19,7 @@ export type Result = {
 };
 
 export type SortKey = 'cheapest' | 'nearest' | 'lots';
-export type FilterKey = 'free' | 'walk5' | 'motorcycle' | 'heavy' | 'ev';
+export type FilterKey = 'free' | 'walk5' | 'motorcycle' | 'ev';
 
 export const SORTS: { key: SortKey; label: string }[] = [
   { key: 'cheapest', label: 'Cheapest' },
@@ -31,7 +31,6 @@ export const FILTERS: { key: FilterKey; label: string }[] = [
   { key: 'free', label: 'Has free lots' },
   { key: 'walk5', label: '5 min walk or less' },
   { key: 'motorcycle', label: 'Motorcycle lots' },
-  { key: 'heavy', label: 'Heavy vehicles' },
   { key: 'ev', label: 'EV charging' },
 ];
 
@@ -62,19 +61,18 @@ const compareBy = (sort: SortKey) => (a: Result, b: Result) => {
 };
 
 export function applySortAndFilters(results: Result[], sort: SortKey, filters: FilterKey[]): Result[] {
-  const vehicle = filters.includes('motorcycle') || filters.includes('heavy');
+  const motorcycle = filters.includes('motorcycle');
   const filtered = results
     .filter((r) => {
-      if (filters.includes('motorcycle') && !r.cp.lotTypes.includes('M')) return false;
-      if (filters.includes('heavy') && !r.cp.lotTypes.includes('H')) return false;
+      if (motorcycle && !r.cp.lotTypes.includes('M')) return false;
       if (filters.includes('ev') && r.cp.ev?.hasCharging !== true) return false;
       if (filters.includes('free') && !(r.lots != null && r.lots > 0)) return false;
       if (filters.includes('walk5') && r.walk > 5) return false;
       return true;
     })
-    // Live counts are car lots. Under a motorcycle or heavy-vehicle filter they
-    // would read as lots for that vehicle, so they are left out.
-    .map((r) => (vehicle && r.lots != null ? { ...r, lots: null } : r));
+    // Live counts are car lots. Under the motorcycle filter they
+    // would read as motorcycle lots, so they are left out.
+    .map((r) => (motorcycle && r.lots != null ? { ...r, lots: null } : r));
   const sorted = filtered.sort(compareBy(sort));
   // The searched place's own carpark leads the list, whatever the sort.
   const own = sorted.find((r) => r.atDestination);

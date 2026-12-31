@@ -110,7 +110,7 @@ export function HomeFeatures({
           <Tile
             className="lg:col-span-3"
             title="Filter for what you drive"
-            body="Narrow the list to carparks with free lots, EV chargers, motorcycle lots or space for heavy vehicles."
+            body="Narrow the list to carparks with free lots, EV chargers or motorcycle lots."
           >
             <FilterChipsVignette />
           </Tile>

@@ -3,7 +3,6 @@ import {
   Star,
   Zap,
   Bike,
-  Truck,
   CircleParking,
   Home,
   Briefcase,
@@ -80,14 +79,13 @@ export function SortToggleVignette() {
 }
 
 /**
- * The app's carpark filters as tappable chips (Available lots, EV charging, Motorcycles, Heavy vehicles). Tapping toggles a chip, like in the app.
+ * The app's carpark filters as tappable chips (Available lots, EV charging, Motorcycles). Tapping toggles a chip, like in the app.
  */
 export function FilterChipsVignette() {
   const filters = [
     { label: "Available lots", icon: CircleParking },
     { label: "EV charging", icon: Zap },
     { label: "Motorcycles", icon: Bike },
-    { label: "Heavy vehicles", icon: Truck },
   ];
   const [on, setOn] = React.useState<string[]>([
     "Available lots",

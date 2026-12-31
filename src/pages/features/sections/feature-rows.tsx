@@ -121,7 +121,7 @@ const DEFAULT_ROWS: Row[] = [
   {
     title: "Filters for what you drive",
     body: [
-      "Show only carparks with free lots, EV chargers, motorcycle lots or room for heavy vehicles.",
+      "Show only carparks with free lots, EV chargers or motorcycle lots.",
       "Driving electric? Find carparks with chargers right next to the cheapest lot.",
     ],
     visual: (

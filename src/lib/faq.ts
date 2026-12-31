@@ -44,8 +44,8 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     group: "Using the app",
-    q: "Can I find EV chargers, motorcycle lots or space for heavy vehicles?",
-    a: "Yes. Filter the results for available lots, EV charging, motorcycles or heavy vehicles. Each carpark also shows its height limit and full rate schedule.",
+    q: "Can I find EV chargers or motorcycle lots?",
+    a: "Yes. Filter the results for available lots, EV charging or motorcycle lots. Each carpark also shows its height limit and full rate schedule.",
   },
   {
     group: "Using the app",
