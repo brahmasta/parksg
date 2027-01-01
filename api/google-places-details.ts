@@ -4,14 +4,13 @@
 // the app needs to start a carpark search: display name, address, coords.
 //
 // Passing the same `sessiontoken` that was used during autocomplete finalizes
-// the session on Google's side so the whole typeahead → details flow is
-// billed as one event rather than per keystroke.
+// the session on Google's side, which caps what its keystrokes can cost.
 //
 // Env vars:
 //   GOOGLE_PLACES_API_KEY  required
 //
 // Query params:
-//   place_id       required
+//   place_id       required, as returned by /api/google-places-autocomplete
 //   sessiontoken   optional, must match the autocomplete session
 //
 // Returns:
@@ -20,20 +19,23 @@
 //   500 { ok: false, error }   missing key
 //   502 { ok: false, error }   upstream failure
 
+import { unpackPlaceRef } from './_places/ref.js';
+
 export const config = { runtime: 'edge' };
 
-const FIELD_MASK = 'id,displayName,formattedAddress,location';
+// Essentials fields only. One Pro field (displayName, say) makes Google bill
+// the session at its top tier: see _places/ref.ts.
+const FIELD_MASK = 'id,formattedAddress,location';
 
 type UpstreamPlace = {
   id?: string;
-  displayName?: { text?: string };
   formattedAddress?: string;
   location?: { latitude?: number; longitude?: number };
 };
 
 export default async function handler(req: Request): Promise<Response> {
   const url = new URL(req.url);
-  const placeId = (url.searchParams.get('place_id') ?? '').trim();
+  const { placeId, name } = unpackPlaceRef(url.searchParams.get('place_id') ?? '');
   const sessionToken = url.searchParams.get('sessiontoken') ?? '';
 
   if (!placeId) {
@@ -90,7 +92,7 @@ export default async function handler(req: Request): Promise<Response> {
       {
         ok: true,
         place: {
-          label: body.displayName?.text ?? body.formattedAddress ?? 'Destination',
+          label: name || body.formattedAddress || 'Destination',
           address: body.formattedAddress ?? '',
           lat,
           lng,

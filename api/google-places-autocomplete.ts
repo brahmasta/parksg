@@ -10,14 +10,17 @@
 // Query params:
 //   q              required, the partial text being typed
 //   sessiontoken   optional, opaque string from the client; the same token must
-//                  be re-used on the subsequent /details call so Google bills
-//                  the whole typeahead session as one event
+//                  be re-used on the subsequent /details call. Google bills
+//                  the first 12 requests of a session and the details call
 //
 // Returns:
 //   200 { ok: true, suggestions: [{ placeId, primary, secondary }] }
+//       placeId is for /details only: it also carries the name (_places/ref.ts)
 //   400 { ok: false, error }
 //   500 { ok: false, error }   missing key
 //   502 { ok: false, error }   upstream failure
+
+import { packPlaceRef } from './_places/ref.js';
 
 export const config = { runtime: 'edge' };
 
@@ -45,7 +48,9 @@ export default async function handler(req: Request): Promise<Response> {
   const q = (url.searchParams.get('q') ?? '').trim();
   const sessionToken = url.searchParams.get('sessiontoken') ?? undefined;
 
-  if (q.length < 2) {
+  // Each request is billed, and two Latin letters suggest nothing useful. Two
+  // Chinese characters can be a whole name.
+  if (q.length < 2 || /^[\x20-\x7e]{2}$/.test(q)) {
     return json({ ok: true, suggestions: [] }, 200);
   }
 
@@ -96,7 +101,7 @@ export default async function handler(req: Request): Promise<Response> {
           p.structuredFormat?.mainText?.text ?? p.text?.text ?? '';
         const secondary = p.structuredFormat?.secondaryText?.text ?? '';
         if (!primary) return null;
-        return { placeId: p.placeId, primary, secondary };
+        return { placeId: packPlaceRef(p.placeId, primary), primary, secondary };
       })
       .filter(Boolean);
 
