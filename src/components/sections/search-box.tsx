@@ -5,6 +5,7 @@ import {
   autocomplete,
   newSessionToken,
   placeDetails,
+  SUGGEST_DEBOUNCE_MS,
   type PlaceSuggestion,
 } from "@/lib/api/googlePlaces";
 import { getCurrentCoords, NEAR_ME_LABEL } from "@/lib/geolocation";
@@ -81,7 +82,7 @@ export function SearchBox({ size = "hero", defaultValue = "", onPick, autoFocus,
       } finally {
         setBusy((b) => (b === "suggest" ? "" : b));
       }
-    }, 200);
+    }, SUGGEST_DEBOUNCE_MS);
     return () => {
       clearTimeout(t);
       ctrl.abort();

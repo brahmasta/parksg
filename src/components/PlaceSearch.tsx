@@ -3,6 +3,7 @@ import {
   autocomplete,
   placeDetails,
   newSessionToken,
+  SUGGEST_DEBOUNCE_MS,
   type PlaceSuggestion,
 } from '../lib/api/googlePlaces';
 
@@ -28,11 +29,15 @@ export function PlaceSearch({
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const tokenRef = useRef<string>(newSessionToken());
+  // The name a pick put in the field: not something to look up again.
+  const pickedRef = useRef<string | null>(null);
   const boxRef = useRef<HTMLDivElement | null>(null);
 
   // Debounced autocomplete; all state updates happen in the timeout callback.
   useEffect(() => {
     const term = q.trim();
+    if (q === pickedRef.current) return;
+    pickedRef.current = null;
     const ctrl = new AbortController();
     const h = setTimeout(() => {
       if (term.length < 2) {
@@ -47,7 +52,7 @@ export function PlaceSearch({
         })
         .catch(() => setResults([]))
         .finally(() => setLoading(false));
-    }, 220);
+    }, SUGGEST_DEBOUNCE_MS);
     return () => {
       clearTimeout(h);
       ctrl.abort();
@@ -64,6 +69,7 @@ export function PlaceSearch({
 
   const pick = async (s: PlaceSuggestion) => {
     setOpen(false);
+    pickedRef.current = s.primary;
     setQ(s.primary);
     try {
       const place = await placeDetails(s.placeId, tokenRef.current);

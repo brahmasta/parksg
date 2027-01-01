@@ -2,7 +2,8 @@
 //
 // Session tokens — the same opaque string is sent on every autocomplete
 // request for one typeahead session, then once more on the placeDetails call
-// that finalizes the pick. Google bills the whole flow as one event.
+// that finalizes the pick. Google bills the details call and the session's
+// first 12 autocomplete requests, so repeats are answered from memory.
 
 import { apiUrl } from '../apiBase';
 
@@ -40,6 +41,13 @@ export function newSessionToken(): string {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
 }
 
+/** Pause in typing before asking for suggestions. Every request is billed. */
+export const SUGGEST_DEBOUNCE_MS = 300;
+
+/** This session's answers, so deleting a letter or adding a space asks nothing
+ * new. In memory only, and dropped when the next session starts. */
+let answered: { token: string; lists: Map<string, PlaceSuggestion[]> } = { token: '', lists: new Map() };
+
 /** Returns Singapore-scoped place suggestions for a partial query string.
  * Throws on network failure; returns [] for queries shorter than 2 chars. */
 export async function autocomplete(
@@ -49,6 +57,10 @@ export async function autocomplete(
 ): Promise<PlaceSuggestion[]> {
   const q = query.trim();
   if (q.length < 2) return [];
+  if (answered.token !== sessionToken) answered = { token: sessionToken, lists: new Map() };
+  const { lists } = answered;
+  const known = lists.get(q.toLowerCase());
+  if (known) return known;
 
   const url = new URL(apiUrl('/api/google-places-autocomplete'), window.location.origin);
   url.searchParams.set('q', q);
@@ -62,7 +74,9 @@ export async function autocomplete(
     error?: string;
   };
   if (!body.ok) throw new Error(body.error ?? 'Autocomplete returned ok=false');
-  return body.suggestions ?? [];
+  const list = body.suggestions ?? [];
+  lists.set(q.toLowerCase(), list);
+  return list;
 }
 
 /** Nearby car parks around a centre, for gap-filling sparse areas.
